@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import { formatEther, parseEther } from "viem";
 import {
   useAccount,
@@ -20,6 +21,7 @@ import { useTxLifecycle } from "@/hooks/useTxLifecycle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Reveal } from "@/components/ui/reveal";
 
 const MAX_LEN = 280;
 
@@ -83,14 +85,17 @@ export default function GuestbookSection() {
   return (
     <section id="guestbook" className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-900 dark:bg-zinc-950">
       <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
-        <h2 className="text-3xl font-bold tracking-tight">On-Chain Guestbook & Tipping</h2>
-        <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
-          Tinggalkan pesan yang tersimpan permanen di smart contract (Base Sepolia),
-          dengan opsi tip ETH — &quot;Buy Me a Coffee&quot; versi on-chain.
-        </p>
+        <Reveal>
+          <h2 className="text-3xl font-bold tracking-tight">On-Chain Guestbook & Tipping</h2>
+          <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
+            Tinggalkan pesan yang tersimpan permanen di smart contract (Base Sepolia),
+            dengan opsi tip ETH — &quot;Buy Me a Coffee&quot; versi on-chain.
+          </p>
+        </Reveal>
 
         {!isContractDeployed ? (
-          <div className="mt-10 rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center dark:border-zinc-700 dark:bg-zinc-900/40">
+          <Reveal delay={0.08} className="mt-10">
+          <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center dark:border-zinc-700 dark:bg-zinc-900/40">
             <p className="text-base font-medium">Smart contract belum di-deploy</p>
             <p className="mx-auto mt-2 max-w-xl text-sm text-zinc-600 dark:text-zinc-400">
               Guestbook on-chain aktif setelah kontrak PortfolioRegistry di-deploy ke
@@ -105,8 +110,10 @@ export default function GuestbookSection() {
               Status: menunggu deployment kontrak
             </Badge>
           </div>
+          </Reveal>
         ) : (
           <div className="mt-10 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+            <Reveal delay={0.05}>
             <Card className="h-fit">
               <CardContent>
                 {!mounted ? (
@@ -171,6 +178,7 @@ export default function GuestbookSection() {
                 )}
               </CardContent>
             </Card>
+            </Reveal>
 
             <div className="flex flex-col gap-3">
               {entriesQuery.isLoading ? (
@@ -181,7 +189,14 @@ export default function GuestbookSection() {
                 </p>
               ) : (
                 entries.map((entry, i) => (
-                  <Card key={`${entry.sender}-${entry.timestamp.toString()}-${i}`}>
+                  <motion.div
+                    key={`${entry.sender}-${entry.timestamp.toString()}-${i}`}
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, margin: "-40px" }}
+                    transition={{ duration: 0.45, delay: Math.min(i, 5) * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                  <Card>
                     <CardContent className="!p-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <EntrySender address={entry.sender} />
@@ -197,6 +212,7 @@ export default function GuestbookSection() {
                       )}
                     </CardContent>
                   </Card>
+                  </motion.div>
                 ))
               )}
             </div>

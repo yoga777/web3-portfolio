@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Modal } from "@/components/ui/modal";
+import { Reveal } from "@/components/ui/reveal";
 
 const filters = [
   { key: "All", label: "All" },
@@ -30,7 +31,7 @@ function ProjectCard({
   onOpen: (p: Project) => void;
 }) {
   return (
-    <Card className="flex h-full flex-col overflow-hidden">
+    <Card className="flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl dark:hover:shadow-black/50">
       {project.thumbnailIpfsHash ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -103,11 +104,13 @@ export default function ProjectsSection() {
   return (
     <section id="projects" className="border-t border-zinc-200 dark:border-zinc-900">
       <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
-        <h2 className="text-3xl font-bold tracking-tight">Projects Showcase</h2>
-        <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
-          Proyek nyata yang pernah dibuat pemilik portofolio — tanpa tautan demo/GitHub
-          karangan. Kategori Web3 / Mobile akan terisi saat ada proyek riil di kategori itu.
-        </p>
+        <Reveal>
+          <h2 className="text-3xl font-bold tracking-tight">Projects Showcase</h2>
+          <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
+            Proyek nyata yang pernah dibuat pemilik portofolio — tanpa tautan demo/GitHub
+            karangan. Kategori Web3 / Mobile akan terisi saat ada proyek riil di kategori itu.
+          </p>
+        </Reveal>
 
         <div className="mt-8 flex flex-wrap gap-2">
           {filters.map((f) => (
@@ -136,6 +139,7 @@ export default function ProjectsSection() {
                   initial={{ opacity: 0, scale: 0.97 }}
                   animate={{ opacity: 1, scale: 1 }}
                   exit={{ opacity: 0, scale: 0.97 }}
+                  whileHover={{ y: -5 }}
                   transition={{ duration: 0.25 }}
                 >
                   <ProjectCard project={p} onOpen={setSelected} />

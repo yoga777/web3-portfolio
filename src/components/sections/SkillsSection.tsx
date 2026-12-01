@@ -18,6 +18,7 @@ import { useTxLifecycle } from "@/hooks/useTxLifecycle";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Reveal } from "@/components/ui/reveal";
 
 function proficiencyVariant(p: string): "default" | "secondary" | "outline" {
   if (p === "Advanced") return "default";
@@ -115,11 +116,13 @@ export default function SkillsSection() {
   return (
     <section id="skills" className="border-t border-zinc-200 dark:border-zinc-900">
       <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
-        <h2 className="text-3xl font-bold tracking-tight">Tech Stack & Skills</h2>
-        <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
-          Skill dari CV asli pemilik portofolio. Tombol endorsement terhubung ke smart
-          contract PortfolioRegistry — satu wallet hanya bisa endorse satu kali per skill.
-        </p>
+        <Reveal>
+          <h2 className="text-3xl font-bold tracking-tight">Tech Stack & Skills</h2>
+          <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
+            Skill dari CV asli pemilik portofolio. Tombol endorsement terhubung ke smart
+            contract PortfolioRegistry — satu wallet hanya bisa endorse satu kali per skill.
+          </p>
+        </Reveal>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
           {skillCategories.map((cat, i) => (
@@ -134,9 +137,17 @@ export default function SkillsSection() {
                 <CardContent>
                   <h3 className="mb-4 text-base font-semibold">{cat.category}</h3>
                   <ul className="flex flex-col gap-4">
-                    {cat.items.map((skill) => (
-                      <li
+                    {cat.items.map((skill, j) => (
+                      <motion.li
                         key={skill.name}
+                        initial={{ opacity: 0, x: -14 }}
+                        whileInView={{ opacity: 1, x: 0 }}
+                        viewport={{ once: true, margin: "-40px" }}
+                        transition={{
+                          duration: 0.45,
+                          delay: i * 0.05 + j * 0.07,
+                          ease: [0.22, 1, 0.36, 1],
+                        }}
                         className="flex items-center justify-between gap-3 border-b border-zinc-200 pb-4 last:border-0 last:pb-0 dark:border-zinc-800/70"
                       >
                         <div className="flex items-center gap-3">
@@ -151,7 +162,7 @@ export default function SkillsSection() {
                           </div>
                         </div>
                         <EndorseButton skillName={skill.name} />
-                      </li>
+                      </motion.li>
                     ))}
                   </ul>
                 </CardContent>

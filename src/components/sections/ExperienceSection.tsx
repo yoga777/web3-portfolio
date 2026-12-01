@@ -1,17 +1,35 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useRef } from "react";
+import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { education, experiences } from "@/data/portfolio";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { Reveal } from "@/components/ui/reveal";
 
 export default function ExperienceSection() {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const reduced = useReducedMotion();
+  // Garis timeline terisi biru mengikuti progres scroll pengunjung.
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ["start 85%", "end 55%"],
+  });
+  const scaleY = useSpring(scrollYProgress, { stiffness: 90, damping: 25, mass: 0.4 });
+
   return (
     <section id="experience" className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-900 dark:bg-zinc-950">
       <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
-        <h2 className="text-3xl font-bold tracking-tight">Work Experience</h2>
+        <Reveal>
+          <h2 className="text-3xl font-bold tracking-tight">Work Experience</h2>
+        </Reveal>
 
-        <div className="relative mt-10 border-l border-zinc-200 pl-6 dark:border-zinc-800 sm:pl-8">
+        <div ref={timelineRef} className="relative mt-10 border-l border-zinc-200 pl-6 dark:border-zinc-800 sm:pl-8">
+          <motion.span
+            aria-hidden
+            style={{ scaleY: reduced ? 1 : scaleY }}
+            className="absolute -left-px top-0 h-full w-[2px] origin-top bg-blue-500"
+          />
           {experiences.map((exp, i) => (
             <motion.article
               key={exp.id}
@@ -47,19 +65,29 @@ export default function ExperienceSection() {
           ))}
         </div>
 
-        <h3 className="mt-16 text-2xl font-bold tracking-tight">Pendidikan & Sertifikasi</h3>
+        <Reveal>
+          <h3 className="mt-16 text-2xl font-bold tracking-tight">Pendidikan & Sertifikasi</h3>
+        </Reveal>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {education.map((edu) => (
-            <Card key={edu.id}>
-              <CardContent>
-                <p className="text-xs font-medium uppercase tracking-wide text-blue-600 dark:text-blue-400">
-                  {edu.period}
-                </p>
-                <h4 className="mt-1 font-semibold">{edu.title}</h4>
-                <p className="text-sm text-zinc-600 dark:text-zinc-400">{edu.institution}</p>
-                {edu.note && <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-500">{edu.note}</p>}
-              </CardContent>
-            </Card>
+          {education.map((edu, i) => (
+            <motion.div
+              key={edu.id}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.5, delay: i * 0.09, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <Card className="h-full">
+                <CardContent>
+                  <p className="text-xs font-medium uppercase tracking-wide text-blue-600 dark:text-blue-400">
+                    {edu.period}
+                  </p>
+                  <h4 className="mt-1 font-semibold">{edu.title}</h4>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400">{edu.institution}</p>
+                  {edu.note && <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-500">{edu.note}</p>}
+                </CardContent>
+              </Card>
+            </motion.div>
           ))}
         </div>
       </div>
