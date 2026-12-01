@@ -2,8 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 
-// Section "Semua Sudah Termasuk" versi Orbiting Cards — gaya visual dan
-// gerak diadaptasi dari section bernama sama di UndanganKita
+// Section "Yang Bisa Saya Kerjakan" versi Orbiting Cards — gaya visual dan
+// gerak diadaptasi dari section "Semua Sudah Termasuk" di UndanganKita
 // (undangankita.yogalab.my.id), yang mengikuti pengukuran pixel section
 // "The Struggle" di veloxthemes.com: latar terang #F1F1F1, wrapper pin
 // 2,62× tinggi viewport, judul besar di tengah, kartu putih 414px
@@ -26,7 +26,7 @@ const FEATURES: OrbitFeature[] = [
   },
   {
     title: "Otomatisasi & AI",
-    desc: "Pipeline otomatis berbasis AI: transkripsi, penilaian viralitas, render video, sampai unggah terjadwal — seperti Auto-Clipper.",
+    desc: "Pipeline otomatis berbasis AI: transkripsi, penilaian viralitas, render video, sampai unggah terjadwal ke platform tujuan.",
     icon: "cpu",
   },
   {
@@ -96,21 +96,21 @@ const ICONS: Record<string, React.ReactNode> = {
 
 function CardFace({ title, desc, icon }: OrbitFeature) {
   return (
-    <div className="w-full rounded-[22px] bg-white px-6 py-7 shadow-[0_4px_16px_rgba(0,0,0,0.06)] sm:px-[39px] sm:py-[38px]">
+    <div className="w-full rounded-[22px] bg-white px-6 py-7 shadow-[0_4px_16px_rgba(0,0,0,0.06)] dark:bg-slate-800 dark:shadow-[0_4px_16px_rgba(0,0,0,0.45)] sm:px-[39px] sm:py-[38px]">
       <div className="flex items-start gap-5 sm:gap-[30px]">
         <svg
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.7"
-          className="mt-[1px] h-7 w-7 shrink-0 text-[#0a0a0a] sm:h-8 sm:w-8"
+          className="mt-[1px] h-7 w-7 shrink-0 text-[#0a0a0a] dark:text-white sm:h-8 sm:w-8"
           aria-hidden="true"
         >
           {ICONS[icon] ?? ICONS.monitor}
         </svg>
-        <h3 className="font-sans text-xl font-bold leading-tight tracking-tight text-[#0a0a0a] sm:text-2xl">{title}</h3>
+        <h3 className="font-sans text-xl font-bold leading-tight tracking-tight text-[#0a0a0a] dark:text-white sm:text-2xl">{title}</h3>
       </div>
-      <p className="mt-5 pl-[52px] text-[17px] leading-[28px] text-[#5e5e5e] sm:mt-7 sm:pl-[62px] sm:text-[19px] sm:leading-[33px]">{desc}</p>
+      <p className="mt-5 pl-[52px] text-[17px] leading-[28px] text-[#5e5e5e] dark:text-slate-300 sm:mt-7 sm:pl-[62px] sm:text-[19px] sm:leading-[33px]">{desc}</p>
     </div>
   );
 }
@@ -119,10 +119,10 @@ function Heading() {
   return (
     <>
       <p className="text-center text-sm font-medium text-[#5e5e5e] dark:text-slate-400">
-        Dari konsep sampai live — semua kutangani sendiri.
+        Layanan & keahlian yang saya tawarkan
       </p>
       <h2 className="mt-4 text-center font-sans text-4xl font-bold leading-[1.2] tracking-tight text-[#0a0a0a] dark:text-white sm:text-[40px]">
-        Semua Sudah Termasuk
+        Yang Bisa Saya Kerjakan
       </h2>
     </>
   );
@@ -165,7 +165,7 @@ export default function IncludedSection() {
     const draw = (p: number) => {
       const vw = window.innerWidth;
       const vh = sticky ? sticky.clientHeight : window.innerHeight;
-      const active = p * 5.2; // tidak di-clamp: rotasi jalan terus saat keluar
+      const active = p * 6.0; // satu putaran penuh dalam pin: setiap kartu kebagian posisi depan yang tajam
       const g = Math.max(0, Math.min(1, p / 0.18));
       const grow = g * g * (3 - 2 * g);
       const rf = grow;
@@ -189,8 +189,8 @@ export default function IncludedSection() {
         const x = rx * Math.sin(a) * rf + stackX;
         const y = ry * Math.cos(a) * rf + stackY;
         const scale = (0.52 + 0.48 * depth) * (0.45 + 0.55 * rf);
-        const blur = Math.pow(1 - depth, 0.7) * 10 * rf + exitFrac * 7;
-        const opacity = (0.12 + 0.88 * Math.pow(depth, 1.5)) * fadeIn * exitFade;
+        const blur = Math.pow(1 - depth, 0.7) * 7 * rf + exitFrac * 7;
+        const opacity = (0.3 + 0.7 * Math.pow(depth, 1.5)) * fadeIn * exitFade;
         el.style.transform =
           `translate3d(-50%, -50%, 0) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
         el.style.filter = blur > 0.15 ? `blur(${blur.toFixed(1)}px)` : "none";
@@ -230,7 +230,7 @@ export default function IncludedSection() {
 
   if (reduced) {
     return (
-      <section id="termasuk" className="border-t border-stone-200 bg-[#f1f1f1] dark:border-slate-800 dark:bg-slate-900">
+      <section id="layanan" className="border-t border-stone-200 bg-[#f1f1f1] dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
           <Heading />
           <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -246,7 +246,7 @@ export default function IncludedSection() {
   }
 
   return (
-    <section id="termasuk" className="border-t border-stone-200 bg-[#f1f1f1] dark:border-slate-800 dark:bg-slate-900">
+    <section id="layanan" className="border-t border-stone-200 bg-[#f1f1f1] dark:border-slate-800 dark:bg-slate-900">
       <div ref={wrapRef} className="relative" style={{ height: "262vh" }}>
         <div className="sticky top-0 h-[100svh] overflow-hidden">
           <div

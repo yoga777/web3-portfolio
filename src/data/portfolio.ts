@@ -175,28 +175,6 @@ export const education: Education[] = [
 
 export const projects: Project[] = [
   {
-    id: "auto-clipper",
-    title: "Auto-Clipper & YouTube Uploader",
-    slug: "auto-clipper-youtube-uploader",
-    category: "FullStack",
-    summary:
-      "Aplikasi web yang otomatis memotong video panjang menjadi klip pendek berpotensi viral dan mengunggahnya ke YouTube.",
-    description:
-      "Pipeline otomatis: unduh video, transkripsi AI (faster-whisper), virality scoring, auto-reframe 9:16 dan auto-caption, pembuatan metadata, lalu unggah terjadwal ke YouTube lewat YouTube Data API v3 (OAuth 2.0) dengan mode Full-Auto atau Approval. Catatan: aplikasi live bersifat login-protected (memerlukan login admin), jadi tautan demo tidak terbuka untuk publik.",
-    thumbnailIpfsHash: "",
-    techStack: ["Python", "FastAPI", "faster-whisper", "FFmpeg", "YouTube Data API v3", "SQLite"],
-    liveUrl: "https://it-nusantara.tail11fa06.ts.net",
-    featured: true,
-    caseStudy: {
-      problem:
-        "Membuat klip Shorts dari video panjang secara manual memakan waktu: mencari momen menarik, memotong, memberi caption, dan mengunggah satu per satu.",
-      architecture:
-        "Backend FastAPI + SQLite dengan worker antrean job per tahap (unduh → transkrip → skor viralitas → render FFmpeg → unggah), token OAuth YouTube terenkripsi, dan frontend tanpa build step dengan progres per tahap + ETA.",
-      solution:
-        "Video 1 jam diproses menjadi beberapa klip siap unggah dengan mode Full-Auto atau Approval, lengkap dengan anti-duplikat URL/file, tombol stop antrean, dan proses ulang dari log.",
-    },
-  },
-  {
     id: "lowongan-it",
     title: "Lowongan IT Seluruh Indonesia",
     slug: "lowongan-it-indonesia",
