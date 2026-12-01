@@ -91,6 +91,14 @@ export default function GuestbookSection() {
             Tinggalkan pesan yang tersimpan permanen di smart contract (Base Sepolia),
             dengan opsi tip ETH — &quot;Buy Me a Coffee&quot; versi on-chain.
           </p>
+          <motion.span
+            aria-hidden
+            className="mt-4 block h-1 w-14 origin-left rounded-full bg-blue-600"
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          />
         </Reveal>
 
         {!isContractDeployed ? (
@@ -107,6 +115,14 @@ export default function GuestbookSection() {
               pemilik lewat email di bagian atas halaman.
             </p>
             <Badge variant="secondary" className="mt-4">
+              <span className="relative mr-2 flex h-2 w-2">
+                <span
+                  aria-hidden
+                  className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-60"
+                  style={{ animationDuration: "2s" }}
+                />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-600" />
+              </span>
               Status: menunggu deployment kontrak
             </Badge>
           </div>

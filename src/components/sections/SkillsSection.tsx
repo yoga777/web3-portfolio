@@ -26,6 +26,12 @@ function proficiencyVariant(p: string): "default" | "secondary" | "outline" {
   return "outline";
 }
 
+function proficiencyLevel(p: string): number {
+  if (p === "Core") return 100;
+  if (p === "Advanced") return 80;
+  return 50;
+}
+
 function EndorseButton({ skillName }: { skillName: string }) {
   const mounted = useIsMounted();
   const { address, isConnected } = useAccount();
@@ -122,6 +128,14 @@ export default function SkillsSection() {
             Skill dari CV asli pemilik portofolio. Tombol endorsement terhubung ke smart
             contract PortfolioRegistry — satu wallet hanya bisa endorse satu kali per skill.
           </p>
+          <motion.span
+            aria-hidden
+            className="mt-4 block h-1 w-14 origin-left rounded-full bg-blue-600"
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          />
         </Reveal>
 
         <div className="mt-10 grid gap-6 md:grid-cols-2">
@@ -159,6 +173,23 @@ export default function SkillsSection() {
                             <Badge variant={proficiencyVariant(skill.proficiency)}>
                               {skill.proficiency}
                             </Badge>
+                            <div
+                              className="mt-2 h-1.5 w-28 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800"
+                              role="img"
+                              aria-label={`Level: ${skill.proficiency}`}
+                            >
+                              <motion.div
+                                className="h-full rounded-full bg-blue-600 dark:bg-blue-500"
+                                initial={{ width: 0 }}
+                                whileInView={{ width: `${proficiencyLevel(skill.proficiency)}%` }}
+                                viewport={{ once: true, margin: "-40px" }}
+                                transition={{
+                                  duration: 0.9,
+                                  delay: i * 0.05 + j * 0.07 + 0.15,
+                                  ease: [0.22, 1, 0.36, 1],
+                                }}
+                              />
+                            </div>
                           </div>
                         </div>
                         <EndorseButton skillName={skill.name} />

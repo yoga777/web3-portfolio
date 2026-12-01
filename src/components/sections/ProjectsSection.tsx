@@ -1,7 +1,14 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useMemo, useState, type MouseEvent, type ReactNode } from "react";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { projects, type Project } from "@/data/portfolio";
 import { resolveIpfsUrl, ipfsImgFallback } from "@/lib/ipfs";
 import { Badge } from "@/components/ui/badge";
@@ -21,6 +28,39 @@ type FilterKey = (typeof filters)[number]["key"];
 
 function explorerFor(chainId?: number): string {
   return chainId === 8453 ? "https://basescan.org" : "https://sepolia.basescan.org";
+}
+
+// Kemiringan 3D halus mengikuti posisi mouse di atas kartu (maks ±5°,
+// dipegaskan spring). Nonaktif untuk reduced motion; di layar sentuh
+// tidak ada mouse sehingga kartu tampil datar seperti biasa.
+function TiltCard({ children }: { children: ReactNode }) {
+  const reduced = useReducedMotion();
+  const mx = useMotionValue(0.5);
+  const my = useMotionValue(0.5);
+  const rotateX = useSpring(useTransform(my, [0, 1], [5, -5]), { stiffness: 180, damping: 20 });
+  const rotateY = useSpring(useTransform(mx, [0, 1], [-5, 5]), { stiffness: 180, damping: 20 });
+
+  const onMove = (e: MouseEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width);
+    my.set((e.clientY - r.top) / r.height);
+  };
+  const onLeave = () => {
+    mx.set(0.5);
+    my.set(0.5);
+  };
+
+  if (reduced) return <div className="h-full">{children}</div>;
+  return (
+    <motion.div
+      className="h-full"
+      style={{ rotateX, rotateY, transformPerspective: 900 }}
+      onMouseMove={onMove}
+      onMouseLeave={onLeave}
+    >
+      {children}
+    </motion.div>
+  );
 }
 
 function ProjectCard({
@@ -110,6 +150,14 @@ export default function ProjectsSection() {
             Proyek nyata yang pernah dibuat pemilik portofolio — tanpa tautan demo/GitHub
             karangan. Kategori Web3 / Mobile akan terisi saat ada proyek riil di kategori itu.
           </p>
+          <motion.span
+            aria-hidden
+            className="mt-4 block h-1 w-14 origin-left rounded-full bg-blue-600"
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          />
         </Reveal>
 
         <div className="mt-8 flex flex-wrap gap-2">
@@ -142,7 +190,9 @@ export default function ProjectsSection() {
                   whileHover={{ y: -5 }}
                   transition={{ duration: 0.25 }}
                 >
-                  <ProjectCard project={p} onOpen={setSelected} />
+                  <TiltCard>
+                    <ProjectCard project={p} onOpen={setSelected} />
+                  </TiltCard>
                 </motion.div>
               ))}
             </AnimatePresence>

@@ -3,6 +3,7 @@ import { HeroSection } from "@/components/sections/HeroSection";
 
 // Hybrid Web2.5 (PRD 1.2): hero renders immediately; heavier interactive
 // sections are loaded lazily on the client.
+const TechMarquee = dynamic(() => import("@/components/sections/TechMarquee"));
 const SkillsSection = dynamic(() => import("@/components/sections/SkillsSection"));
 const ExperienceSection = dynamic(
   () => import("@/components/sections/ExperienceSection"),
@@ -15,6 +16,7 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+      <TechMarquee />
       <SkillsSection />
       <ExperienceSection />
       <ProjectsSection />

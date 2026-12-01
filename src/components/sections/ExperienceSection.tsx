@@ -22,6 +22,14 @@ export default function ExperienceSection() {
       <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
         <Reveal>
           <h2 className="text-3xl font-bold tracking-tight">Work Experience</h2>
+          <motion.span
+            aria-hidden
+            className="mt-4 block h-1 w-14 origin-left rounded-full bg-blue-600"
+            initial={{ scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, margin: "-80px" }}
+            transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+          />
         </Reveal>
 
         <div ref={timelineRef} className="relative mt-10 border-l border-zinc-200 pl-6 dark:border-zinc-800 sm:pl-8">
@@ -39,7 +47,21 @@ export default function ExperienceSection() {
               transition={{ duration: 0.4, delay: i * 0.05 }}
               className="relative pb-10 last:pb-0"
             >
-              <span className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-zinc-50 bg-blue-500 dark:border-zinc-950 sm:-left-[39px]" />
+              <motion.span
+                initial={{ scale: 0 }}
+                whileInView={{ scale: 1 }}
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.35, delay: i * 0.05 + 0.1, ease: [0.22, 1, 0.36, 1] }}
+                className="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-zinc-50 bg-blue-500 dark:border-zinc-950 sm:-left-[39px]"
+              >
+                {exp.endDate === "Present" && (
+                  <span
+                    aria-hidden
+                    className="absolute inset-0 animate-ping rounded-full bg-blue-500/50"
+                    style={{ animationDuration: "2.2s" }}
+                  />
+                )}
+              </motion.span>
               <p className="text-xs font-medium uppercase tracking-wide text-blue-600 dark:text-blue-400">
                 {exp.startDate} — {exp.endDate}
               </p>
