@@ -8,6 +8,7 @@ const ExperienceSection = dynamic(
   () => import("@/components/sections/ExperienceSection"),
 );
 const ProjectsSection = dynamic(() => import("@/components/sections/ProjectsSection"));
+const IncludedSection = dynamic(() => import("@/components/sections/IncludedSection"));
 const GuestbookSection = dynamic(() => import("@/components/sections/GuestbookSection"));
 
 export default function Home() {
@@ -17,6 +18,7 @@ export default function Home() {
       <SkillsSection />
       <ExperienceSection />
       <ProjectsSection />
+      <IncludedSection />
       <GuestbookSection />
     </>
   );

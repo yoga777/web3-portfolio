@@ -1,0 +1,277 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+
+// Section "Semua Sudah Termasuk" versi Orbiting Cards — gaya visual dan
+// gerak diadaptasi dari section bernama sama di UndanganKita
+// (undangankita.yogalab.my.id), yang mengikuti pengukuran pixel section
+// "The Struggle" di veloxthemes.com: latar terang #F1F1F1, wrapper pin
+// 2,62× tinggi viewport, judul besar di tengah, kartu putih 414px
+// radius 22px mengorbit di sekelilingnya; progres scroll dikejar pegas
+// (spring) setiap frame, hanya kartu depan yang tajam, sisanya blur;
+// saat section ditinggalkan kartu berpencar sambil memudar.
+// Konten kartu = cakupan kerja nyata pemilik portofolio.
+type OrbitFeature = { title: string; desc: string; icon: string };
+
+const FEATURES: OrbitFeature[] = [
+  {
+    title: "Website Full Stack",
+    desc: "Aplikasi web lengkap dari frontend, backend, sampai database. Contoh yang live: UndanganKita dan situs Lowongan IT Seluruh Indonesia.",
+    icon: "monitor",
+  },
+  {
+    title: "Web3 & Smart Contract",
+    desc: "dApp Next.js + wagmi dengan smart contract Solidity — guestbook on-chain dan endorsement skill, seperti yang berjalan di situs ini.",
+    icon: "hexagon",
+  },
+  {
+    title: "Otomatisasi & AI",
+    desc: "Pipeline otomatis berbasis AI: transkripsi, penilaian viralitas, render video, sampai unggah terjadwal — seperti Auto-Clipper.",
+    icon: "cpu",
+  },
+  {
+    title: "Database & API",
+    desc: "Desain skema PostgreSQL dan MySQL, optimasi query dan view, serta integrasi API pihak ketiga ke sistem yang sudah berjalan.",
+    icon: "database",
+  },
+  {
+    title: "Pembayaran Online",
+    desc: "Integrasi payment gateway Midtrans (popup Snap dan QRIS) dengan aktivasi layanan otomatis setelah pembayaran terverifikasi.",
+    icon: "wallet",
+  },
+  {
+    title: "Deploy & SEO",
+    desc: "Deploy ke Vercel dan cloud, pemasangan domain custom, sampai SEO dan Google Search Console agar situs mudah ditemukan.",
+    icon: "refresh",
+  },
+];
+
+const ICONS: Record<string, React.ReactNode> = {
+  monitor: (
+    <>
+      <rect x="3" y="4.5" width="18" height="12.5" rx="2" />
+      <path d="M12 20.5v-3.5M8.5 20.5h7" strokeLinecap="round" />
+      <path d="M10.2 8.3l4.3 2.7-4.3 2.7z" strokeLinejoin="round" />
+    </>
+  ),
+  hexagon: (
+    <>
+      <path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z" strokeLinejoin="round" />
+      <circle cx="12" cy="12" r="2.2" />
+    </>
+  ),
+  cpu: (
+    <>
+      <rect x="7" y="7" width="10" height="10" rx="1.5" />
+      <path
+        d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"
+        strokeLinecap="round"
+      />
+    </>
+  ),
+  database: (
+    <>
+      <ellipse cx="12" cy="5.6" rx="7" ry="2.7" />
+      <path d="M5 5.6v12.8c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V5.6" />
+      <path d="M5 12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7" />
+    </>
+  ),
+  wallet: (
+    <>
+      <rect x="3" y="6" width="18" height="13" rx="2.5" />
+      <path d="M3 10h18" />
+      <path d="M16.5 15h.01" strokeLinecap="round" strokeWidth="2.2" />
+    </>
+  ),
+  refresh: (
+    <>
+      <path
+        d="M20 12a8 8 0 1 1-2.34-5.66M20 3.5V8h-4.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </>
+  ),
+};
+
+function CardFace({ title, desc, icon }: OrbitFeature) {
+  return (
+    <div className="w-full rounded-[22px] bg-white px-6 py-7 shadow-[0_4px_16px_rgba(0,0,0,0.06)] sm:px-[39px] sm:py-[38px]">
+      <div className="flex items-start gap-5 sm:gap-[30px]">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          className="mt-[1px] h-7 w-7 shrink-0 text-[#0a0a0a] sm:h-8 sm:w-8"
+          aria-hidden="true"
+        >
+          {ICONS[icon] ?? ICONS.monitor}
+        </svg>
+        <h3 className="font-sans text-xl font-bold leading-tight tracking-tight text-[#0a0a0a] sm:text-2xl">{title}</h3>
+      </div>
+      <p className="mt-5 pl-[52px] text-[17px] leading-[28px] text-[#5e5e5e] sm:mt-7 sm:pl-[62px] sm:text-[19px] sm:leading-[33px]">{desc}</p>
+    </div>
+  );
+}
+
+function Heading() {
+  return (
+    <>
+      <p className="text-center text-sm font-medium text-[#5e5e5e] dark:text-slate-400">
+        Dari konsep sampai live — semua kutangani sendiri.
+      </p>
+      <h2 className="mt-4 text-center font-sans text-4xl font-bold leading-[1.2] tracking-tight text-[#0a0a0a] dark:text-white sm:text-[40px]">
+        Semua Sudah Termasuk
+      </h2>
+    </>
+  );
+}
+
+export default function IncludedSection() {
+  const features = FEATURES;
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const headRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
+  const [reduced, setReduced] = useState(false);
+  const n = features.length;
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setReduced(true);
+      return;
+    }
+    const wrap = wrapRef.current;
+    if (!wrap) return;
+    const sticky = wrap.firstElementChild as HTMLElement | null;
+
+    // Kehalusan ala sumbernya (Framer): progres scroll tidak ditempel 1:1,
+    // melainkan dikejar dengan pegas (spring) setiap frame — kartu meluncur
+    // dengan inersia dan berhenti perlahan, tidak menyentak mengikuti
+    // scroll yang kasar. Loop rAF hanya bekerja saat section dekat layar.
+    let target = 0;
+    let display = -1; // -1 = belum pernah digambar
+    let raf = 0;
+    let alive = true;
+
+    const measure = () => {
+      const r = wrap.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const total = r.height - vh;
+      target = total > 0 ? Math.max(-0.05, Math.min(1.3, -r.top / total)) : 0;
+      return r;
+    };
+
+    const draw = (p: number) => {
+      const vw = window.innerWidth;
+      const vh = sticky ? sticky.clientHeight : window.innerHeight;
+      const active = p * 5.2; // tidak di-clamp: rotasi jalan terus saat keluar
+      const g = Math.max(0, Math.min(1, p / 0.18));
+      const grow = g * g * (3 - 2 * g);
+      const rf = grow;
+      // Fase keluar (terukur di sumber): setelah pin lepas, selama ±0,40 vh
+      // scroll berikutnya sebaran horizontal membesar ±50%, vertikal ±32%,
+      // dan semua kartu memudar sampai hilang — judul tidak ikut memudar,
+      // ia bergeser kaku mengikuti scroll seperti sticky yang lepas.
+      const total = wrap.getBoundingClientRect().height - window.innerHeight;
+      const exitVh = total > 0 ? Math.max(0, (p - 1) * total) / window.innerHeight : 0;
+      const exitFrac = Math.max(0, Math.min(1, exitVh / 0.4));
+      const exitFade = 1 - exitFrac;
+      const rx = Math.min(vw * 0.234, 460) * (1 + 0.6 * exitFrac);
+      const ry = vh * 0.243 * (1 + 0.38 * exitFrac);
+      const fadeIn = Math.min(1, rf * 1.5);
+      cardRefs.current.forEach((el, i) => {
+        if (!el) return;
+        const a = ((active - i) / n) * Math.PI * 2;
+        const depth = (Math.cos(a) + 1) / 2;
+        const stackX = (i - (n - 1) / 2) * 7 * (1 - rf);
+        const stackY = i * 2.5 * (1 - rf);
+        const x = rx * Math.sin(a) * rf + stackX;
+        const y = ry * Math.cos(a) * rf + stackY;
+        const scale = (0.52 + 0.48 * depth) * (0.45 + 0.55 * rf);
+        const blur = Math.pow(1 - depth, 0.7) * 10 * rf + exitFrac * 7;
+        const opacity = (0.12 + 0.88 * Math.pow(depth, 1.5)) * fadeIn * exitFade;
+        el.style.transform =
+          `translate3d(-50%, -50%, 0) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        el.style.filter = blur > 0.15 ? `blur(${blur.toFixed(1)}px)` : "none";
+        el.style.opacity = opacity.toFixed(2);
+        el.style.zIndex = String(Math.round(depth * 40));
+      });
+      if (headRef.current) {
+        headRef.current.style.opacity = (0.25 + 0.75 * grow).toFixed(2);
+        headRef.current.style.transform = `translateY(calc(-50% + ${((1 - grow) * 30).toFixed(1)}px))`;
+      }
+    };
+
+    const loop = () => {
+      if (!alive) return;
+      raf = requestAnimationFrame(loop);
+      const r = measure();
+      const vh = window.innerHeight;
+      if (r.bottom < -vh || r.top > vh * 2) return; // jauh dari layar: diam
+      if (display < 0) display = target;
+      const diff = target - display;
+      if (Math.abs(diff) < 0.00005) {
+        if (display !== target) {
+          display = target;
+          draw(display);
+        }
+        return;
+      }
+      display += diff * 0.135; // pegas: kejar target dengan redaman
+      draw(display);
+    };
+    raf = requestAnimationFrame(loop);
+    return () => {
+      alive = false;
+      cancelAnimationFrame(raf);
+    };
+  }, [n]);
+
+  if (reduced) {
+    return (
+      <section id="termasuk" className="border-t border-stone-200 bg-[#f1f1f1] dark:border-slate-800 dark:bg-slate-900">
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
+          <Heading />
+          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {features.map((f) => (
+              <div key={f.title}>
+                <CardFace {...f} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section id="termasuk" className="border-t border-stone-200 bg-[#f1f1f1] dark:border-slate-800 dark:bg-slate-900">
+      <div ref={wrapRef} className="relative" style={{ height: "262vh" }}>
+        <div className="sticky top-0 h-[100svh] overflow-hidden">
+          <div
+            ref={headRef}
+            className="absolute inset-x-0 top-[47%] z-50 px-4 will-change-[opacity,transform] sm:top-1/2"
+            style={{ transform: "translateY(calc(-50% + 30px))", opacity: 0.25 }}
+          >
+            <Heading />
+          </div>
+          <div className="absolute left-1/2 top-[52%] h-0 w-0 sm:top-1/2">
+            {features.map((f, i) => (
+              <div
+                key={f.title}
+                ref={(el) => {
+                  cardRefs.current[i] = el;
+                }}
+                className="absolute left-0 top-0 w-[min(414px,88vw)] will-change-[transform,filter,opacity] [backface-visibility:hidden]"
+                style={{ opacity: 0 }}
+              >
+                <CardFace {...f} />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

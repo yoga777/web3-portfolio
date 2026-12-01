@@ -220,24 +220,26 @@ export const projects: Project[] = [
     },
   },
   {
-    id: "sistem-perjalanan-dinas",
-    title: "Sistem Perjalanan Dinas",
-    slug: "sistem-perjalanan-dinas",
+    id: "undangankita",
+    title: "UndanganKita — Platform Undangan Pernikahan Digital",
+    slug: "undangankita",
     category: "FullStack",
     summary:
-      "Sistem data perjalanan dinas berbasis PostgreSQL dengan view terpadu dari tabel transaksi dan master.",
+      "Platform SaaS undangan pernikahan digital: katalog template, editor, pembayaran online, RSVP, dan check-in tamu berbasis QR.",
     description:
-      "Sistem pengelolaan data perjalanan dinas (sistem internal perusahaan, tidak ada tautan publik). Inti datanya adalah view PostgreSQL sc_trx.v_dinas di atas tabel sc_trx.dinas yang di-join ke tabel master sc_mst (karyawan, departemen, subdepartemen, jabatan, trxtype, kategori, destination_type, kotakab). View ini dioptimasi agar query data dinas tetap cepat.",
+      "Platform undangan pernikahan digital yang live di undangankita.yogalab.my.id: 9 template dengan 3 gaya layout berbeda (klasik, modern, botanikal), paket aktif 30/90/180 hari, checkout Midtrans (popup Snap) plus opsi pembayaran QRIS manual, halaman publik /invitation/{slug}, RSVP & buku tamu, kelola tamu dengan QR check-in dan layar sapa, serta dashboard admin dan pengguna. Data persisten memakai Supabase agar konsisten lintas instance serverless.",
     thumbnailIpfsHash: "",
-    techStack: ["PostgreSQL", "SQL"],
-    featured: false,
+    techStack: ["Next.js", "TypeScript", "Supabase", "Midtrans", "Tailwind CSS", "Vercel"],
+    liveUrl: "https://undangankita.yogalab.my.id",
+    githubUrl: "https://github.com/yoga777/undangan-digital",
+    featured: true,
     caseStudy: {
       problem:
-        "Data perjalanan dinas tersebar di tabel transaksi dan banyak tabel master, sehingga query laporan menjadi berat dan lambat.",
+        "Undangan cetak mahal, lama dibuat, dan sulit diubah; pasangan membutuhkan undangan digital yang bisa dibuat dan dibagikan sendiri dengan pembayaran yang teraktivasi otomatis.",
       architecture:
-        "Satu view terpadu sc_trx.v_dinas menggabungkan sc_trx.dinas dengan seluruh tabel master sc_mst yang relevan.",
+        "Next.js App Router dengan lapisan data Supabase (satu baris JSONB app_state) supaya penulisan data — RSVP, check-in, order, registrasi — konsisten lintas instance Vercel; sesi memakai cookie bertanda tangan HMAC-SHA256; pembayaran via popup Snap Midtrans dan mode QRIS manual dengan konfirmasi admin.",
       solution:
-        "Query view dioptimasi (struktur join dan pemilihan kolom) sehingga pengambilan data dinas untuk kebutuhan laporan menjadi jauh lebih efisien.",
+        "MVP live di hari yang sama: katalog 9 template tertanam di homepage, editor dengan pratinjau nama tamu, aktivasi undangan otomatis setelah pembayaran terverifikasi, check-in tamu via QR yang idempoten, dan mode gelap di seluruh platform.",
     },
   },
 ];
