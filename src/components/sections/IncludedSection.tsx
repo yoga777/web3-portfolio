@@ -192,10 +192,13 @@ export default function IncludedSection() {
       // jauh lebih kecil (210px) dan radius X dibuat lebar sampai pusat
       // kartu samping melewati tepi layar (vw/2 + 0,3×lebar kartu) supaya
       // orbit terbaca sebagai ring, bukan tumpukan kartu di tengah.
+      // Radius Y mobile diperlebar (0,21 -> 0,30 vh, masukan user
+      // 2026-12-02): kartu atas/bawah terlalu mepet ke label di tengah;
+      // kini ring mengisi tinggi layar seperti komposisi sumbernya.
       const narrow = vw < 900;
       const cardW = narrow ? Math.min(210, vw * 0.54) : 414;
       const rx = (narrow ? vw / 2 + 0.3 * cardW : Math.min(vw * 0.234, 460)) * (1 + 0.6 * exitFrac);
-      const ry = vh * (narrow ? 0.21 : 0.243) * (1 + 0.38 * exitFrac);
+      const ry = vh * (narrow ? 0.3 : 0.243) * (1 + 0.38 * exitFrac);
       const fadeIn = Math.min(1, rf * 2.2);
       cardRefs.current.forEach((el, i) => {
         if (!el) return;
@@ -281,7 +284,7 @@ export default function IncludedSection() {
           >
             <Heading />
           </div>
-          <div className="absolute left-1/2 top-[52%] h-0 w-0 sm:top-1/2">
+          <div className="absolute left-1/2 top-[54%] h-0 w-0 min-[900px]:top-1/2">
             {features.map((f, i) => (
               <div
                 key={f.title}
