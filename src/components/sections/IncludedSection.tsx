@@ -198,7 +198,7 @@ export default function IncludedSection() {
       const narrow = vw < 900;
       const cardW = narrow ? Math.min(210, vw * 0.54) : 414;
       const rx = (narrow ? vw / 2 + 0.3 * cardW : Math.min(vw * 0.234, 460)) * (1 + 0.6 * exitFrac);
-      const ry = vh * (narrow ? 0.3 : 0.243) * (1 + 0.38 * exitFrac);
+      const ry = vh * (narrow ? 0.19 : 0.243) * (1 + 0.38 * exitFrac);
       const fadeIn = Math.min(1, rf * 2.2);
       cardRefs.current.forEach((el, i) => {
         if (!el) return;
@@ -217,7 +217,10 @@ export default function IncludedSection() {
           // menyusut ke ±0,68 dan memudar, kartu belakang tinggal ±0,2
           // opacity dengan blur sampai 8px. Tanpa ini kartu-kartu besar
           // bertabrakan di tengah dan orbit terbaca sebagai tumpukan.
-          scale = (0.45 + 0.55 * Math.pow(depth, 3)) * (0.45 + 0.55 * rf);
+          // Kartu depan diskalakan naik sampai ±1,39× (faktor u=1,39 di
+          // kode sumbernya) — satu kartu hero lebar ±73% layar di bawah
+          // judul, sisanya mengintip dari tepi / jadi bayangan buram.
+          scale = (0.45 + 0.55 * Math.pow(depth, 3)) * (1 + 0.39 * Math.pow(depth, 8)) * (0.45 + 0.55 * rf);
           blur = (1 - depth) * 8 * rf + exitFrac * 4;
           opacity = (0.2 + 0.8 * Math.pow(depth, 2)) * fadeIn * exitFade;
         }
@@ -294,7 +297,7 @@ export default function IncludedSection() {
           >
             <Heading />
           </div>
-          <div className="absolute left-1/2 top-[54%] h-0 w-0 min-[900px]:top-1/2">
+          <div className="absolute left-1/2 top-1/2 h-0 w-0">
             {features.map((f, i) => (
               <div
                 key={f.title}
