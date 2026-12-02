@@ -151,6 +151,7 @@ export default function IncludedSection() {
     // scroll yang kasar. Loop rAF hanya bekerja saat section dekat layar.
     let target = 0;
     let display = -1; // -1 = belum pernah digambar
+    let lastEntry = -1;
     let raf = 0;
     let alive = true;
 
@@ -162,11 +163,15 @@ export default function IncludedSection() {
       return r;
     };
 
-    const draw = (p: number) => {
+    const draw = (p: number, entry: number) => {
       const vw = window.innerWidth;
       const vh = sticky ? sticky.clientHeight : window.innerHeight;
       const active = p * 6.0; // satu putaran penuh dalam pin: setiap kartu kebagian posisi depan yang tajam
-      const g = Math.max(0, Math.min(1, p / 0.12));
+      // Kartu mulai terbentuk sejak section memasuki layar (entry 0→1 saat
+      // tepi atas wrapper bergerak dari bawah layar ke atas layar), bukan
+      // baru setelah pin mulai — supaya tidak ada rentang scroll kosong
+      // antara section sebelumnya dan konten orbit ini.
+      const g = Math.max(Math.max(0, Math.min(1, p / 0.12)), entry);
       const grow = g * g * (3 - 2 * g);
       const rf = grow;
       // Fase keluar (terukur ulang di sumber 2026-12-02): setelah pin lepas,
@@ -209,17 +214,20 @@ export default function IncludedSection() {
       const r = measure();
       const vh = window.innerHeight;
       if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) return; // jauh dari layar: diam
+      const entry = r.top <= 0 ? 1 : Math.max(0, Math.min(1, 1 - r.top / vh));
       if (display < 0) display = target;
       const diff = target - display;
-      if (Math.abs(diff) < 0.00005) {
+      if (Math.abs(diff) < 0.00005 && Math.abs(entry - lastEntry) < 0.001) {
         if (display !== target) {
           display = target;
-          draw(display);
+          lastEntry = entry;
+          draw(display, entry);
         }
         return;
       }
       display += diff * 0.135; // pegas: kejar target dengan redaman
-      draw(display);
+      lastEntry = entry;
+      draw(display, entry);
     };
     raf = requestAnimationFrame(loop);
     return () => {
