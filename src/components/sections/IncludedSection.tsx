@@ -208,9 +208,19 @@ export default function IncludedSection() {
         const stackY = i * 2.5 * (1 - rf);
         const x = rx * Math.sin(a) * rf + stackX;
         const y = ry * Math.cos(a) * rf + stackY;
-        const scale = (0.52 + 0.48 * depth) * (0.45 + 0.55 * rf);
-        const blur = Math.pow(1 - depth, 0.7) * 4 * rf + exitFrac * 4;
-        const opacity = (0.3 + 0.7 * Math.pow(depth, 1.5)) * fadeIn * exitFade;
+        let scale = (0.52 + 0.48 * depth) * (0.45 + 0.55 * rf);
+        let blur = Math.pow(1 - depth, 0.7) * 4 * rf + exitFrac * 4;
+        let opacity = (0.3 + 0.7 * Math.pow(depth, 1.5)) * fadeIn * exitFade;
+        if (narrow) {
+          // Kurva kedalaman sumbernya jauh lebih tajam (pangkat 8 di kode
+          // mereka): hanya kartu depan yang besar & jelas; tetangga ±60°
+          // menyusut ke ±0,68 dan memudar, kartu belakang tinggal ±0,2
+          // opacity dengan blur sampai 8px. Tanpa ini kartu-kartu besar
+          // bertabrakan di tengah dan orbit terbaca sebagai tumpukan.
+          scale = (0.45 + 0.55 * Math.pow(depth, 3)) * (0.45 + 0.55 * rf);
+          blur = (1 - depth) * 8 * rf + exitFrac * 4;
+          opacity = (0.2 + 0.8 * Math.pow(depth, 2)) * fadeIn * exitFade;
+        }
         el.style.transform =
           `translate3d(-50%, -50%, 0) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
         el.style.filter = blur > 0.15 ? `blur(${blur.toFixed(1)}px)` : "none";
