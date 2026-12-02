@@ -170,8 +170,14 @@ export default function IncludedSection() {
       // Kartu mulai terbentuk sejak section memasuki layar (entry 0→1 saat
       // tepi atas wrapper bergerak dari bawah layar ke atas layar), bukan
       // baru setelah pin mulai — supaya tidak ada rentang scroll kosong
-      // antara section sebelumnya dan konten orbit ini.
-      const g = Math.max(Math.max(0, Math.min(1, p / 0.12)), entry);
+      // antara section sebelumnya dan konten orbit ini. Kurva entry dibuat
+      // jenuh di 0,55: judul berada di tengah sticky 100vh sehingga baru
+      // masuk layar setelah ±50% perjalanan pendekatan; kartu harus sudah
+      // menyebar penuh tepat saat judul mengintip, dan kartu atas (yang
+      // posisinya ±0,24 vh di atas judul) terlihat lebih dulu seperti di
+      // sumber aslinya.
+      const gEntry = Math.max(0, Math.min(1, entry / 0.55));
+      const g = Math.max(Math.max(0, Math.min(1, p / 0.12)), gEntry);
       const grow = g * g * (3 - 2 * g);
       const rf = grow;
       // Fase keluar (terukur ulang di sumber 2026-12-02): setelah pin lepas,
@@ -184,7 +190,7 @@ export default function IncludedSection() {
       const exitFade = 1 - exitFrac;
       const rx = Math.min(vw * 0.234, 460) * (1 + 0.6 * exitFrac);
       const ry = vh * 0.243 * (1 + 0.38 * exitFrac);
-      const fadeIn = Math.min(1, rf * 1.5);
+      const fadeIn = Math.min(1, rf * 2.2);
       cardRefs.current.forEach((el, i) => {
         if (!el) return;
         const a = ((active - i) / n) * Math.PI * 2;
