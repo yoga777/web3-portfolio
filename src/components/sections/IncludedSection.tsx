@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 // gerak diadaptasi dari section "Semua Sudah Termasuk" di UndanganKita
 // (undangankita.yogalab.my.id), yang mengikuti pengukuran pixel section
 // "The Struggle" di veloxthemes.com: latar terang #F1F1F1, wrapper pin
-// 2,62× tinggi viewport, judul besar di tengah, kartu putih 414px
+// 2,25× tinggi viewport (dipadatkan dari 2,62×; sumber asli 2,8× tetapi fase masuk/keluarnya jauh lebih singkat), judul besar di tengah, kartu putih 414px
 // radius 22px mengorbit di sekelilingnya; progres scroll dikejar pegas
 // (spring) setiap frame, hanya kartu depan yang tajam, sisanya blur;
 // saat section ditinggalkan kartu berpencar sambil memudar.
@@ -166,16 +166,16 @@ export default function IncludedSection() {
       const vw = window.innerWidth;
       const vh = sticky ? sticky.clientHeight : window.innerHeight;
       const active = p * 6.0; // satu putaran penuh dalam pin: setiap kartu kebagian posisi depan yang tajam
-      const g = Math.max(0, Math.min(1, p / 0.18));
+      const g = Math.max(0, Math.min(1, p / 0.12));
       const grow = g * g * (3 - 2 * g);
       const rf = grow;
-      // Fase keluar (terukur di sumber): setelah pin lepas, selama ±0,40 vh
-      // scroll berikutnya sebaran horizontal membesar ±50%, vertikal ±32%,
-      // dan semua kartu memudar sampai hilang — judul tidak ikut memudar,
-      // ia bergeser kaku mengikuti scroll seperti sticky yang lepas.
+      // Fase keluar (terukur ulang di sumber 2026-12-02): setelah pin lepas,
+      // kartu berpencar + memudar hanya dalam ±0,10–0,15 vh scroll — jauh
+      // lebih cepat dari versi sebelumnya (0,40 vh) yang menyisakan pita
+      // kosong panjang sebelum section berikutnya.
       const total = wrap.getBoundingClientRect().height - window.innerHeight;
       const exitVh = total > 0 ? Math.max(0, (p - 1) * total) / window.innerHeight : 0;
-      const exitFrac = Math.max(0, Math.min(1, exitVh / 0.4));
+      const exitFrac = Math.max(0, Math.min(1, exitVh / 0.15));
       const exitFade = 1 - exitFrac;
       const rx = Math.min(vw * 0.234, 460) * (1 + 0.6 * exitFrac);
       const ry = vh * 0.243 * (1 + 0.38 * exitFrac);
@@ -247,7 +247,7 @@ export default function IncludedSection() {
 
   return (
     <section id="layanan" className="border-t border-stone-200 bg-[#f1f1f1] dark:border-slate-800 dark:bg-slate-900">
-      <div ref={wrapRef} className="relative" style={{ height: "262vh" }}>
+      <div ref={wrapRef} className="relative" style={{ height: "225vh" }}>
         <div className="sticky top-0 h-[100svh] overflow-hidden">
           <div
             ref={headRef}

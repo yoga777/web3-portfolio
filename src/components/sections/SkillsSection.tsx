@@ -121,7 +121,7 @@ function EndorseButton({ skillName }: { skillName: string }) {
 export default function SkillsSection() {
   return (
     <section id="skills" className="border-t border-zinc-200 dark:border-zinc-900">
-      <div className="mx-auto w-full max-w-6xl px-4 py-20 sm:px-6">
+      <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
         <Reveal>
           <h2 className="text-3xl font-bold tracking-tight">Tech Stack & Skills</h2>
           <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
