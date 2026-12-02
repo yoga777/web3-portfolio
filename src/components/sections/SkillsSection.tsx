@@ -179,9 +179,9 @@ export default function SkillsSection() {
                               aria-label={`Level: ${skill.proficiency}`}
                             >
                               <motion.div
-                                className="h-full rounded-full bg-blue-600 dark:bg-blue-500"
-                                initial={{ width: 0 }}
-                                whileInView={{ width: `${proficiencyLevel(skill.proficiency)}%` }}
+                                className="h-full origin-left rounded-full bg-blue-600 dark:bg-blue-500"
+                                initial={{ scaleX: 0 }}
+                                whileInView={{ scaleX: proficiencyLevel(skill.proficiency) / 100 }}
                                 viewport={{ once: true, margin: "-40px" }}
                                 transition={{
                                   duration: 0.9,

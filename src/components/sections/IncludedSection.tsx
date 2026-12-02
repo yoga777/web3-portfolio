@@ -189,7 +189,7 @@ export default function IncludedSection() {
         const x = rx * Math.sin(a) * rf + stackX;
         const y = ry * Math.cos(a) * rf + stackY;
         const scale = (0.52 + 0.48 * depth) * (0.45 + 0.55 * rf);
-        const blur = Math.pow(1 - depth, 0.7) * 7 * rf + exitFrac * 7;
+        const blur = Math.pow(1 - depth, 0.7) * 4 * rf + exitFrac * 4;
         const opacity = (0.3 + 0.7 * Math.pow(depth, 1.5)) * fadeIn * exitFade;
         el.style.transform =
           `translate3d(-50%, -50%, 0) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
@@ -208,7 +208,7 @@ export default function IncludedSection() {
       raf = requestAnimationFrame(loop);
       const r = measure();
       const vh = window.innerHeight;
-      if (r.bottom < -vh || r.top > vh * 2) return; // jauh dari layar: diam
+      if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) return; // jauh dari layar: diam
       if (display < 0) display = target;
       const diff = target - display;
       if (Math.abs(diff) < 0.00005) {
