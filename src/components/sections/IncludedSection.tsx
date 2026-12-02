@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 // gerak diadaptasi dari section "Semua Sudah Termasuk" di UndanganKita
 // (undangankita.yogalab.my.id), yang mengikuti pengukuran pixel section
 // "The Struggle" di veloxthemes.com: latar terang #F1F1F1, wrapper pin
-// 2,25× tinggi viewport (dipadatkan dari 2,62×; sumber asli 2,8× tetapi fase masuk/keluarnya jauh lebih singkat), judul besar di tengah, kartu putih 414px
+// 2,05× tinggi viewport (dipadatkan bertahap dari 2,62×; sumber asli 2,8× tetapi fase masuk/keluarnya jauh lebih singkat), judul besar di tengah orbit, kartu putih 414px
 // radius 22px mengorbit di sekelilingnya; progres scroll dikejar pegas
 // (spring) setiap frame, hanya kartu depan yang tajam, sisanya blur;
 // saat section ditinggalkan kartu berpencar sambil memudar.
@@ -131,6 +131,7 @@ function Heading() {
 export default function IncludedSection() {
   const features = FEATURES;
   const wrapRef = useRef<HTMLDivElement>(null);
+  const headRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [reduced, setReduced] = useState(false);
   const n = features.length;
@@ -207,6 +208,10 @@ export default function IncludedSection() {
         el.style.opacity = opacity.toFixed(2);
         el.style.zIndex = String(Math.round(depth * 40));
       });
+      if (headRef.current) {
+        headRef.current.style.opacity = (0.25 + 0.75 * grow).toFixed(2);
+        headRef.current.style.transform = `translateY(calc(-50% + ${((1 - grow) * 30).toFixed(1)}px))`;
+      }
     };
 
     const loop = () => {
@@ -256,16 +261,20 @@ export default function IncludedSection() {
 
   return (
     <section id="layanan" className="border-t border-stone-200 bg-[#f1f1f1] dark:border-slate-800 dark:bg-slate-900">
-      {/* Judul di flow normal di atas section (restruktur 2026-12-02, pilihan
-          user): langsung terlihat begitu section masuk layar seperti section
-          lain, tidak lagi menunggu di tengah layar sticky — jarak kosong
-          antara konten sebelumnya dan judul hilang. Orbit berjalan di
-          sticky di bawahnya. */}
-      <div className="mx-auto w-full max-w-6xl px-4 pt-16 sm:px-6">
-        <Heading />
-      </div>
-      <div ref={wrapRef} className="relative" style={{ height: "225vh" }}>
+      <div ref={wrapRef} className="relative" style={{ height: "205vh" }}>
         <div className="sticky top-0 h-[100svh] overflow-hidden">
+          {/* Label + judul di tengah orbit (komposisi asli; sempat dipindah
+              ke flow atas pada restruktur 2026-12-02, lalu user memilih
+              kembali ke tengah orbit). Kurva masuk berbasis entry membuat
+              kartu terbentuk selama pendekatan, jadi judul tiba dalam
+              keadaan orbit sudah menyebar. */}
+          <div
+            ref={headRef}
+            className="absolute inset-x-0 top-[47%] z-50 px-4 will-change-[opacity,transform] sm:top-1/2"
+            style={{ transform: "translateY(calc(-50% + 30px))", opacity: 0.25 }}
+          >
+            <Heading />
+          </div>
           <div className="absolute left-1/2 top-[52%] h-0 w-0 sm:top-1/2">
             {features.map((f, i) => (
               <div

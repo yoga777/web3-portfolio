@@ -84,7 +84,7 @@ export default function GuestbookSection() {
 
   return (
     <section id="guestbook" className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-900 dark:bg-zinc-950">
-      <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+      <div className="mx-auto w-full max-w-6xl px-4 pb-16 pt-8 sm:px-6">
         <Reveal>
           <h2 className="text-3xl font-bold tracking-tight">On-Chain Guestbook & Tipping</h2>
           <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
