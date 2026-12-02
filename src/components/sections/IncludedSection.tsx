@@ -96,21 +96,21 @@ const ICONS: Record<string, React.ReactNode> = {
 
 function CardFace({ title, desc, icon }: OrbitFeature) {
   return (
-    <div className="w-full rounded-[22px] bg-white px-6 py-7 shadow-[0_4px_16px_rgba(0,0,0,0.06)] dark:bg-slate-800 dark:shadow-[0_4px_16px_rgba(0,0,0,0.45)] sm:px-[39px] sm:py-[38px]">
-      <div className="flex items-start gap-5 sm:gap-[30px]">
+    <div className="w-full rounded-[14px] bg-white px-4 py-4 shadow-[0_4px_16px_rgba(0,0,0,0.06)] dark:bg-slate-800 dark:shadow-[0_4px_16px_rgba(0,0,0,0.45)] min-[900px]:rounded-[22px] min-[900px]:px-[39px] min-[900px]:py-[38px]">
+      <div className="flex items-start gap-3 min-[900px]:gap-[30px]">
         <svg
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.7"
-          className="mt-[1px] h-7 w-7 shrink-0 text-[#0a0a0a] dark:text-white sm:h-8 sm:w-8"
+          className="mt-[1px] h-6 w-6 shrink-0 text-[#0a0a0a] dark:text-white min-[900px]:h-8 min-[900px]:w-8"
           aria-hidden="true"
         >
           {ICONS[icon] ?? ICONS.monitor}
         </svg>
-        <h3 className="font-sans text-xl font-bold leading-tight tracking-tight text-[#0a0a0a] dark:text-white sm:text-2xl">{title}</h3>
+        <h3 className="font-sans text-[15px] font-bold leading-tight tracking-tight text-[#0a0a0a] dark:text-white min-[900px]:text-2xl">{title}</h3>
       </div>
-      <p className="mt-5 pl-[52px] text-[17px] leading-[28px] text-[#5e5e5e] dark:text-slate-300 sm:mt-7 sm:pl-[62px] sm:text-[19px] sm:leading-[33px]">{desc}</p>
+      <p className="mt-3 pl-9 text-[13px] leading-[20px] text-[#5e5e5e] dark:text-slate-300 min-[900px]:mt-7 min-[900px]:pl-[62px] min-[900px]:text-[19px] min-[900px]:leading-[33px]">{desc}</p>
     </div>
   );
 }
@@ -118,10 +118,10 @@ function CardFace({ title, desc, icon }: OrbitFeature) {
 function Heading() {
   return (
     <>
-      <p className="text-center text-sm font-medium text-[#5e5e5e] dark:text-slate-400">
+      <p className="text-center text-xs font-medium text-[#5e5e5e] dark:text-slate-400 min-[900px]:text-sm">
         Layanan & keahlian yang saya tawarkan
       </p>
-      <h2 className="mt-4 text-center font-sans text-4xl font-bold leading-[1.2] tracking-tight text-[#0a0a0a] dark:text-white sm:text-[40px]">
+      <h2 className="mt-4 text-center font-sans text-[28px] font-bold leading-[1.2] tracking-tight text-[#0a0a0a] dark:text-white min-[900px]:text-[40px]">
         Yang Bisa Saya Kerjakan
       </h2>
     </>
@@ -188,8 +188,14 @@ export default function IncludedSection() {
       const exitVh = total > 0 ? Math.max(0, (p - 1) * total) / window.innerHeight : 0;
       const exitFrac = Math.max(0, Math.min(1, exitVh / 0.15));
       const exitFade = 1 - exitFrac;
-      const rx = Math.min(vw * 0.234, 460) * (1 + 0.6 * exitFrac);
-      const ry = vh * 0.243 * (1 + 0.38 * exitFrac);
+      // Layar sempit (<900px, mengikuti model responsif sumbernya): kartu
+      // jauh lebih kecil (210px) dan radius X dibuat lebar sampai pusat
+      // kartu samping melewati tepi layar (vw/2 + 0,3×lebar kartu) supaya
+      // orbit terbaca sebagai ring, bukan tumpukan kartu di tengah.
+      const narrow = vw < 900;
+      const cardW = narrow ? Math.min(210, vw * 0.54) : 414;
+      const rx = (narrow ? vw / 2 + 0.3 * cardW : Math.min(vw * 0.234, 460)) * (1 + 0.6 * exitFrac);
+      const ry = vh * (narrow ? 0.21 : 0.243) * (1 + 0.38 * exitFrac);
       const fadeIn = Math.min(1, rf * 2.2);
       cardRefs.current.forEach((el, i) => {
         if (!el) return;
@@ -270,7 +276,7 @@ export default function IncludedSection() {
               keadaan orbit sudah menyebar. */}
           <div
             ref={headRef}
-            className="absolute inset-x-0 top-[47%] z-50 px-4 will-change-[opacity,transform] sm:top-1/2"
+            className="absolute inset-x-0 top-[15%] z-50 px-4 will-change-[opacity,transform] min-[900px]:top-1/2"
             style={{ transform: "translateY(calc(-50% + 30px))", opacity: 0.25 }}
           >
             <Heading />
@@ -282,7 +288,7 @@ export default function IncludedSection() {
                 ref={(el) => {
                   cardRefs.current[i] = el;
                 }}
-                className="absolute left-0 top-0 w-[min(414px,88vw)] will-change-[transform,filter,opacity] [backface-visibility:hidden]"
+                className="absolute left-0 top-0 w-[min(210px,54vw)] will-change-[transform,filter,opacity] [backface-visibility:hidden] min-[900px]:w-[414px]"
                 style={{ opacity: 0 }}
               >
                 <CardFace {...f} />
