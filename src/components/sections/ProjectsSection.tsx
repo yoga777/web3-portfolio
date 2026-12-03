@@ -9,7 +9,7 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
-import { projects, type Project } from "@/data/portfolio";
+import { profile, projects, type Project } from "@/data/portfolio";
 import { resolveIpfsUrl, ipfsImgFallback } from "@/lib/ipfs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -172,6 +172,18 @@ export default function ProjectsSection() {
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           />
+          {profile.socials.github && (
+            <a
+              href={profile.socials.github}
+              target="_blank"
+              rel="noreferrer"
+              className="mt-5 inline-block"
+            >
+              <Button variant="outline" size="sm">
+                GitHub ↗
+              </Button>
+            </a>
+          )}
         </Reveal>
 
         <div className="mt-8 flex flex-wrap gap-2">

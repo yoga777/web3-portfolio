@@ -113,16 +113,7 @@ export function HeroSection() {
           transition={{ duration: 0.5, delay: 0.32 }}
           className="flex flex-wrap items-center gap-4 text-sm text-zinc-600 dark:text-zinc-400"
         >
-          {profile.socials.github && (
-            <a
-              href={profile.socials.github}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-zinc-950 dark:hover:text-white"
-            >
-              GitHub ↗
-            </a>
-          )}
+
           {profile.socials.linkedin && (
             <a
               href={profile.socials.linkedin}
