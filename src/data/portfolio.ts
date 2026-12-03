@@ -303,6 +303,7 @@ export const projects: Project[] = [
     description:
       "Modul Human Resource Management System pada monolit web.erpro (Django) di PT Nusantara Jaya Raya Mujur. Mengelola struktur organisasi perusahaan — departemen dan sub-departemen yang dapat berisi banyak unit sekaligus melalui konfigurasi token setup — dan terintegrasi dengan modul-modul ERPro lain dalam satu basis kode serta satu skema otorisasi. Aplikasi internal, tidak ada tautan publik.",
     thumbnailIpfsHash: "",
+    thumbnail: "/projects/hrms.svg",
     techStack: ["Python", "Django", "PostgreSQL"],
     featured: false,
   },
@@ -316,6 +317,7 @@ export const projects: Project[] = [
     description:
       "Infrastruktur continuous integration / continuous deployment berbasis Jenkins yang dipakai untuk mengotomatiskan proses build dan deployment aplikasi internal di PT Nusantara Jaya Raya Mujur, menggantikan langkah deploy manual yang rawan kesalahan dan tidak konsisten antar lingkungan.",
     thumbnailIpfsHash: "",
+    thumbnail: "/projects/jenkins.svg",
     techStack: ["Jenkins", "CI/CD", "Linux", "Git"],
     featured: false,
   },
@@ -329,6 +331,7 @@ export const projects: Project[] = [
     description:
       "web.erpro adalah platform web internal berbasis Django (ASGI/Daphne) tempat saya bekerja sebagai IT Developer di PT Nusantara Jaya Raya Mujur sejak Feb 2025. Di dalamnya saya mengembangkan dan memelihara SalesDashboard — dashboard analitik penjualan dengan drilldown multi-dimensi (cabang, wilayah, area, rayon, produk, sales), target 4 layer, grafik tren dan ranking pencapaian — modul Audit untuk kategori operasional (penjadwalan dan form audit), serta optimasi performa berat: query yang semula berjalan puluhan detik dipercepat lewat rekonsiliasi skema, indeks database, penyaringan SQL yang tepat, dan dataset bersama berkunci antrean.",
     thumbnailIpfsHash: "",
+    thumbnail: "/projects/web-erpro.svg",
     techStack: ["Python", "Django", "PostgreSQL", "JavaScript", "Daphne"],
     featured: true,
   },
@@ -342,6 +345,7 @@ export const projects: Project[] = [
     description:
       "Aplikasi CRM mobile dalam ekosistem sistem internal PT Nusantara Jaya Raya Mujur, dipakai tim sales untuk mengakses data pelanggan dan aktivitas penjualan saat berada di lapangan. Merupakan aplikasi internal perusahaan sehingga detail teknis dan tautan distribusinya tidak ditampilkan di sini.",
     thumbnailIpfsHash: "",
+    thumbnail: "/projects/mobile-crm.svg",
     techStack: ["Mobile App", "REST API"],
     featured: false,
   },
@@ -355,6 +359,7 @@ export const projects: Project[] = [
     description:
       "Proyek internal bernama Nusantara Plus, dikembangkan dan dijalankan di lingkungan lokal perusahaan sebagai bagian dari pengembangan sistem di PT Nusantara Jaya Raya Mujur. Domain publik nusantara.plus saat ini terparkir untuk dijual dan tidak mengarah ke aplikasi ini, sehingga tidak ada tautan live yang ditampilkan.",
     thumbnailIpfsHash: "",
+    thumbnail: "/projects/nusantara-plus.svg",
     techStack: ["Python", "Django", "PostgreSQL"],
     featured: false,
   },
