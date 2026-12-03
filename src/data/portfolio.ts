@@ -341,12 +341,12 @@ export const projects: Project[] = [
     slug: "mobile-crm",
     category: "Mobile",
     summary:
-      "Aplikasi CRM versi mobile untuk tim sales: akses data pelanggan dan aktivitas penjualan langsung dari perangkat mobile.",
+      "Aplikasi Android untuk tim sales lapangan (Nusantara Mobile): absen & check-in kunjungan, merchandising, booking order, piutang, dan histori transaksi.",
     description:
-      "Aplikasi CRM mobile dalam ekosistem sistem internal PT Nusantara Jaya Raya Mujur, dipakai tim sales untuk mengakses data pelanggan dan aktivitas penjualan saat berada di lapangan. Merupakan aplikasi internal perusahaan sehingga detail teknis dan tautan distribusinya tidak ditampilkan di sini.",
+      "Aplikasi CRM mobile (Android) dalam ekosistem PT Nusantara Jaya Raya Mujur, dipakai tim sales saat bekerja di lapangan. Menu utamanya mencakup Absen Kantor dan Check In kunjungan, Merchandising, Booking order, pemantauan Over Due dan Piutang, serta Histori Pengambilan dan Histori Pembayaran — dengan basis data lokal dan replikasi data ke server. Merupakan aplikasi internal perusahaan sehingga tautan distribusinya tidak ditampilkan di sini.",
     thumbnailIpfsHash: "",
     thumbnail: "/projects/mobile-crm.svg",
-    techStack: ["Mobile App", "REST API"],
+    techStack: ["Android", "SQLite", "REST API"],
     featured: false,
   },
   {
@@ -355,12 +355,12 @@ export const projects: Project[] = [
     slug: "nusantara-plus",
     category: "FullStack",
     summary:
-      "Proyek internal Nusantara Plus yang dikembangkan dan dijalankan di lingkungan lokal PT Nusantara Jaya Raya Mujur.",
+      "Super-app karyawan berbasis Flutter di PT Nusantara Jaya Raya Mujur: presensi, cuti, dan akses ke modul NIS, SFA, HRMS, dan TMS dalam satu aplikasi.",
     description:
-      "Proyek internal bernama Nusantara Plus, dikembangkan dan dijalankan di lingkungan lokal perusahaan sebagai bagian dari pengembangan sistem di PT Nusantara Jaya Raya Mujur. Domain publik nusantara.plus saat ini terparkir untuk dijual dan tidak mengarah ke aplikasi ini, sehingga tidak ada tautan live yang ditampilkan.",
+      "Nusantara Plus adalah aplikasi mobile karyawan (Flutter, lintas platform) di PT Nusantara Jaya Raya Mujur. Layar utamanya menampilkan kartu karyawan dengan sisa cuti dan masa kerja, presensi hari ini (check-in/check-out), vCard, serta pintu masuk ke modul-modul internal: NIS, SFA, HRMS, dan TMS. Merupakan aplikasi internal perusahaan; domain publik nusantara.plus saat ini terparkir untuk dijual dan tidak mengarah ke aplikasi ini, sehingga tidak ada tautan live yang ditampilkan.",
     thumbnailIpfsHash: "",
     thumbnail: "/projects/nusantara-plus.svg",
-    techStack: ["Python", "Django", "PostgreSQL"],
+    techStack: ["Flutter", "Dart", "REST API"],
     featured: false,
   },
 ];
