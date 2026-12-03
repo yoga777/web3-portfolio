@@ -278,4 +278,84 @@ export const projects: Project[] = [
         "MVP live di hari yang sama: katalog 9 template tertanam di homepage, editor dengan pratinjau nama tamu, aktivasi undangan otomatis setelah pembayaran terverifikasi, check-in tamu via QR yang idempoten, dan mode gelap di seluruh platform.",
     },
   },
+  {
+    id: "gamelab",
+    title: "Gamelab Indonesia",
+    slug: "gamelab-indonesia",
+    category: "FullStack",
+    summary:
+      "Platform peningkatan skill digital (magang, pelatihan, karir) milik PT Educa Sisfomedia Indonesia — tempat saya bekerja sebagai developer pada 2023–2025.",
+    description:
+      "Gamelab.ID adalah platform 'Optimize Your Digital Skills' dari PT Educa Sisfomedia Indonesia (Ekosistem GAMELAB by Educa): program magang, pelatihan bersertifikat industri, dan penyiapan karir untuk lulusan SMK dan kampus. Selama bekerja di PT Educa Sisfomedia Indonesia (Jan 2023 – Jan 2025), saya berkontribusi sebagai developer dalam pengembangan platform pembelajaran interaktifnya.",
+    thumbnailIpfsHash: "",
+    thumbnail: "https://image.thum.io/get/width/1200/crop/630/noanimate/https://www.gamelab.id/",
+    techStack: ["PHP", "JavaScript", "MySQL"],
+    liveUrl: "https://www.gamelab.id/",
+    featured: true,
+  },
+  {
+    id: "hrms",
+    title: "HRMS — Human Resource Management System",
+    slug: "hrms-erpro",
+    category: "FullStack",
+    summary:
+      "Modul HRMS berbasis Django dalam ekosistem ERPro di PT Nusantara Jaya Raya Mujur: struktur departemen & sub-departemen dan konfigurasi HR.",
+    description:
+      "Modul Human Resource Management System pada monolit web.erpro (Django) di PT Nusantara Jaya Raya Mujur. Mengelola struktur organisasi perusahaan — departemen dan sub-departemen yang dapat berisi banyak unit sekaligus melalui konfigurasi token setup — dan terintegrasi dengan modul-modul ERPro lain dalam satu basis kode serta satu skema otorisasi. Aplikasi internal, tidak ada tautan publik.",
+    thumbnailIpfsHash: "",
+    techStack: ["Python", "Django", "PostgreSQL"],
+    featured: false,
+  },
+  {
+    id: "jenkins-cicd",
+    title: "Jenkins CI/CD",
+    slug: "jenkins-cicd",
+    category: "FullStack",
+    summary:
+      "Server CI/CD Jenkins untuk otomatisasi build dan deployment proyek-proyek internal perusahaan.",
+    description:
+      "Infrastruktur continuous integration / continuous deployment berbasis Jenkins yang dipakai untuk mengotomatiskan proses build dan deployment aplikasi internal di PT Nusantara Jaya Raya Mujur, menggantikan langkah deploy manual yang rawan kesalahan dan tidak konsisten antar lingkungan.",
+    thumbnailIpfsHash: "",
+    techStack: ["Jenkins", "CI/CD", "Linux", "Git"],
+    featured: false,
+  },
+  {
+    id: "web-erpro",
+    title: "web.erpro — Platform Web ERPro",
+    slug: "web-erpro",
+    category: "FullStack",
+    summary:
+      "Platform web internal berbasis Django di PT Nusantara Jaya Raya Mujur: SalesDashboard analitik penjualan, modul Audit operasional, HRMS, dan modul bisnis lainnya.",
+    description:
+      "web.erpro adalah platform web internal berbasis Django (ASGI/Daphne) tempat saya bekerja sebagai IT Developer di PT Nusantara Jaya Raya Mujur sejak Feb 2025. Di dalamnya saya mengembangkan dan memelihara SalesDashboard — dashboard analitik penjualan dengan drilldown multi-dimensi (cabang, wilayah, area, rayon, produk, sales), target 4 layer, grafik tren dan ranking pencapaian — modul Audit untuk kategori operasional (penjadwalan dan form audit), serta optimasi performa berat: query yang semula berjalan puluhan detik dipercepat lewat rekonsiliasi skema, indeks database, penyaringan SQL yang tepat, dan dataset bersama berkunci antrean.",
+    thumbnailIpfsHash: "",
+    techStack: ["Python", "Django", "PostgreSQL", "JavaScript", "Daphne"],
+    featured: true,
+  },
+  {
+    id: "mobile-crm",
+    title: "mobile.crm — CRM Mobile",
+    slug: "mobile-crm",
+    category: "Mobile",
+    summary:
+      "Aplikasi CRM versi mobile untuk tim sales: akses data pelanggan dan aktivitas penjualan langsung dari perangkat mobile.",
+    description:
+      "Aplikasi CRM mobile dalam ekosistem sistem internal PT Nusantara Jaya Raya Mujur, dipakai tim sales untuk mengakses data pelanggan dan aktivitas penjualan saat berada di lapangan. Merupakan aplikasi internal perusahaan sehingga detail teknis dan tautan distribusinya tidak ditampilkan di sini.",
+    thumbnailIpfsHash: "",
+    techStack: ["Mobile App", "REST API"],
+    featured: false,
+  },
+  {
+    id: "nusantara-plus",
+    title: "Nusantara Plus",
+    slug: "nusantara-plus",
+    category: "FullStack",
+    summary:
+      "Proyek internal Nusantara Plus yang dikembangkan dan dijalankan di lingkungan lokal PT Nusantara Jaya Raya Mujur.",
+    description:
+      "Proyek internal bernama Nusantara Plus, dikembangkan dan dijalankan di lingkungan lokal perusahaan sebagai bagian dari pengembangan sistem di PT Nusantara Jaya Raya Mujur. Domain publik nusantara.plus saat ini terparkir untuk dijual dan tidak mengarah ke aplikasi ini, sehingga tidak ada tautan live yang ditampilkan.",
+    thumbnailIpfsHash: "",
+    techStack: ["Python", "Django", "PostgreSQL"],
+    featured: false,
+  },
 ];
