@@ -176,6 +176,12 @@ export default function ProjectsSection() {
     [filter],
   );
 
+  // Tab filter hanya untuk kategori yang benar-benar punya proyek —
+  // tab Web3 sembunyi selama belum ada proyek Web3 riil.
+  const availableFilters = filters.filter(
+    (f) => f.key === "All" || projects.some((p) => p.category === f.key),
+  );
+
   return (
     <section id="projects" className="border-t border-zinc-200 dark:border-zinc-900">
       <div className="mx-auto w-full max-w-6xl px-4 pb-6 pt-10 sm:px-6 min-[900px]:pb-8 min-[900px]:pt-16">
@@ -208,7 +214,7 @@ export default function ProjectsSection() {
         </Reveal>
 
         <div className="mt-8 flex flex-wrap gap-2">
-          {filters.map((f) => (
+          {availableFilters.map((f) => (
             <Button
               key={f.key}
               size="sm"

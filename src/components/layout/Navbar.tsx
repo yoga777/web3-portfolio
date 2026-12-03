@@ -16,6 +16,9 @@ const links = [
 ];
 
 export function Navbar() {
+  // Tombol wallet disembunyikan sampai WalletConnect dikonfigurasi
+  // (NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID terisi) — fitur Web3 belum siap.
+  const walletReady = Boolean(process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID);
   const mounted = useIsMounted();
   const { theme, toggleTheme } = useTheme();
   const { address, isConnected } = useAccount();
@@ -101,13 +104,14 @@ export function Navbar() {
             )}
           </button>
           {/* RainbowKit ConnectButton includes the network switcher (chain modal). */}
-          {mounted ? (
-            <ConnectButton chainStatus="icon" showBalance={false} accountStatus="address" />
-          ) : (
-            <span className="inline-flex h-10 items-center rounded-lg bg-zinc-200 px-4 text-sm text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
-              Connect Wallet
-            </span>
-          )}
+          {walletReady &&
+            (mounted ? (
+              <ConnectButton chainStatus="icon" showBalance={false} accountStatus="address" />
+            ) : (
+              <span className="inline-flex h-10 items-center rounded-lg bg-zinc-200 px-4 text-sm text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400">
+                Connect Wallet
+              </span>
+            ))}
         </div>
       </div>
     </header>

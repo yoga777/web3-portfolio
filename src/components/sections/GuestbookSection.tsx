@@ -82,6 +82,10 @@ export default function GuestbookSection() {
     });
   };
 
+  // Fitur Web3 disembunyikan selama kontrak belum di-deploy; section ini
+  // otomatis muncul lagi begitu alamat kontrak terisi.
+  if (!isContractDeployed) return null;
+
   return (
     <section id="guestbook" className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-900 dark:bg-zinc-950">
       <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-6 sm:px-6 min-[900px]:pb-16 min-[900px]:pt-8">

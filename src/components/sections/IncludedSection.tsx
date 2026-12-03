@@ -16,13 +16,13 @@ type OrbitFeature = { title: string; desc: string; icon: string };
 const FEATURES: OrbitFeature[] = [
   {
     title: "Website Full Stack",
-    desc: "Aplikasi web lengkap dari frontend, backend, sampai database. Contoh yang live: UndanganKita dan situs Lowongan IT Seluruh Indonesia.",
+    desc: "Aplikasi web lengkap dari frontend, backend, sampai database. Contoh yang live: UndanganKita, Web Code Playground, dan situs Lowongan IT Seluruh Indonesia.",
     icon: "monitor",
   },
   {
-    title: "Web3 & Smart Contract",
-    desc: "dApp Next.js + wagmi dengan smart contract Solidity — guestbook on-chain dan endorsement skill, seperti yang berjalan di situs ini.",
-    icon: "hexagon",
+    title: "Aplikasi Mobile",
+    desc: "Aplikasi Android dan Flutter untuk kebutuhan lapangan dan karyawan: CRM mobile untuk tim sales (absensi, booking, piutang) dan super-app karyawan Nusantara Plus (presensi, NIS, SFA, HRMS, TMS).",
+    icon: "phone",
   },
   {
     title: "Otomatisasi & AI",
@@ -58,6 +58,12 @@ const ICONS: Record<string, React.ReactNode> = {
     <>
       <path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9z" strokeLinejoin="round" />
       <circle cx="12" cy="12" r="2.2" />
+    </>
+  ),
+  phone: (
+    <>
+      <rect x="7" y="3" width="10" height="18" rx="2" />
+      <path d="M10.8 17.8h2.4" strokeLinecap="round" />
     </>
   ),
   cpu: (
