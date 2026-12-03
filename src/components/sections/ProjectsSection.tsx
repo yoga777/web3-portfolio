@@ -143,7 +143,7 @@ export default function ProjectsSection() {
 
   return (
     <section id="projects" className="border-t border-zinc-200 dark:border-zinc-900">
-      <div className="mx-auto w-full max-w-6xl px-4 pb-8 pt-16 sm:px-6">
+      <div className="mx-auto w-full max-w-6xl px-4 pb-6 pt-10 sm:px-6 min-[900px]:pb-8 min-[900px]:pt-16">
         <Reveal>
           <h2 className="text-3xl font-bold tracking-tight">Projects Showcase</h2>
           <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">

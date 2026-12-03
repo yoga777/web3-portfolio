@@ -19,7 +19,7 @@ export default function ExperienceSection() {
 
   return (
     <section id="experience" className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-900 dark:bg-zinc-950">
-      <div className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6">
+      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 min-[900px]:py-16">
         <Reveal>
           <h2 className="text-3xl font-bold tracking-tight">Work Experience</h2>
           <motion.span

@@ -319,7 +319,7 @@ export default function IncludedSection() {
 
   return (
     <section id="layanan" className="border-t border-stone-200 bg-[#f1f1f1] dark:border-slate-800 dark:bg-slate-900">
-      <div ref={wrapRef} className="relative h-[175vh] min-[900px]:h-[205vh]">
+      <div ref={wrapRef} className="relative h-[145vh] min-[900px]:h-[205vh]">
         <div className="sticky top-0 h-[100svh] overflow-hidden">
           {/* Label + judul di tengah orbit (komposisi asli; sempat dipindah
               ke flow atas pada restruktur 2026-12-02, lalu user memilih
