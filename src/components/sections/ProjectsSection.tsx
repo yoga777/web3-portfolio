@@ -79,6 +79,12 @@ function ProjectCard({
           alt={project.title}
           className="h-40 w-full object-cover"
           loading="lazy"
+          onError={(e) => {
+            const img = e.currentTarget;
+            if (project.thumbnailFallback && img.src !== project.thumbnailFallback) {
+              img.src = project.thumbnailFallback;
+            }
+          }}
         />
       ) : project.thumbnailIpfsHash ? (
         // eslint-disable-next-line @next/next/no-img-element
