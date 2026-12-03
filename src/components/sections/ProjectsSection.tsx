@@ -146,9 +146,12 @@ function ProjectCard({
   );
 }
 
+const PAGE_SIZE = 6;
+
 export default function ProjectsSection() {
   const [filter, setFilter] = useState<FilterKey>("All");
   const [selected, setSelected] = useState<Project | null>(null);
+  const [shown, setShown] = useState(PAGE_SIZE);
 
   const visible = useMemo(
     () => (filter === "All" ? projects : projects.filter((p) => p.category === filter)),
@@ -192,7 +195,10 @@ export default function ProjectsSection() {
               key={f.key}
               size="sm"
               variant={filter === f.key ? "default" : "outline"}
-              onClick={() => setFilter(f.key)}
+              onClick={() => {
+                setFilter(f.key);
+                setShown(PAGE_SIZE);
+              }}
             >
               {f.label}
             </Button>
@@ -206,7 +212,7 @@ export default function ProjectsSection() {
         ) : (
           <motion.div layout className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             <AnimatePresence mode="popLayout">
-              {visible.map((p) => (
+              {visible.slice(0, shown).map((p) => (
                 <motion.div
                   key={p.id}
                   layout
@@ -223,6 +229,20 @@ export default function ProjectsSection() {
               ))}
             </AnimatePresence>
           </motion.div>
+        )}
+
+        {visible.length > PAGE_SIZE && (
+          <div className="mt-8 text-center">
+            {shown < visible.length ? (
+              <Button variant="outline" onClick={() => setShown(visible.length)}>
+                Tampilkan Semua {visible.length} Proyek
+              </Button>
+            ) : (
+              <Button variant="outline" onClick={() => setShown(PAGE_SIZE)}>
+                Tampilkan Lebih Sedikit
+              </Button>
+            )}
+          </div>
         )}
       </div>
 
