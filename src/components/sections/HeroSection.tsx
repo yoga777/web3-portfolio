@@ -41,8 +41,8 @@ export function HeroSection() {
               {profile.ownerWallet.slice(-4)}
             </Badge>
           ) : null}
-          {!isContractDeployed && (
-            <Badge variant="secondary">Smart contract: belum di-deploy (testnet)</Badge>
+          {isContractDeployed && (
+            <Badge variant="success">Smart contract: live (testnet)</Badge>
           )}
         </motion.div>
 
