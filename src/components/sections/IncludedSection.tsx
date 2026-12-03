@@ -152,6 +152,7 @@ export default function IncludedSection() {
     let target = 0;
     let display = -1; // -1 = belum pernah digambar
     let lastEntry = -1;
+    let enterT0 = 0; // kapan section pertama terlihat (untuk entry berbasis waktu)
     let lastT = performance.now();
     let raf = 0;
     let alive = true;
@@ -258,13 +259,24 @@ export default function IncludedSection() {
         return; // jauh dari layar: diam
       }
       const entry = r.top <= 0 ? 1 : Math.max(0, Math.min(1, 1 - r.top / vh));
+      // Entry berbasis WAKTU meniru sumbernya (di sana kartu terbentuk
+      // ±1,5 detik sejak section terlihat, bukan menunggu jarak scroll):
+      // begitu section masuk layar, tumpukan kartu menyebar penuh dalam
+      // ±0,5 detik walau user berhenti scroll — tanpa ini fase pendekatan
+      // menyisakan satu tumpukan kartu kesepian di tengah bidang kosong
+      // besar ("gap terlalu lebar"). Berlaku dua arah scroll.
+      const inView = r.bottom > 0 && r.top < vh;
+      if (inView && enterT0 === 0) enterT0 = performance.now();
+      if (!inView) enterT0 = 0;
+      const timeEntry = enterT0 === 0 ? 0 : Math.min(1, (performance.now() - enterT0) / 900);
+      const entryEff = Math.max(entry, timeEntry);
       if (display < 0) display = target;
       const diff = target - display;
-      if (Math.abs(diff) < 0.00005 && Math.abs(entry - lastEntry) < 0.001) {
+      if (Math.abs(diff) < 0.00005 && Math.abs(entryEff - lastEntry) < 0.001) {
         if (display !== target) {
           display = target;
-          lastEntry = entry;
-          draw(display, entry);
+          lastEntry = entryEff;
+          draw(display, entryEff);
         }
         lastT = performance.now();
         return;
@@ -278,8 +290,8 @@ export default function IncludedSection() {
       lastT = now;
       const k = 1 - Math.pow(1 - 0.135, dt / 16.7);
       display += diff * k;
-      lastEntry = entry;
-      draw(display, entry);
+      lastEntry = entryEff;
+      draw(display, entryEff);
     };
     raf = requestAnimationFrame(loop);
     return () => {
