@@ -23,24 +23,23 @@ export function Footer() {
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
           <span>Build v{BUILD_VERSION}</span>
           {buildIpfsCid && <span className="break-all">IPFS: {buildIpfsCid}</span>}
-          <span>
-            Contract:{" "}
-            {isContractDeployed ? (
-              <span className="font-mono">{contractAddress}</span>
-            ) : (
-              "belum di-deploy"
-            )}
-          </span>
-          <span>
-            RPC:{" "}
-            {!mounted
-              ? "…"
-              : isError
-                ? "🔴 tidak terhubung"
-                : blockNumber
-                  ? `🟢 chain ${chainId} · block #${blockNumber.toString()}`
-                  : "🟡 menghubungkan…"}
-          </span>
+          {isContractDeployed && (
+            <>
+              <span>
+                Contract: <span className="font-mono">{contractAddress}</span>
+              </span>
+              <span>
+                RPC:{" "}
+                {!mounted
+                  ? "…"
+                  : isError
+                    ? "🔴 tidak terhubung"
+                    : blockNumber
+                      ? `🟢 chain ${chainId} · block #${blockNumber.toString()}`
+                      : "🟡 menghubungkan…"}
+              </span>
+            </>
+          )}
         </div>
       </div>
     </footer>
