@@ -12,6 +12,8 @@ export interface Project {
   summary: string;
   description: string;
   thumbnailIpfsHash: string;
+  /** URL gambar thumbnail (diutamakan bila ada). */
+  thumbnail?: string;
   techStack: string[];
   liveUrl?: string;
   githubUrl?: string;
@@ -184,6 +186,7 @@ export const projects: Project[] = [
     description:
       "Platform playground kode full-stack yang live di web-code-playground.yogalab.my.id: editor CodeMirror multi-file untuk 12 bahasa — HTML/CSS/JS, Python, dan SQL berjalan langsung di browser, sedangkan PHP, Java, C, C++, dan Go dieksekusi di server lewat Judge0 API. Dilengkapi akun pengguna dan login Google (OAuth 2.0), project privat/publik/unlisted dengan halaman publik /p/{slug} dan fitur fork, statistik views/likes nyata dari database, dashboard pengguna dan admin, serta tema gelap/terang dan tema editor yang tersimpan per akun. Tamu bisa langsung membuat project tanpa login.",
     thumbnailIpfsHash: "",
+    thumbnail: "https://web-code-playground.yogalab.my.id/opengraph-image",
     techStack: ["Next.js", "TypeScript", "Supabase", "CodeMirror", "Judge0 API", "Vercel"],
     liveUrl: "https://web-code-playground.yogalab.my.id",
     githubUrl: "https://github.com/yoga777/web-code-playground",
@@ -207,6 +210,7 @@ export const projects: Project[] = [
     description:
       "Situs statis di GitHub Pages yang menampilkan lowongan IT dari API pencarian publik Jobstreet/SEEK (klasifikasi Teknologi Informasi) per kota, dilengkapi filter lokasi (termasuk pencarian kota/kabupaten dari API wilayah Indonesia), filter gaji minimum, tipe pekerjaan, dan pagination. Data diperbarui otomatis tiap jam lewat GitHub Actions.",
     thumbnailIpfsHash: "",
+    thumbnail: "https://jobplatform.yogalab.my.id/og-preview.png",
     techStack: ["HTML", "CSS", "JavaScript", "Python", "GitHub Actions", "GitHub Pages"],
     liveUrl: "https://yoga777.github.io/lowongan-it-surabaya-sidoarjo/",
     githubUrl: "https://github.com/yoga777/lowongan-it-surabaya-sidoarjo",
@@ -230,6 +234,7 @@ export const projects: Project[] = [
     description:
       "Platform undangan pernikahan digital yang live di undangankita.yogalab.my.id: 9 template dengan 3 gaya layout berbeda (klasik, modern, botanikal), paket aktif 30/90/180 hari, checkout Midtrans (popup Snap) plus opsi pembayaran QRIS manual, halaman publik /invitation/{slug}, RSVP & buku tamu, kelola tamu dengan QR check-in dan layar sapa, serta dashboard admin dan pengguna. Data persisten memakai Supabase agar konsisten lintas instance serverless.",
     thumbnailIpfsHash: "",
+    thumbnail: "https://undangankita.yogalab.my.id/opengraph-image",
     techStack: ["Next.js", "TypeScript", "Supabase", "Midtrans", "Tailwind CSS", "Vercel"],
     liveUrl: "https://undangankita.yogalab.my.id",
     githubUrl: "https://github.com/yoga777/undangan-digital",

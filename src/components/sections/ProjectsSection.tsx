@@ -72,7 +72,15 @@ function ProjectCard({
 }) {
   return (
     <Card className="flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl dark:hover:shadow-black/50">
-      {project.thumbnailIpfsHash ? (
+      {project.thumbnail ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={project.thumbnail}
+          alt={project.title}
+          className="h-40 w-full object-cover"
+          loading="lazy"
+        />
+      ) : project.thumbnailIpfsHash ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           src={resolveIpfsUrl(project.thumbnailIpfsHash)}
