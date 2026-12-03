@@ -175,6 +175,29 @@ export const education: Education[] = [
 
 export const projects: Project[] = [
   {
+    id: "web-code-playground",
+    title: "Web Code Playground",
+    slug: "web-code-playground",
+    category: "FullStack",
+    summary:
+      "Playground kode online: tulis dan jalankan kode 12 bahasa langsung dari browser, simpan project, dan bagikan lewat tautan publik.",
+    description:
+      "Platform playground kode full-stack yang live di web-code-playground.yogalab.my.id: editor CodeMirror multi-file untuk 12 bahasa — HTML/CSS/JS, Python, dan SQL berjalan langsung di browser, sedangkan PHP, Java, C, C++, dan Go dieksekusi di server lewat Judge0 API. Dilengkapi akun pengguna dan login Google (OAuth 2.0), project privat/publik/unlisted dengan halaman publik /p/{slug} dan fitur fork, statistik views/likes nyata dari database, dashboard pengguna dan admin, serta tema gelap/terang dan tema editor yang tersimpan per akun. Tamu bisa langsung membuat project tanpa login.",
+    thumbnailIpfsHash: "",
+    techStack: ["Next.js", "TypeScript", "Supabase", "CodeMirror", "Judge0 API", "Vercel"],
+    liveUrl: "https://web-code-playground.yogalab.my.id",
+    githubUrl: "https://github.com/yoga777/web-code-playground",
+    featured: true,
+    caseStudy: {
+      problem:
+        "Versi statis di GitHub Pages hanya menyimpan data di browser pengunjung: project hilang saat berganti perangkat, statistik views/likes tidak nyata, dan bahasa yang butuh server (PHP, Java, C, C++, Go) tidak bisa dijalankan sama sekali.",
+      architecture:
+        "Next.js 15 di Vercel dengan state aplikasi satu baris JSONB di Supabase (REST API) agar konsisten lintas instance serverless; sesi memakai cookie bertanda tangan HMAC; eksekusi bahasa server diteruskan ke Judge0 CE, bahasa browser dijalankan di sandbox sisi klien; routing memakai URL asli per halaman (/editor/[id], /p/[slug]) agar tombol Back/Forward browser bekerja normal.",
+      solution:
+        "Versi produksi live di domain custom: semua project tersimpan di database, views/likes tercatat real-time dan terverifikasi dari luar, login Google aktif, dan seluruh 12 bahasa bisa dijalankan — termasuk project contoh organik yang terisi otomatis sejak pertama dibuka.",
+    },
+  },
+  {
     id: "lowongan-it",
     title: "Lowongan IT Seluruh Indonesia",
     slug: "lowongan-it-indonesia",
