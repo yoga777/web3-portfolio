@@ -84,7 +84,7 @@ function ProjectCard({
           className={`h-40 w-full cursor-zoom-in ${
             project.thumbnailFit === "contain"
               ? "bg-zinc-100 object-contain dark:bg-zinc-900"
-              : "object-cover"
+              : `object-cover ${project.thumbnailPos === "top" ? "object-top" : ""}`
           }`}
           loading="lazy"
           onError={(e) => {
