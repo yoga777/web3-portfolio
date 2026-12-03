@@ -14,6 +14,7 @@ export interface Project {
   thumbnailIpfsHash: string;
   /** URL gambar thumbnail (diutamakan bila ada). Saat ini memakai pratinjau web live (screenshot halaman asli tiap situs). */
   thumbnail?: string;
+  thumbnailFit?: "cover" | "contain";
   /** Cadangan bila pratinjau web gagal dimuat: gambar OG resmi situs. */
   thumbnailFallback?: string;
   techStack: string[];
@@ -346,6 +347,7 @@ export const projects: Project[] = [
       "Aplikasi CRM mobile (Android) dalam ekosistem PT Nusantara Jaya Raya Mujur, dipakai tim sales saat bekerja di lapangan. Menu utamanya mencakup Absen Kantor dan Check In kunjungan, Merchandising, Booking order, pemantauan Over Due dan Piutang, serta Histori Pengambilan dan Histori Pembayaran — dengan basis data lokal dan replikasi data ke server. Merupakan aplikasi internal perusahaan sehingga tautan distribusinya tidak ditampilkan di sini.",
     thumbnailIpfsHash: "",
     thumbnail: "/projects/mobile-crm.svg",
+    thumbnailFit: "contain",
     techStack: ["Android", "SQLite", "REST API"],
     featured: false,
   },
@@ -360,6 +362,7 @@ export const projects: Project[] = [
       "Nusantara Plus adalah aplikasi mobile karyawan (Flutter, lintas platform) di PT Nusantara Jaya Raya Mujur. Layar utamanya menampilkan kartu karyawan dengan sisa cuti dan masa kerja, presensi hari ini (check-in/check-out), vCard, serta pintu masuk ke modul-modul internal: NIS, SFA, HRMS, dan TMS. Merupakan aplikasi internal perusahaan; domain publik nusantara.plus saat ini terparkir untuk dijual dan tidak mengarah ke aplikasi ini, sehingga tidak ada tautan live yang ditampilkan.",
     thumbnailIpfsHash: "",
     thumbnail: "/projects/nusantara-plus.svg",
+    thumbnailFit: "contain",
     techStack: ["Flutter", "Dart", "REST API"],
     featured: false,
   },

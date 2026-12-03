@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, type MouseEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
 import {
   AnimatePresence,
   motion,
@@ -66,9 +66,11 @@ function TiltCard({ children }: { children: ReactNode }) {
 function ProjectCard({
   project,
   onOpen,
+  onPreview,
 }: {
   project: Project;
   onOpen: (p: Project) => void;
+  onPreview: (src: string, title: string) => void;
 }) {
   return (
     <Card className="flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl dark:hover:shadow-black/50">
@@ -77,7 +79,13 @@ function ProjectCard({
         <img
           src={project.thumbnail}
           alt={project.title}
-          className="h-40 w-full object-cover"
+          title="Klik untuk memperbesar"
+          onClick={() => onPreview(project.thumbnail!, project.title)}
+          className={`h-40 w-full cursor-zoom-in ${
+            project.thumbnailFit === "contain"
+              ? "bg-zinc-100 object-contain dark:bg-zinc-900"
+              : "object-cover"
+          }`}
           loading="lazy"
           onError={(e) => {
             const img = e.currentTarget;
@@ -152,6 +160,16 @@ export default function ProjectsSection() {
   const [filter, setFilter] = useState<FilterKey>("All");
   const [selected, setSelected] = useState<Project | null>(null);
   const [shown, setShown] = useState(PAGE_SIZE);
+  const [preview, setPreview] = useState<{ src: string; title: string } | null>(null);
+
+  useEffect(() => {
+    if (!preview) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPreview(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [preview]);
 
   const visible = useMemo(
     () => (filter === "All" ? projects : projects.filter((p) => p.category === filter)),
@@ -223,7 +241,11 @@ export default function ProjectsSection() {
                   transition={{ duration: 0.25 }}
                 >
                   <TiltCard>
-                    <ProjectCard project={p} onOpen={setSelected} />
+                    <ProjectCard
+                      project={p}
+                      onOpen={setSelected}
+                      onPreview={(src, title) => setPreview({ src, title })}
+                    />
                   </TiltCard>
                 </motion.div>
               ))}
@@ -294,6 +316,37 @@ export default function ProjectsSection() {
           </div>
         )}
       </Modal>
+
+      {preview && (
+        <div
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/85 p-4"
+          onClick={() => setPreview(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`Pratinjau ${preview.title}`}
+        >
+          <button
+            type="button"
+            aria-label="Tutup pratinjau"
+            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition-colors hover:bg-white/20"
+            onClick={() => setPreview(null)}
+          >
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden="true">
+              <path d="M6 6l12 12M18 6L6 18" strokeLinecap="round" />
+            </svg>
+          </button>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={preview.src}
+            alt={preview.title}
+            className="max-h-[88vh] w-auto max-w-full rounded-lg object-contain shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          />
+          <p className="pointer-events-none absolute bottom-4 left-1/2 -translate-x-1/2 text-sm font-medium text-white/90">
+            {preview.title}
+          </p>
+        </div>
+      )}
     </section>
   );
 }
