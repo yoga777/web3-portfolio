@@ -179,6 +179,31 @@ export const education: Education[] = [
 
 export const projects: Project[] = [
   {
+    id: "md5-tools",
+    title: "MD5 Tools — Pecahkan & Buat Hash MD5",
+    slug: "md5-tools",
+    category: "FullStack",
+    summary:
+      "Tool MD5 online berbahasa Indonesia: pecahkan hash, buat hash dari teks & file, dan bandingkan hash — semua diproses lokal di browser.",
+    description:
+      "Situs tool MD5 yang live di yoga777.github.io/md5-tools: Pecahkan Hash MD5 (kamus kata sandi umum + mutasi + brute force numerik sampai 6 digit, setiap hasil diverifikasi dengan re-hash), Teks ke MD5 real-time, File ke MD5 yang diproses per-chunk memakai SparkMD5 sehingga file besar tidak membebani memori, Bandingkan dua hash, dan halaman Uji API. Seluruh proses berjalan 100% di browser pengunjung tanpa mengunggah data ke server. Dilengkapi navigasi per tool, mode gelap, logo 'm5', dan SEO lengkap. Repo yang sama juga berisi versi Next.js dengan reverse lookup server-side (GromWeb/Nitrxgen).",
+    thumbnailIpfsHash: "",
+    thumbnail: "https://image.thum.io/get/width/1200/crop/630/noanimate/https://yoga777.github.io/md5-tools/",
+    thumbnailFallback: "https://yoga777.github.io/md5-tools/og-image.svg",
+    techStack: ["JavaScript", "SparkMD5", "Next.js", "TypeScript", "GitHub Pages"],
+    liveUrl: "https://yoga777.github.io/md5-tools/",
+    githubUrl: "https://github.com/yoga777/md5-tools",
+    featured: true,
+    caseStudy: {
+      problem:
+        "Tool MD5 online umumnya berbahasa Inggris, penuh iklan, dan mengharuskan hash atau file diunggah ke server — tidak praktis dan berisiko untuk data sensitif.",
+      architecture:
+        "Satu index.html statis di GitHub Pages dengan SparkMD5 tertanam: hashing file diproses per-chunk di sisi klien, reverse lookup memakai kamus lokal + pola mutasi + brute force numerik dengan verifikasi re-hash; versi Next.js di repo yang sama menyediakan jalur reverse lookup server-side lewat API GromWeb/Nitrxgen untuk jangkauan kamus yang lebih besar.",
+      solution:
+        "Live di hari yang sama dengan uji fungsional 9/9 lolos (teks ke MD5, compare identik/berbeda, crack password, kucing123 via mutasi, abc, brute force numerik, dan kasus tidak ditemukan); identitas visual khas terang krem-indigo yang membedakannya dari situs referensi, plus logo dan SEO lengkap (OG, JSON-LD, sitemap).",
+    },
+  },
+  {
     id: "web-code-playground",
     title: "Web Code Playground",
     slug: "web-code-playground",
