@@ -222,14 +222,19 @@ export default function IncludedSection() {
           // Kurva kedalaman sumbernya jauh lebih tajam (pangkat 8 di kode
           // mereka): hanya kartu depan yang besar & jelas; tetangga ±60°
           // menyusut ke ±0,68 dan memudar, kartu belakang tinggal ±0,2
-          // opacity dengan blur sampai 8px. Tanpa ini kartu-kartu besar
-          // bertabrakan di tengah dan orbit terbaca sebagai tumpukan.
+          // opacity. Tanpa ini kartu-kartu besar bertabrakan di tengah dan
+          // orbit terbaca sebagai tumpukan.
           // Kartu depan diskalakan naik sampai ±1,39× (faktor u=1,39 di
           // kode sumbernya) — satu kartu hero lebar ±73% layar di bawah
           // judul, sisanya mengintip dari tepi / jadi bayangan buram.
           scale = (0.45 + 0.55 * Math.pow(depth, 3)) * (1 + 0.39 * Math.pow(depth, 8)) * (0.45 + 0.55 * rf);
-          blur = (1 - depth) * 6 * rf + exitFrac * 4;
-          opacity = (0.2 + 0.8 * Math.pow(depth, 2)) * fadeIn * exitFade;
+          // TANPA blur di mobile (2026-12-03): filter blur yang dianimasikan
+          // tidak bisa dikomposit GPU — setiap frame memaksa repaint layer,
+          // dan di HP itu membuat animasi membeku saat scroll (terutama
+          // scroll naik) lalu melompat. Kedalaman diganti murni oleh
+          // skala + opacity yang murah dikomposit. Desktop tetap ber-blur.
+          blur = 0;
+          opacity = (0.15 + 0.85 * Math.pow(depth, 2)) * fadeIn * exitFade;
         }
         el.style.transform =
           `translate3d(-50%, -50%, 0) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
@@ -323,7 +328,7 @@ export default function IncludedSection() {
                 ref={(el) => {
                   cardRefs.current[i] = el;
                 }}
-                className="absolute left-0 top-0 w-[min(210px,54vw)] will-change-[transform,filter,opacity] [backface-visibility:hidden] min-[900px]:w-[414px]"
+                className="absolute left-0 top-0 w-[min(210px,54vw)] will-change-[transform,opacity] [backface-visibility:hidden] min-[900px]:w-[414px] min-[900px]:will-change-[transform,filter,opacity]"
                 style={{ opacity: 0 }}
               >
                 <CardFace {...f} />
