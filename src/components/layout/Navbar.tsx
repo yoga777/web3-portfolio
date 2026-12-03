@@ -4,6 +4,7 @@ import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { useAccount, useEnsAvatar, useEnsName } from "wagmi";
 import { mainnet } from "wagmi/chains";
 import { profile } from "@/data/portfolio";
+import { isContractDeployed } from "@/contracts/abi";
 import { useIsMounted } from "@/hooks/useIsMounted";
 import { useTheme } from "@/components/providers/ThemeProvider";
 
@@ -16,9 +17,10 @@ const links = [
 ];
 
 export function Navbar() {
-  // Tombol wallet disembunyikan sampai WalletConnect dikonfigurasi
-  // (NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID terisi) — fitur Web3 belum siap.
-  const walletReady = Boolean(process.env.NEXT_PUBLIC_WALLETCONNECT_PROJECT_ID);
+  // Tombol wallet hanya berguna bila kontrak guestbook sudah di-deploy;
+  // selama belum, fitur Web3 disembunyikan (gerbang ini yang menentukan,
+  // bukan sekadar konfigurasi WalletConnect).
+  const walletReady = isContractDeployed;
   const mounted = useIsMounted();
   const { theme, toggleTheme } = useTheme();
   const { address, isConnected } = useAccount();
