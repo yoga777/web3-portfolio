@@ -101,7 +101,7 @@ export function HeroSection() {
           ) : (
             <a href={`mailto:${profile.email}`}>
               <Button size="lg" variant="outline">
-                {profile.email}
+                Contact Me
               </Button>
             </a>
           )}
@@ -153,7 +153,6 @@ export function HeroSection() {
               Block Explorer ↗
             </a>
           )}
-          <span>📞 {profile.phone}</span>
         </motion.div>
       </div>
 
