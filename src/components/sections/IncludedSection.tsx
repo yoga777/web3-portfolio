@@ -110,7 +110,7 @@ function CardFace({ title, desc, icon }: OrbitFeature) {
         </svg>
         <h3 className="font-sans text-[15px] font-bold leading-tight tracking-tight text-[#0a0a0a] dark:text-white min-[900px]:text-2xl">{title}</h3>
       </div>
-      <p className="mt-3 pl-9 text-[13px] leading-[20px] text-[#5e5e5e] dark:text-slate-300 min-[900px]:mt-7 min-[900px]:pl-[62px] min-[900px]:text-[19px] min-[900px]:leading-[33px]">{desc}</p>
+      <p className="mt-3 line-clamp-4 pl-9 text-[13px] leading-[20px] text-[#5e5e5e] dark:text-slate-300 min-[900px]:mt-7 min-[900px]:line-clamp-none min-[900px]:pl-[62px] min-[900px]:text-[19px] min-[900px]:leading-[33px]">{desc}</p>
     </div>
   );
 }
@@ -152,12 +152,17 @@ export default function IncludedSection() {
     let target = 0;
     let display = -1; // -1 = belum pernah digambar
     let lastEntry = -1;
+    let lastT = performance.now();
     let raf = 0;
     let alive = true;
 
     const measure = () => {
       const r = wrap.getBoundingClientRect();
-      const vh = window.innerHeight;
+      // Pakai tinggi sticky (100svh, stabil) — BUKAN window.innerHeight yang
+      // berubah-ubah di mobile saat bilah alamat browser muncul/hilang
+      // (terutama saat scroll ke atas). innerHeight yang melompat membuat
+      // target pegas ikut melompat dan animasi terasa stuck lalu menyentak.
+      const vh = sticky ? sticky.clientHeight : window.innerHeight;
       const total = r.height - vh;
       target = total > 0 ? Math.max(-0.05, Math.min(1.3, -r.top / total)) : 0;
       return r;
@@ -192,9 +197,11 @@ export default function IncludedSection() {
       // jauh lebih kecil (210px) dan radius X dibuat lebar sampai pusat
       // kartu samping melewati tepi layar (vw/2 + 0,3×lebar kartu) supaya
       // orbit terbaca sebagai ring, bukan tumpukan kartu di tengah.
-      // Radius Y mobile diperlebar (0,21 -> 0,30 vh, masukan user
-      // 2026-12-02): kartu atas/bawah terlalu mepet ke label di tengah;
-      // kini ring mengisi tinggi layar seperti komposisi sumbernya.
+      // Radius Y mobile pipih (0,19 vh) + pusat orbit di 34% tinggi stage:
+      // mengikuti screenshot sumber dari user 2026-12-02 — satu kartu hero
+      // tepat di bawah judul, sisanya mengintip dari tepi. Wrapper mobile
+      // dipadatkan ke 175vh (2026-12-03) supaya jarak ke section berikutnya
+      // tidak kejauhan; desktop tetap 205vh.
       const narrow = vw < 900;
       const cardW = narrow ? Math.min(210, vw * 0.54) : 414;
       const rx = (narrow ? vw / 2 + 0.3 * cardW : Math.min(vw * 0.234, 460)) * (1 + 0.6 * exitFrac);
@@ -221,7 +228,7 @@ export default function IncludedSection() {
           // kode sumbernya) — satu kartu hero lebar ±73% layar di bawah
           // judul, sisanya mengintip dari tepi / jadi bayangan buram.
           scale = (0.45 + 0.55 * Math.pow(depth, 3)) * (1 + 0.39 * Math.pow(depth, 8)) * (0.45 + 0.55 * rf);
-          blur = (1 - depth) * 8 * rf + exitFrac * 4;
+          blur = (1 - depth) * 6 * rf + exitFrac * 4;
           opacity = (0.2 + 0.8 * Math.pow(depth, 2)) * fadeIn * exitFade;
         }
         el.style.transform =
@@ -240,8 +247,11 @@ export default function IncludedSection() {
       if (!alive) return;
       raf = requestAnimationFrame(loop);
       const r = measure();
-      const vh = window.innerHeight;
-      if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) return; // jauh dari layar: diam
+      const vh = sticky ? sticky.clientHeight : window.innerHeight;
+      if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) {
+        lastT = performance.now();
+        return; // jauh dari layar: diam
+      }
       const entry = r.top <= 0 ? 1 : Math.max(0, Math.min(1, 1 - r.top / vh));
       if (display < 0) display = target;
       const diff = target - display;
@@ -251,9 +261,18 @@ export default function IncludedSection() {
           lastEntry = entry;
           draw(display, entry);
         }
+        lastT = performance.now();
         return;
       }
-      display += diff * 0.135; // pegas: kejar target dengan redaman
+      // Pegas berbasis delta-time: faktor pengejaran diskalakan dengan jarak
+      // antar-frame nyata. Tanpa ini, frame yang jarang saat scroll di
+      // mobile (rAF di-throttle browser) membuat kartu tertinggal jauh lalu
+      // melompat — terasa sebagai animasi stuck, terutama saat scroll naik.
+      const now = performance.now();
+      const dt = Math.min(50, Math.max(1, now - lastT));
+      lastT = now;
+      const k = 1 - Math.pow(1 - 0.135, dt / 16.7);
+      display += diff * k;
       lastEntry = entry;
       draw(display, entry);
     };
@@ -283,7 +302,7 @@ export default function IncludedSection() {
 
   return (
     <section id="layanan" className="border-t border-stone-200 bg-[#f1f1f1] dark:border-slate-800 dark:bg-slate-900">
-      <div ref={wrapRef} className="relative" style={{ height: "205vh" }}>
+      <div ref={wrapRef} className="relative h-[175vh] min-[900px]:h-[205vh]">
         <div className="sticky top-0 h-[100svh] overflow-hidden">
           {/* Label + judul di tengah orbit (komposisi asli; sempat dipindah
               ke flow atas pada restruktur 2026-12-02, lalu user memilih
