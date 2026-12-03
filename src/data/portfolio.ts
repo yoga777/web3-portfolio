@@ -327,9 +327,9 @@ export const projects: Project[] = [
     slug: "web-erpro",
     category: "FullStack",
     summary:
-      "Platform web internal berbasis Django di PT Nusantara Jaya Raya Mujur: SalesDashboard analitik penjualan, modul Audit operasional, HRMS, dan modul bisnis lainnya.",
+      "Platform ERP web internal berbasis Django di PT Nusantara Jaya Raya Mujur: penjualan & POS, pembelian dan rantai pasok, logistik, akuntansi, SDM, CRM, audit, dan puluhan modul bisnis lain dalam satu monolit.",
     description:
-      "web.erpro adalah platform web internal berbasis Django (ASGI/Daphne) tempat saya bekerja sebagai IT Developer di PT Nusantara Jaya Raya Mujur sejak Feb 2025. Di dalamnya saya mengembangkan dan memelihara SalesDashboard — dashboard analitik penjualan dengan drilldown multi-dimensi (cabang, wilayah, area, rayon, produk, sales), target 4 layer, grafik tren dan ranking pencapaian — modul Audit untuk kategori operasional (penjadwalan dan form audit), serta optimasi performa berat: query yang semula berjalan puluhan detik dipercepat lewat rekonsiliasi skema, indeks database, penyaringan SQL yang tepat, dan dataset bersama berkunci antrean.",
+      "web.erpro adalah platform ERP web internal berbasis Django (ASGI/Daphne) yang menjadi tulang punggung operasional PT Nusantara Jaya Raya Mujur — satu monolit berisi puluhan modul bisnis: penjualan dan POS, SalesDashboard analitik, pembelian dan rantai pasok (supply), logistik (TMS dan pelacakan GPS), akuntansi, SDM (HRMS dan check-in), CRM dan penanganan keluhan pelanggan, integrasi WhatsApp dan chat, audit operasional, manajemen proyek dan maintenance, hingga pelaporan dan monitoring. Sebagai IT Developer sejak Feb 2025, saya mengembangkan fitur baru dan memelihara modul-modul yang berjalan di platform ini, termasuk menangani optimasi performa berat — misalnya query SalesDashboard yang semula berjalan puluhan detik hingga tuntas lewat rekonsiliasi skema database dan perbaikan logika pemuatan datanya.",
     thumbnailIpfsHash: "",
     thumbnail: "/projects/web-erpro.svg",
     techStack: ["Python", "Django", "PostgreSQL", "JavaScript", "Daphne"],

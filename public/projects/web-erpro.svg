@@ -9,8 +9,8 @@
   <rect x="0" y="0" width="10" height="630" fill="#3B82F6"/>
   <text x="76" y="118" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="4" fill="#3B82F6">PT NUSANTARA JAYA RAYA MUJUR &#8212; PROYEK INTERNAL</text>
   <text x="72" y="252" font-family="Arial, Helvetica, sans-serif" font-size="82" font-weight="800" fill="#FFFFFF">web.erpro</text>
-  <text x="76" y="330" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#9FB0C9">Platform web internal: SalesDashboard,</text>
-  <text x="76" y="374" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#9FB0C9">modul Audit operasional, dan HRMS.</text>
+  <text x="76" y="330" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#9FB0C9">Platform ERP internal: penjualan, logistik,</text>
+  <text x="76" y="374" font-family="Arial, Helvetica, sans-serif" font-size="29" fill="#9FB0C9">akuntansi, SDM, CRM, audit, dan lainnya.</text>
   
   <g transform="translate(876,168)">
     <rect width="248" height="248" rx="52" fill="#3B82F6" opacity="0.16"/>
