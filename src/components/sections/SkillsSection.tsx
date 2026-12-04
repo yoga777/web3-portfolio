@@ -75,17 +75,9 @@ function EndorseButton({ skillName }: { skillName: string }) {
     );
   }
 
-  // Honest disabled state: no contract deployed yet (PRD brief requirement).
-  if (!isContractDeployed) {
-    return (
-      <div className="flex flex-col items-start gap-1">
-        <Button size="sm" variant="outline" disabled title="Smart contract belum di-deploy">
-          Endorse Skill
-        </Button>
-        <span className="text-[11px] text-zinc-600 dark:text-zinc-500">Smart contract belum di-deploy</span>
-      </div>
-    );
-  }
+  // Tombol endorse disembunyikan selama kontrak belum di-deploy;
+  // otomatis muncul lagi begitu kontrak aktif.
+  if (!isContractDeployed) return null;
 
   const alreadyEndorsed = endorsedQuery.data === true;
   const count = countQuery.data !== undefined ? Number(countQuery.data) : null;
@@ -125,8 +117,9 @@ export default function SkillsSection() {
         <Reveal>
           <h2 className="text-3xl font-bold tracking-tight">Tech Stack & Skills</h2>
           <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
-            Skill dari CV asli pemilik portofolio. Tombol endorsement terhubung ke smart
-            contract PortfolioRegistry — satu wallet hanya bisa endorse satu kali per skill.
+            Skill dari CV asli pemilik portofolio.
+            {isContractDeployed &&
+              " Tombol endorsement terhubung ke smart contract PortfolioRegistry — satu wallet hanya bisa endorse satu kali per skill."}
           </p>
           <motion.span
             aria-hidden
