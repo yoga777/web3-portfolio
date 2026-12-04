@@ -67,6 +67,10 @@ function EndorseButton({ skillName }: { skillName: string }) {
     },
   });
 
+  // Tombol endorse disembunyikan selama kontrak belum di-deploy;
+  // otomatis muncul lagi begitu kontrak aktif.
+  if (!isContractDeployed) return null;
+
   if (!mounted) {
     return (
       <Button size="sm" variant="outline" disabled>
@@ -74,10 +78,6 @@ function EndorseButton({ skillName }: { skillName: string }) {
       </Button>
     );
   }
-
-  // Tombol endorse disembunyikan selama kontrak belum di-deploy;
-  // otomatis muncul lagi begitu kontrak aktif.
-  if (!isContractDeployed) return null;
 
   const alreadyEndorsed = endorsedQuery.data === true;
   const count = countQuery.data !== undefined ? Number(countQuery.data) : null;
