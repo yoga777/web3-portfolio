@@ -234,7 +234,7 @@ export default function IncludedSection() {
           // Kartu depan diskalakan naik sampai ±1,39× (faktor u=1,39 di
           // kode sumbernya) — satu kartu hero lebar ±73% layar di bawah
           // judul, sisanya mengintip dari tepi / jadi bayangan buram.
-          scale = (0.45 + 0.55 * Math.pow(depth, 3)) * (1 + 0.39 * Math.pow(depth, 8)) * (0.45 + 0.55 * rf);
+          scale = (0.68 + 0.32 * Math.pow(depth, 3)) * (1 + 0.15 * Math.pow(depth, 8)) * (0.45 + 0.55 * rf);
           // TANPA blur di mobile (2026-12-03): filter blur yang dianimasikan
           // tidak bisa dikomposit GPU — setiap frame memaksa repaint layer,
           // dan di HP itu membuat animasi membeku saat scroll (terutama
@@ -334,12 +334,12 @@ export default function IncludedSection() {
               keadaan orbit sudah menyebar. */}
           <div
             ref={headRef}
-            className="absolute inset-x-0 top-[15%] z-50 px-4 will-change-[opacity,transform] min-[900px]:top-1/2"
+            className="absolute inset-x-0 top-[10%] z-50 px-4 will-change-[opacity,transform] min-[900px]:top-1/2"
             style={{ transform: "translateY(calc(-50% + 30px))", opacity: 0.25 }}
           >
             <Heading />
           </div>
-          <div className="absolute left-1/2 top-[34%] h-0 w-0 min-[900px]:top-1/2">
+          <div className="absolute left-1/2 top-[38%] h-0 w-0 min-[900px]:top-1/2">
             {features.map((f, i) => (
               <div
                 key={f.title}
