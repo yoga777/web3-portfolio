@@ -115,7 +115,8 @@ export default function SkillsSection() {
     <section id="skills" className="border-t border-zinc-200 dark:border-zinc-900">
       <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 min-[900px]:py-16">
         <Reveal>
-          <h2 className="text-3xl font-bold tracking-tight">Tech Stack & Skills</h2>
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-zinc-500 dark:text-zinc-400">( Tech Stack )</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight">Tech Stack & Skills</h2>
           <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
             Skill dari CV asli pemilik portofolio.
             {isContractDeployed &&
@@ -166,23 +167,6 @@ export default function SkillsSection() {
                             <Badge variant={proficiencyVariant(skill.proficiency)}>
                               {skill.proficiency}
                             </Badge>
-                            <div
-                              className="mt-2 h-1.5 w-28 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800"
-                              role="img"
-                              aria-label={`Level: ${skill.proficiency}`}
-                            >
-                              <motion.div
-                                className="h-full origin-left rounded-full bg-blue-600 dark:bg-blue-500"
-                                initial={{ scaleX: 0 }}
-                                whileInView={{ scaleX: proficiencyLevel(skill.proficiency) / 100 }}
-                                viewport={{ once: true, margin: "-40px" }}
-                                transition={{
-                                  duration: 0.9,
-                                  delay: i * 0.05 + j * 0.07 + 0.15,
-                                  ease: [0.22, 1, 0.36, 1],
-                                }}
-                              />
-                            </div>
                           </div>
                         </div>
                         <EndorseButton skillName={skill.name} />

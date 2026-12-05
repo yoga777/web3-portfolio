@@ -2,8 +2,9 @@
 
 import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
-import { education, experiences } from "@/data/portfolio";
+import { experiences, profile } from "@/data/portfolio";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -18,10 +19,18 @@ export default function ExperienceSection() {
   const scaleY = useSpring(scrollYProgress, { stiffness: 90, damping: 25, mass: 0.4 });
 
   return (
-    <section id="experience" className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-900 dark:bg-zinc-950">
+    <section id="about" className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-900 dark:bg-zinc-950">
       <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 min-[900px]:py-16">
         <Reveal>
-          <h2 className="text-3xl font-bold tracking-tight">Work Experience</h2>
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-zinc-500 dark:text-zinc-400">( About )</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight">About Me</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
+            {profile.bio}
+          </p>
+          <a href="/cv" className="mt-5 inline-block">
+            <Button size="sm">Download CV</Button>
+          </a>
+          <h3 className="mt-12 text-xl font-bold tracking-tight">Riwayat Kerja</h3>
           <motion.span
             aria-hidden
             className="mt-4 block h-1 w-14 origin-left rounded-full bg-blue-600"
@@ -87,31 +96,6 @@ export default function ExperienceSection() {
           ))}
         </div>
 
-        <Reveal>
-          <h3 className="mt-16 text-2xl font-bold tracking-tight">Pendidikan & Sertifikasi</h3>
-        </Reveal>
-        <div className="mt-6 grid gap-4 sm:grid-cols-2">
-          {education.map((edu, i) => (
-            <motion.div
-              key={edu.id}
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.5, delay: i * 0.09, ease: [0.22, 1, 0.36, 1] }}
-            >
-              <Card className="h-full">
-                <CardContent>
-                  <p className="text-xs font-medium uppercase tracking-wide text-blue-600 dark:text-blue-400">
-                    {edu.period}
-                  </p>
-                  <h4 className="mt-1 font-semibold">{edu.title}</h4>
-                  <p className="text-sm text-zinc-600 dark:text-zinc-400">{edu.institution}</p>
-                  {edu.note && <p className="mt-1 text-sm text-zinc-600 dark:text-zinc-500">{edu.note}</p>}
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
       </div>
     </section>
   );

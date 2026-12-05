@@ -86,10 +86,14 @@ export default function GuestbookSection() {
     <section id="guestbook" className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-900 dark:bg-zinc-950">
       <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-6 sm:px-6 min-[900px]:pb-16 min-[900px]:pt-8">
         <Reveal>
-          <h2 className="text-3xl font-bold tracking-tight">On-Chain Guestbook & Tipping</h2>
-          <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
-            Tinggalkan pesan yang tersimpan permanen di smart contract (Base Sepolia),
-            dengan opsi tip ETH — &quot;Buy Me a Coffee&quot; versi on-chain.
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-zinc-500 dark:text-zinc-400">( Guestbook )</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight">On-Chain Guestbook & Tipping</h2>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            Belakangan ini saya sedang mendalami Web3 — dan guestbook ini cara saya
+            mempraktikkannya langsung di portofolio ini. Tinggalkan pesan yang tercatat
+            permanen di blockchain lewat smart contract (Base Sepolia), sekalian kita
+            terhubung; anggap saja &quot;Buy Me a Coffee&quot; versi on-chain, lengkap
+            dengan opsi tip ETH untuk memberi dukungan.
           </p>
           <motion.span
             aria-hidden

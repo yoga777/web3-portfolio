@@ -156,7 +156,21 @@ function ProjectCard({
 
 const PAGE_SIZE = 6;
 
-export default function ProjectsSection() {
+export default function ProjectsSection({
+  group = "office",
+  sectionId = "projects",
+  title = "Projects",
+  eyebrow = "( Projects )",
+  blurb = "Proyek profesional dari pekerjaan saya — platform dan aplikasi yang dipakai nyata oleh perusahaan dan penggunanya.",
+  showGithub = true,
+}: {
+  group?: "office" | "personal";
+  sectionId?: string;
+  title?: string;
+  eyebrow?: string;
+  blurb?: string;
+  showGithub?: boolean;
+}) {
   const [filter, setFilter] = useState<FilterKey>("All");
   const [selected, setSelected] = useState<Project | null>(null);
   const [shown, setShown] = useState(PAGE_SIZE);
@@ -171,26 +185,26 @@ export default function ProjectsSection() {
     return () => window.removeEventListener("keydown", onKey);
   }, [preview]);
 
+  const groupProjects = useMemo(() => projects.filter((p) => p.group === group), [group]);
+
   const visible = useMemo(
-    () => (filter === "All" ? projects : projects.filter((p) => p.category === filter)),
-    [filter],
+    () => (filter === "All" ? groupProjects : groupProjects.filter((p) => p.category === filter)),
+    [filter, groupProjects],
   );
 
   // Tab filter hanya untuk kategori yang benar-benar punya proyek —
   // tab Web3 sembunyi selama belum ada proyek Web3 riil.
   const availableFilters = filters.filter(
-    (f) => f.key === "All" || projects.some((p) => p.category === f.key),
+    (f) => f.key === "All" || groupProjects.some((p) => p.category === f.key),
   );
 
   return (
-    <section id="projects" className="border-t border-zinc-200 dark:border-zinc-900">
+    <section id={sectionId} className="border-t border-zinc-200 dark:border-zinc-900">
       <div className="mx-auto w-full max-w-6xl px-4 pb-6 pt-10 sm:px-6 min-[900px]:pb-8 min-[900px]:pt-16">
         <Reveal>
-          <h2 className="text-3xl font-bold tracking-tight">Projects Showcase</h2>
-          <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
-            Proyek nyata yang pernah dibuat pemilik portofolio — tanpa tautan demo/GitHub
-            karangan. Kategori Web3 / Mobile akan terisi saat ada proyek riil di kategori itu.
-          </p>
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-zinc-500 dark:text-zinc-400">{eyebrow}</p>
+          <h2 className="mt-2 text-3xl font-bold tracking-tight">{title}</h2>
+          <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">{blurb}</p>
           <motion.span
             aria-hidden
             className="mt-4 block h-1 w-14 origin-left rounded-full bg-blue-600"
@@ -199,7 +213,7 @@ export default function ProjectsSection() {
             viewport={{ once: true, margin: "-80px" }}
             transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
           />
-          {profile.socials.github && (
+          {showGithub && profile.socials.github && (
             <a
               href={profile.socials.github}
               target="_blank"
@@ -285,15 +299,19 @@ export default function ProjectsSection() {
             {selected.caseStudy && (
               <>
                 <div>
+                  <h4 className="mb-1 font-semibold text-zinc-950 dark:text-white">Overview</h4>
+                  <p className="text-zinc-600 dark:text-zinc-400">{selected.caseStudy.overview}</p>
+                </div>
+                <div>
                   <h4 className="mb-1 font-semibold text-zinc-950 dark:text-white">Problem</h4>
                   <p className="text-zinc-600 dark:text-zinc-400">{selected.caseStudy.problem}</p>
                 </div>
                 <div>
-                  <h4 className="mb-1 font-semibold text-zinc-950 dark:text-white">Architecture</h4>
-                  <p className="text-zinc-600 dark:text-zinc-400">{selected.caseStudy.architecture}</p>
+                  <h4 className="mb-1 font-semibold text-zinc-950 dark:text-white">Yang Saya Kerjakan</h4>
+                  <p className="text-zinc-600 dark:text-zinc-400">{selected.caseStudy.role}</p>
                 </div>
                 <div>
-                  <h4 className="mb-1 font-semibold text-zinc-950 dark:text-white">Solution</h4>
+                  <h4 className="mb-1 font-semibold text-zinc-950 dark:text-white">Hasil</h4>
                   <p className="text-zinc-600 dark:text-zinc-400">{selected.caseStudy.solution}</p>
                 </div>
               </>

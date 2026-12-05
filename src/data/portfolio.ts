@@ -24,9 +24,12 @@ export interface Project {
   contractAddress?: `0x${string}`;
   chainId?: number;
   featured: boolean;
+  /** Kelompok tampil: proyek kantor di section Projects, proyek mandiri di Playground. */
+  group: "office" | "personal";
   caseStudy?: {
+    overview: string;
     problem: string;
-    architecture: string;
+    role: string;
     solution: string;
   };
 }
@@ -65,6 +68,8 @@ export const profile = {
   location: "Jombang, Jawa Timur, Indonesia",
   email: "yogaadikusuma9@gmail.com",
   phone: "+62 812-1735-1613",
+  tagline:
+    "Full stack developer who builds ERP modules, field-ready mobile apps, and deployment pipelines that keep businesses moving, end to end.",
   bio: "Programmer dengan pengalaman kurang lebih 4 tahun dalam pengembangan web full stack. Menguasai beberapa bahasa pemrograman dan manajemen database, dan saat ini bekerja sebagai IT Developer dengan fokus pada sistem data berbasis PostgreSQL.",
   languages: ["Bahasa Indonesia"],
   socials: {
@@ -194,6 +199,17 @@ export const projects: Project[] = [
     techStack: ["PHP", "JavaScript", "MySQL"],
     liveUrl: "https://www.gamelab.id/",
     featured: true,
+    group: "office",
+    caseStudy: {
+      overview:
+        "Platform pembelajaran online PT Educa Sisfomedia Indonesia — tempat peserta mengikuti kelas dan program bootcamp secara daring.",
+      problem:
+        "Program belajar dan bootcamp membutuhkan satu platform terpusat agar materi, kelas, dan peserta terkelola rapi, bukan tersebar di banyak kanal manual.",
+      role:
+        "Bekerja sebagai Full Stack Developer di PT Educa Sisfomedia (2023–2025) mengembangkan dan memelihara fitur-fitur platform web Gamelab Indonesia.",
+      solution:
+        "Platform live di gamelab.id dan dipakai peserta program Educa; pengalaman di sini menjadi fondasi praktik full stack saya pada produk publik berskala nyata.",
+    },
   },
   {
     id: "hrms",
@@ -208,6 +224,17 @@ export const projects: Project[] = [
     thumbnail: "/projects/hrms.svg",
     techStack: ["Python", "Django", "PostgreSQL"],
     featured: false,
+    group: "office",
+    caseStudy: {
+      overview:
+        "Modul Human Resource di dalam platform ERP web.erpro — mengelola data karyawan, struktur organisasi, cuti, dan kasbon perusahaan.",
+      problem:
+        "Proses HR seperti pengajuan kasbon dan pengelolaan hak akses departemen/sub-departemen rawan salah bila ditangani manual dan tersebar.",
+      role:
+        "Membangun dan memelihara modul HRMS berbasis Django, termasuk skema hak akses berjenjang dari token setup departemen–subdepartemen dan perbaikan error pada alur persetujuan kasbon desimal.",
+      solution:
+        "Modul berjalan sebagai bagian dari web.erpro dan dipakai operasional HR internal perusahaan setiap hari.",
+    },
   },
   {
     id: "jenkins-cicd",
@@ -222,6 +249,17 @@ export const projects: Project[] = [
     thumbnail: "/projects/jenkins.svg",
     techStack: ["Jenkins", "CI/CD", "Linux", "Git"],
     featured: false,
+    group: "office",
+    caseStudy: {
+      overview:
+        "Pipeline CI/CD internal berbasis Jenkins untuk build dan deployment aplikasi-aplikasi perusahaan.",
+      problem:
+        "Deployment manual berulang rawan salah langkah dan memakan waktu setiap kali ada perubahan yang harus naik ke server.",
+      role:
+        "Menyiapkan dan memelihara job Jenkins untuk proyek-proyek internal (antara lain untuk sistem CRM perusahaan) agar proses build dan deploy berjalan otomatis dan konsisten.",
+      solution:
+        "Rilis aplikasi internal menjadi terotomatisasi: satu alur yang sama untuk setiap deployment, mengurangi langkah manual dan risiko salah deploy.",
+    },
   },
   {
     id: "web-erpro",
@@ -236,6 +274,17 @@ export const projects: Project[] = [
     thumbnail: "/projects/web-erpro.svg",
     techStack: ["Python", "Django", "PostgreSQL", "JavaScript", "Daphne"],
     featured: true,
+    group: "office",
+    caseStudy: {
+      overview:
+        "Platform ERP internal perusahaan dengan lebih dari 25 modul Django — akuntansi, penjualan, HR, CRM, pembelian, stok, proyek, hingga WhatsApp terintegrasi.",
+      problem:
+        "Operasional banyak divisi membutuhkan satu sistem terpadu; data penjualan dan laporan harus cepat diakses padahal volume transaksi besar.",
+      role:
+        "Sebagai IT Developer, membangun dan memelihara modul-modul ERP — termasuk Sales Dashboard dengan target berlapis dan drilldown yang dioptimasi lewat cache bertingkat agar laporan belasan ribu baris invoice tampil dalam hitungan detik.",
+      solution:
+        "Sistem dipakai operasional harian perusahaan; dashboard penjualan yang semula berat kini merespons dalam ±3 detik untuk periode yang sudah ter-cache.",
+    },
   },
   {
     id: "mobile-crm",
@@ -251,6 +300,17 @@ export const projects: Project[] = [
     thumbnailPos: "top",
     techStack: ["Android", "SQLite", "REST API"],
     featured: false,
+    group: "office",
+    caseStudy: {
+      overview:
+        "Aplikasi Android untuk tim sales lapangan: absensi, check-in kunjungan, merchandising, booking order, dan pemantauan piutang pelanggan.",
+      problem:
+        "Aktivitas sales di lapangan harus tercatat rapi dan tetap bisa berjalan di area dengan koneksi terbatas, lalu tersinkron ke server.",
+      role:
+        "Mengembangkan aplikasi Android native dengan penyimpanan lokal SQLite dan mekanisme replikasi data ke server, mencakup menu Absen Kantor, Check In, Merchandising, Booking, Over Due, dan Piutang.",
+      solution:
+        "Aplikasi dipakai tim sales untuk operasional lapangan harian; data kunjungan dan order tercatat di perangkat dan tersinkron ke server.",
+    },
   },
   {
     id: "nusantara-plus",
@@ -266,6 +326,17 @@ export const projects: Project[] = [
     thumbnailPos: "top",
     techStack: ["Flutter", "Dart", "REST API"],
     featured: false,
+    group: "office",
+    caseStudy: {
+      overview:
+        "Super-app karyawan berbasis Flutter: presensi, sisa cuti, masa kerja, vCard digital, dan pintu masuk ke sistem NIS, SFA, HRMS, dan TMS.",
+      problem:
+        "Layanan karyawan sebelumnya tersebar di banyak aplikasi berbeda, sehingga karyawan harus berpindah-pindah hanya untuk kebutuhan harian sederhana.",
+      role:
+        "Mengembangkan aplikasi Flutter satu pintu yang merangkum presensi, informasi cuti dan masa kerja, vCard, serta akses ke modul-modul internal perusahaan.",
+      solution:
+        "Karyawan cukup membuka satu aplikasi untuk semua kebutuhan hariannya; domain publik nusantara.plus tidak terkait (domain tersebut terparkir dan dijual pihak lain).",
+    },
   },  {
     id: "md5-tools",
     title: "MD5 Tools — Pecahkan & Buat Hash MD5",
@@ -282,10 +353,13 @@ export const projects: Project[] = [
     liveUrl: "https://yoga777.github.io/md5-tools/",
     githubUrl: "https://github.com/yoga777/md5-tools",
     featured: true,
+    group: "personal",
     caseStudy: {
+      overview:
+        "Tool web untuk hash dan reverse hash MD5 yang berjalan sepenuhnya dari satu halaman statis.",
       problem:
         "Tool MD5 online umumnya berbahasa Inggris, penuh iklan, dan mengharuskan hash atau file diunggah ke server — tidak praktis dan berisiko untuk data sensitif.",
-      architecture:
+      role:
         "Satu index.html statis di GitHub Pages dengan SparkMD5 tertanam: hashing file diproses per-chunk di sisi klien, reverse lookup memakai kamus lokal + pola mutasi + brute force numerik dengan verifikasi re-hash; versi Next.js di repo yang sama menyediakan jalur reverse lookup server-side lewat API GromWeb/Nitrxgen untuk jangkauan kamus yang lebih besar.",
       solution:
         "Live di hari yang sama dengan uji fungsional 9/9 lolos (teks ke MD5, compare identik/berbeda, crack password, kucing123 via mutasi, abc, brute force numerik, dan kasus tidak ditemukan); identitas visual khas terang krem-indigo yang membedakannya dari situs referensi, plus logo dan SEO lengkap (OG, JSON-LD, sitemap).",
@@ -307,10 +381,13 @@ export const projects: Project[] = [
     liveUrl: "https://web-code-playground.yogalab.my.id",
     githubUrl: "https://github.com/yoga777/web-code-playground",
     featured: true,
+    group: "personal",
     caseStudy: {
+      overview:
+        "Playground kode online tempat pengunjung menulis, menjalankan, menyimpan, dan membagikan project dari browser.",
       problem:
         "Versi statis di GitHub Pages hanya menyimpan data di browser pengunjung: project hilang saat berganti perangkat, statistik views/likes tidak nyata, dan bahasa yang butuh server (PHP, Java, C, C++, Go) tidak bisa dijalankan sama sekali.",
-      architecture:
+      role:
         "Next.js 15 di Vercel dengan state aplikasi satu baris JSONB di Supabase (REST API) agar konsisten lintas instance serverless; sesi memakai cookie bertanda tangan HMAC; eksekusi bahasa server diteruskan ke Judge0 CE, bahasa browser dijalankan di sandbox sisi klien; routing memakai URL asli per halaman (/editor/[id], /p/[slug]) agar tombol Back/Forward browser bekerja normal.",
       solution:
         "Versi produksi live di domain custom: semua project tersimpan di database, views/likes tercatat real-time dan terverifikasi dari luar, login Google aktif, dan seluruh 12 bahasa bisa dijalankan — termasuk project contoh organik yang terisi otomatis sejak pertama dibuka.",
@@ -332,10 +409,13 @@ export const projects: Project[] = [
     liveUrl: "https://yoga777.github.io/lowongan-it-surabaya-sidoarjo/",
     githubUrl: "https://github.com/yoga777/lowongan-it-surabaya-sidoarjo",
     featured: true,
+    group: "personal",
     caseStudy: {
+      overview:
+        "Agregator lowongan IT seluruh Indonesia yang memperbarui dirinya sendiri setiap jam dari portal kerja resmi.",
       problem:
         "Hasil pencarian lowongan dari mesin pencari kebanyakan berupa halaman daftar portal, bukan lowongan individual, dan sering tercampur lowongan non-IT.",
-      architecture:
+      role:
         "Script Python (scripts/update_jobs.py) mengambil data dari API Jobstreet/SEEK per kota, menormalisasi gaji dan tipe pekerjaan, menyaring relevansi peran IT dua lapis, lalu menulis data/jobs.json yang dirender situs statis.",
       solution:
         "Workflow GitHub Actions berjalan tiap jam: data live selalu berupa lowongan individual asli dengan perusahaan, label waktu posting, dan tautan detail yang valid.",
@@ -357,10 +437,13 @@ export const projects: Project[] = [
     liveUrl: "https://undangankita.yogalab.my.id",
     githubUrl: "https://github.com/yoga777/undangan-digital",
     featured: true,
+    group: "personal",
     caseStudy: {
+      overview:
+        "Platform undangan pernikahan digital dengan dashboard penjual, pembayaran, dan halaman undangan publik per pasangan.",
       problem:
         "Undangan cetak mahal, lama dibuat, dan sulit diubah; pasangan membutuhkan undangan digital yang bisa dibuat dan dibagikan sendiri dengan pembayaran yang teraktivasi otomatis.",
-      architecture:
+      role:
         "Next.js App Router dengan lapisan data Supabase (satu baris JSONB app_state) supaya penulisan data — RSVP, check-in, order, registrasi — konsisten lintas instance Vercel; sesi memakai cookie bertanda tangan HMAC-SHA256; pembayaran via popup Snap Midtrans dan mode QRIS manual dengan konfirmasi admin.",
       solution:
         "MVP live di hari yang sama: katalog 9 template tertanam di homepage, editor dengan pratinjau nama tamu, aktivasi undangan otomatis setelah pembayaran terverifikasi, check-in tamu via QR yang idempoten, dan mode gelap di seluruh platform.",

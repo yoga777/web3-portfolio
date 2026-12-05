@@ -10,8 +10,8 @@ import { Button } from "@/components/ui/button";
 export function HeroSection() {
   const reduced = useReducedMotion();
   return (
-    <section id="about" className="relative overflow-hidden">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(37,99,235,0.10),transparent)] dark:bg-[radial-gradient(60%_50%_at_50%_0%,rgba(37,99,235,0.18),transparent)]" />
+    <section className="relative overflow-hidden">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(37,99,235,0.10),transparent)] dark:bg-[radial-gradient(60%_50%_at_50%_0%,rgba(37,99,235,0.12),transparent)]" />
       {/* Glow biru statis di belakang hero. Sengaja TIDAK digerakkan:
           menganimasikan posisi elemen blur besar memaksa browser menggambar
           ulang area blur setiap frame dan membuat animasi lain patah-patah
@@ -77,9 +77,9 @@ export function HeroSection() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.16 }}
-          className="max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-lg"
+          className="max-w-2xl text-xl font-medium leading-relaxed text-zinc-800 dark:text-zinc-200 sm:text-2xl"
         >
-          {profile.bio}
+          {profile.tagline}
         </motion.p>
 
         <motion.div
@@ -100,7 +100,11 @@ export function HeroSection() {
             </a>
           ) : (
             <a href={`mailto:${profile.email}`}>
-              <Button size="lg" variant="outline">
+              <Button
+                size="lg"
+                variant="outline"
+                className="border-zinc-300 bg-zinc-900/5 hover:bg-zinc-900/10 dark:border-white/25 dark:bg-white/10 dark:hover:bg-white/20"
+              >
                 Contact Me
               </Button>
             </a>
@@ -147,18 +151,6 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      {/* Indikator gulir ke section berikutnya. */}
-      <motion.a
-        href="#skills"
-        aria-label="Gulir ke bawah"
-        className="absolute bottom-5 left-1/2 hidden -translate-x-1/2 text-zinc-500 transition-colors hover:text-blue-600 dark:text-zinc-500 dark:hover:text-blue-400 md:block"
-        animate={reduced ? undefined : { y: [0, 8, 0] }}
-        transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
-      >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-6 w-6" aria-hidden="true">
-          <path d="M5 9l7 7 7-7" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </motion.a>
     </section>
   );
 }

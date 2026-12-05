@@ -9,11 +9,10 @@ import { useIsMounted } from "@/hooks/useIsMounted";
 import { useTheme } from "@/components/providers/ThemeProvider";
 
 const links = [
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#experience", label: "Experience" },
   { href: "#projects", label: "Projects" },
-  { href: "#guestbook", label: "Guestbook" },
+  { href: "#playground", label: "Playground" },
+  { href: "#about", label: "About" },
+  { href: "#layanan", label: "Services" },
 ];
 
 export function Navbar() {
@@ -66,6 +65,29 @@ export function Navbar() {
           {mounted && isConnected && ensName && (
             <span className="hidden text-xs text-zinc-500 dark:text-zinc-400 md:block">{ensName}</span>
           )}
+          {/* Tombol menuju Guestbook bergaya Buy Me a Coffee (arahan reviewer),
+              ditaruh tepat di kiri toggle tema. */}
+          <a
+            href="#guestbook"
+            className="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg border border-black/10 px-3 text-sm font-medium text-zinc-600 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:border-white/10 dark:text-zinc-300 dark:hover:bg-zinc-800 dark:hover:text-white"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-5 w-5"
+              aria-hidden="true"
+            >
+              <path d="M17 8h1a3 3 0 1 1 0 6h-1" />
+              <path d="M4 8h13v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V8Z" />
+              <path d="M7 2v2M11 2v2" />
+            </svg>
+            <span className="hidden sm:inline">Buy Me a Coffee</span>
+          </a>
           {/* Theme toggle: sun in dark mode (switch to light), moon in light
               mode. Fixed 40px box so it never shifts the navbar layout. */}
           <button

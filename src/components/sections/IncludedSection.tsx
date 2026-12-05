@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { profile } from "@/data/portfolio";
 
 // Section "Yang Bisa Saya Kerjakan" versi Orbiting Cards — gaya visual dan
 // gerak diadaptasi dari section "Semua Sudah Termasuk" di UndanganKita
@@ -100,6 +101,8 @@ const ICONS: Record<string, React.ReactNode> = {
   ),
 };
 
+const waNumber = profile.phone.replace(/\D/g, "").replace(/^0/, "62");
+
 function CardFace({ title, desc, icon }: OrbitFeature) {
   return (
     <div className="w-full rounded-[14px] bg-white px-4 py-4 shadow-[0_4px_16px_rgba(0,0,0,0.06)] dark:bg-slate-800 dark:shadow-[0_4px_16px_rgba(0,0,0,0.45)] min-[900px]:rounded-[22px] min-[900px]:px-[39px] min-[900px]:py-[38px]">
@@ -117,6 +120,14 @@ function CardFace({ title, desc, icon }: OrbitFeature) {
         <h3 className="font-sans text-[15px] font-bold leading-tight tracking-tight text-[#0a0a0a] dark:text-white min-[900px]:text-2xl">{title}</h3>
       </div>
       <p className="mt-3 line-clamp-4 pl-9 text-[13px] leading-[20px] text-[#5e5e5e] dark:text-slate-300 min-[900px]:mt-7 min-[900px]:line-clamp-none min-[900px]:pl-[62px] min-[900px]:text-[19px] min-[900px]:leading-[33px]">{desc}</p>
+      <a
+        href={`https://wa.me/${waNumber}?text=${encodeURIComponent(`Halo Yuga, saya tertarik dengan layanan ${title}.`)}`}
+        target="_blank"
+        rel="noreferrer"
+        className="mt-2 inline-block pl-9 text-[12px] font-semibold text-blue-600 hover:underline dark:text-blue-400 min-[900px]:mt-5 min-[900px]:pl-[62px] min-[900px]:text-[17px]"
+      >
+        Start a Project →
+      </a>
     </div>
   );
 }
@@ -124,7 +135,8 @@ function CardFace({ title, desc, icon }: OrbitFeature) {
 function Heading() {
   return (
     <>
-      <p className="text-center text-xs font-medium text-[#5e5e5e] dark:text-slate-400 min-[900px]:text-sm">
+      <p className="text-center font-mono text-xs uppercase tracking-[0.25em] text-[#5e5e5e] dark:text-slate-400">( Services )</p>
+      <p className="mt-3 text-center text-xs font-medium text-[#5e5e5e] dark:text-slate-400 min-[900px]:text-sm">
         Layanan & keahlian yang saya tawarkan
       </p>
       <h2 className="mt-4 text-center font-sans text-[28px] font-bold leading-[1.2] tracking-tight text-[#0a0a0a] dark:text-white min-[900px]:text-[40px]">
