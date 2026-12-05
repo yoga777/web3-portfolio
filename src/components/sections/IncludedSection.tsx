@@ -105,7 +105,7 @@ const waNumber = profile.phone.replace(/\D/g, "").replace(/^0/, "62");
 
 function CardFace({ title, desc, icon }: OrbitFeature) {
   return (
-    <div className="w-full rounded-[14px] bg-white px-4 py-4 shadow-[0_4px_16px_rgba(0,0,0,0.06)] dark:bg-slate-800 dark:shadow-[0_4px_16px_rgba(0,0,0,0.45)] min-[900px]:rounded-[22px] min-[900px]:px-[39px] min-[900px]:py-[38px]">
+    <div className="flex h-[196px] w-full flex-col overflow-hidden rounded-[14px] bg-white px-4 py-4 shadow-[0_4px_16px_rgba(0,0,0,0.06)] dark:bg-slate-800 dark:shadow-[0_4px_16px_rgba(0,0,0,0.45)] min-[900px]:h-[420px] min-[900px]:rounded-[22px] min-[900px]:px-[39px] min-[900px]:py-[38px]">
       <div className="flex items-start gap-3 min-[900px]:gap-[30px]">
         <svg
           viewBox="0 0 24 24"
@@ -119,12 +119,12 @@ function CardFace({ title, desc, icon }: OrbitFeature) {
         </svg>
         <h3 className="font-sans text-[15px] font-bold leading-tight tracking-tight text-[#0a0a0a] dark:text-white min-[900px]:text-2xl">{title}</h3>
       </div>
-      <p className="mt-3 line-clamp-4 pl-9 text-[13px] leading-[20px] text-[#5e5e5e] dark:text-slate-300 min-[900px]:mt-7 min-[900px]:line-clamp-none min-[900px]:pl-[62px] min-[900px]:text-[19px] min-[900px]:leading-[33px]">{desc}</p>
+      <p className="mt-3 flex-1 overflow-hidden line-clamp-4 pl-9 text-[13px] leading-[20px] text-[#5e5e5e] dark:text-slate-300 min-[900px]:mt-7 min-[900px]:line-clamp-none min-[900px]:pl-[62px] min-[900px]:text-[19px] min-[900px]:leading-[33px]">{desc}</p>
       <a
         href={`https://wa.me/${waNumber}?text=${encodeURIComponent(`Halo Yuga, saya tertarik dengan layanan ${title}.`)}`}
         target="_blank"
         rel="noreferrer"
-        className="mt-2 inline-block pl-9 text-[12px] font-semibold text-blue-600 hover:underline dark:text-blue-400 min-[900px]:mt-5 min-[900px]:pl-[62px] min-[900px]:text-[17px]"
+        className="mt-auto inline-block pl-9 pt-2 text-[12px] font-semibold text-blue-600 hover:underline dark:text-blue-400 min-[900px]:pl-[62px] min-[900px]:pt-4 min-[900px]:text-[17px]"
       >
         Start a Project →
       </a>
