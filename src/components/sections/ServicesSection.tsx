@@ -161,7 +161,9 @@ export default function ServicesSection() {
     if (!stage) return;
     const W = stage.clientWidth;
     if (!W) return;
-    const w = W <= 600 ? W : W <= 1024 ? (W - GAP) / 2 : (W - GAP) / 1.5;
+    // Pembagi mengikuti VIEWPORT (media query referensi), lebar dari stage.
+    const vw = window.innerWidth;
+    const w = vw <= 600 ? W : vw <= 1024 ? (W - GAP) / 2 : (W - GAP) / 1.5;
     setCardW(w);
     setStepPx(w + GAP);
   }, []);

@@ -162,6 +162,9 @@ function Catalogue({
   };
 
   const ease = "cubic-bezier(.22,.8,.3,1)";
+  // Tinggi kartu = cover varian + blok konten yang tingginya TETAP, jadi
+  // kartu se-varian selalu sama tinggi apa pun isi teksnya.
+  const CONTENT_H = 322;
 
   return (
     <div>
@@ -198,6 +201,7 @@ function Catalogue({
               className="spot-card glass-panel absolute left-1/2 top-1/2 flex w-full flex-col overflow-hidden rounded-[24px] p-[14px]"
               style={{
                 width: cw,
+                height: coverHFor(off) + CONTENT_H,
                 transform: `translate(-50%,-50%) translateX(${off * step + dragDx}px)`,
                 opacity: hidden ? 0 : 1,
                 zIndex: 10 - Math.abs(off),
@@ -205,7 +209,7 @@ function Catalogue({
                 cursor: "pointer",
                 transition: dragging
                   ? "none"
-                  : `transform .65s ${ease}, opacity .4s ease`,
+                  : `transform .65s ${ease}, height .65s ${ease}, opacity .4s ease`,
                 borderColor:
                   off === 0 ? "rgba(255,255,255,0.2)" : undefined,
               }}
@@ -218,13 +222,13 @@ function Catalogue({
                 <CoverImg project={p} className="h-full w-full" />
               </div>
               <div className="flex min-w-0 flex-1 flex-col px-[6px] pb-1 pt-4">
-                <h3 className="text-[clamp(19px,1.5vw,21px)] font-bold leading-[1.25] tracking-tight">
+                <h3 className="line-clamp-2 h-[52px] text-[clamp(19px,1.5vw,21px)] font-bold leading-[1.25] tracking-tight">
                   {p.title}
                 </h3>
-                <p className="mt-2 line-clamp-3 text-[14.5px] leading-[1.55] text-zinc-600 dark:text-zinc-400">
+                <p className="mt-2 line-clamp-3 h-[68px] text-[14.5px] leading-[1.55] text-zinc-600 dark:text-zinc-400">
                   {p.description}
                 </p>
-                <div className="mt-auto flex flex-wrap gap-1.5 pt-[14px]">
+                <div className="mt-auto flex h-[72px] flex-wrap content-start gap-1.5 overflow-hidden pt-[14px]">
                   {p.techStack.map((t) => (
                     <span
                       key={t}
