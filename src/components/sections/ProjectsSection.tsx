@@ -683,43 +683,23 @@ export default function ProjectsSection({
             onClick={() => setSelected(null)}
           />
           <div className="relative max-h-[calc(100svh-40px)] w-[min(560px,100%)] overflow-auto rounded-[24px] border border-zinc-200 bg-white p-[18px] shadow-2xl dark:border-[rgba(160,180,255,0.14)] dark:bg-[#0a0f1e]">
+            <button
+              type="button"
+              aria-label="Tutup detail"
+              onClick={() => setSelected(null)}
+              className="absolute right-[12px] top-[12px] z-[1] flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(255,255,255,0.28)] bg-[rgba(6,10,20,0.72)] text-[15px] text-white transition-colors hover:bg-[rgba(6,10,20,0.94)]"
+            >
+              ✕
+            </button>
             <figure className="relative aspect-[16/9] overflow-hidden rounded-[14px] bg-[#0a1122]">
               <CoverImg project={selected} className="h-full w-full" />
-              <button
-                type="button"
-                aria-label="Tutup detail"
-                onClick={() => setSelected(null)}
-                className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[rgba(6,10,20,0.72)] text-[15px] text-white transition-colors hover:bg-[rgba(6,10,20,0.94)]"
-              >
-                ✕
-              </button>
             </figure>
-            <h3 className="mt-5 text-[clamp(24px,3vw,32px)] font-bold leading-[1.15] tracking-tight">
+            <h3 className="mt-5 text-[clamp(24px,3vw,32px)] font-bold leading-[1.15] tracking-[-0.01em]">
               {selected.title}
             </h3>
             <p className="mt-[10px] text-[15.5px] leading-[1.65] text-zinc-600 dark:text-zinc-400">
               {selected.description}
             </p>
-            {selected.caseStudy && (
-              <div className="mt-5 flex flex-col gap-4 text-sm leading-relaxed">
-                <div>
-                  <h4 className="mb-1 font-semibold">Overview</h4>
-                  <p className="text-zinc-600 dark:text-zinc-400">{selected.caseStudy.overview}</p>
-                </div>
-                <div>
-                  <h4 className="mb-1 font-semibold">Problem</h4>
-                  <p className="text-zinc-600 dark:text-zinc-400">{selected.caseStudy.problem}</p>
-                </div>
-                <div>
-                  <h4 className="mb-1 font-semibold">Yang Saya Kerjakan</h4>
-                  <p className="text-zinc-600 dark:text-zinc-400">{selected.caseStudy.role}</p>
-                </div>
-                <div>
-                  <h4 className="mb-1 font-semibold">Hasil</h4>
-                  <p className="text-zinc-600 dark:text-zinc-400">{selected.caseStudy.solution}</p>
-                </div>
-              </div>
-            )}
             <div className="flex flex-wrap gap-1.5 pt-4">
               {selected.techStack.map((t) => (
                 <span
@@ -730,30 +710,35 @@ export default function ProjectsSection({
                 </span>
               ))}
             </div>
-            {(selected.liveUrl || selected.githubUrl) && (
-              <div className="mt-[22px] flex flex-wrap items-center gap-3">
-                {selected.liveUrl && (
-                  <a
-                    href={selected.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-[40px] items-center rounded-full bg-[#2e6bff] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1f4fd6]"
-                  >
-                    Live Demo ↗
-                  </a>
-                )}
-                {selected.githubUrl && (
-                  <a
-                    href={selected.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-[40px] items-center rounded-full border border-zinc-900/15 px-5 text-sm font-semibold transition-colors hover:bg-[rgba(120,150,255,0.12)] dark:border-[rgba(160,180,255,0.2)]"
-                  >
-                    GitHub ↗
-                  </a>
-                )}
-              </div>
-            )}
+            <div className="mt-[22px] flex flex-wrap items-center gap-3">
+              {selected.liveUrl && (
+                <a
+                  href={selected.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[48px] items-center rounded-full bg-[#2e6bff] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#1f4fd6]"
+                >
+                  Live Demo ↗
+                </a>
+              )}
+              {selected.githubUrl && (
+                <a
+                  href={selected.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-[48px] items-center rounded-full border border-zinc-900/15 px-6 text-[15px] font-semibold transition-colors hover:bg-[rgba(120,150,255,0.12)] dark:border-[rgba(160,180,255,0.2)]"
+                >
+                  GitHub ↗
+                </a>
+              )}
+              <button
+                type="button"
+                onClick={() => setSelected(null)}
+                className="inline-flex min-h-[48px] items-center rounded-full border border-zinc-900/15 px-6 text-[15px] font-semibold transition-colors hover:bg-[rgba(120,150,255,0.12)] dark:border-[rgba(160,180,255,0.2)]"
+              >
+                Close
+              </button>
+            </div>
           </div>
         </div>
       )}
