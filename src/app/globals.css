@@ -305,6 +305,23 @@ section {
     0 18px 38px rgba(2, 6, 20, 0.38);
 }
 
+/* Panel menu mobile: sengaja JAUH lebih pekat dari .glass-panel biasa.
+   Kaca .52 + blur 18px tidak cukup menahan headline hero raksasa dan
+   glow terang di belakangnya — teks menembus dan menu sulit dibaca
+   (terbukti dari screenshot HP user 2026-12-08). Menu adalah permukaan
+   baca utama, jadi ia sepekat dialog pd-modal sambil tetap memakai
+   gradasi kaca yang sama. */
+.mobile-menu {
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.42) 48%, rgba(255, 255, 255, 0.55)),
+    rgba(248, 250, 255, 0.94);
+}
+.dark .mobile-menu {
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.028) 48%, rgba(255, 255, 255, 0.05)),
+    rgba(7, 11, 22, 0.92);
+}
+
 /* Tile logo Tech Stack: kaca keputihan 70px, logo 44px, nama di bawahnya. */
 .tech-tile {
   width: 70px;
