@@ -236,7 +236,7 @@ export default function ServicesSection() {
     <section id="layanan" className="border-t border-zinc-200 dark:border-[rgba(160,180,255,0.10)]">
       <div className="mx-auto w-[min(1440px,100%-48px)] pb-[10px] pt-[48px]">
         <div className="flex flex-col lg:grid lg:grid-cols-[2fr_3fr] lg:grid-rows-[auto_1fr] lg:gap-x-[clamp(32px,4vw,64px)]">
-          <Reveal className="lg:col-start-1 lg:row-start-1">
+          <Reveal className="min-w-0 lg:col-start-1 lg:row-start-1">
             <div data-decode-head>
               <h2
                 data-decode
@@ -251,7 +251,7 @@ export default function ServicesSection() {
             </div>
           </Reveal>
 
-          <div className="order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+          <div className="order-2 min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <div
               ref={stageRef}
               role="group"
@@ -309,7 +309,7 @@ export default function ServicesSection() {
             </div>
           </div>
 
-          <div className="order-3 mt-2 flex items-center justify-center gap-[14px] lg:col-start-1 lg:row-start-2 lg:mt-[34px] lg:justify-start">
+          <div className="order-3 mt-2 flex min-w-0 items-center justify-center gap-[14px] lg:col-start-1 lg:row-start-2 lg:mt-[34px] lg:justify-start">
             <button
               type="button"
               onClick={() => goDelta(-stepDelta())}
