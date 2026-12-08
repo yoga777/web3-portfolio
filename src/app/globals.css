@@ -271,3 +271,57 @@ section {
     rgba(10, 29, 78, 0) 100%
   );
 }
+
+/* Material kaca persis referensi: permukaan gradien semi-transparan di atas
+   fill tembus cahaya, blur 18px, border tipis terang, highlight atas. */
+.glass-panel {
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.42) 48%, rgba(255, 255, 255, 0.55)),
+    rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(20, 40, 110, 0.13);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 -1px 0 rgba(20, 40, 110, 0.04),
+    0 18px 38px rgba(30, 60, 140, 0.14);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+.dark .glass-panel {
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.085), rgba(255, 255, 255, 0.028) 48%, rgba(255, 255, 255, 0.05)),
+    rgba(10, 15, 30, 0.52);
+  border-color: rgba(255, 255, 255, 0.11);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.03),
+    0 18px 38px rgba(2, 6, 20, 0.38);
+}
+
+/* Tile logo Tech Stack: kaca keputihan 70px, logo 44px, nama di bawahnya. */
+.tech-tile {
+  width: 70px;
+  height: 70px;
+  border-radius: 17px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.52) 48%, rgba(255, 255, 255, 0.64));
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 24px rgba(2, 6, 20, 0.18);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+@media (max-width: 700px) {
+  .tech-tile {
+    width: 61px;
+    height: 61px;
+    border-radius: 14px;
+  }
+}
+.tech-logos-mask {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}

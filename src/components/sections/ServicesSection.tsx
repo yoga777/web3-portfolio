@@ -108,7 +108,7 @@ export default function ServicesSection() {
 
   return (
     <section id="layanan" className="border-t border-zinc-200 dark:border-[rgba(160,180,255,0.10)]">
-      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-10 sm:px-6 min-[900px]:py-16 lg:grid-cols-[2fr_3fr] lg:gap-14">
+      <div className="mx-auto grid w-[min(1440px,100%-48px)] gap-10 py-10 min-[900px]:py-16 lg:grid-cols-[2fr_3fr] lg:gap-14">
         <Reveal>
           <div className="flex h-full flex-col items-center text-center lg:items-start lg:text-left">
             <h2 className="text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">
@@ -154,7 +154,7 @@ export default function ServicesSection() {
           {SERVICES.map((s) => (
             <article
               key={s.title}
-              className="flex w-[86%] shrink-0 snap-start flex-col rounded-[24px] border border-zinc-200 bg-white p-7 shadow-sm sm:w-[64%] sm:p-8 lg:w-[76%] dark:border-[rgba(160,180,255,0.14)] dark:bg-[#0d1428]"
+              className="glass-panel flex w-[86%] shrink-0 snap-start flex-col rounded-[24px] p-7 sm:w-[64%] sm:p-8 lg:w-[76%]"
             >
               <svg
                 viewBox="0 0 24 24"

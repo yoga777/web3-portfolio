@@ -84,7 +84,7 @@ export default function GuestbookSection() {
 
   return (
     <section id="guestbook" className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-900 dark:bg-[#060a15]">
-      <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-10 sm:px-6 min-[900px]:pb-16 min-[900px]:pt-16">
+      <div className="mx-auto w-[min(1440px,100%-48px)] pb-10 pt-10 min-[900px]:pb-16 min-[900px]:pt-16">
         <Reveal>
           <div className="text-center">
             <h2 className="text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">Let&apos;s Connect</h2>

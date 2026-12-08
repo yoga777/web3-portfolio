@@ -54,7 +54,7 @@ export function Navbar() {
   };
 
   return (
-    <header id="siteHead" className="fixed inset-x-0 top-0 z-50">
+    <header id="siteHead" className="fixed left-1/2 top-0 z-50 w-[min(1440px,100%)] -translate-x-1/2">
       <a id="heroName" href="#projects" onClick={onNameClick} aria-label={profile.name}>
         {nameHead}
         {nameTail && <span className="name-tail">{nameTail}</span>}

@@ -1,40 +1,27 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { profile, projects, type Project } from "@/data/portfolio";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { projects, type Project } from "@/data/portfolio";
 import { resolveIpfsUrl, ipfsImgFallback } from "@/lib/ipfs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Modal } from "@/components/ui/modal";
 import { Reveal } from "@/components/ui/reveal";
 
-function explorerFor(chainId?: number): string {
-  return chainId === 8453 ? "https://basescan.org" : "https://sepolia.basescan.org";
-}
-
-function Thumb({
-  project,
-  onPreview,
-  className,
-}: {
-  project: Project;
-  onPreview: (src: string, title: string) => void;
-  className: string;
-}) {
+function CoverImg({ project, className }: { project: Project; className: string }) {
   if (project.thumbnail) {
     return (
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={project.thumbnail}
         alt={project.title}
-        title="Klik untuk memperbesar"
-        onClick={() => onPreview(project.thumbnail!, project.title)}
-        className={`cursor-zoom-in ${className} ${
+        className={`${className} ${
           project.thumbnailFit === "contain"
             ? "bg-zinc-100 object-contain dark:bg-[#0d1428]"
             : `object-cover ${project.thumbnailPos === "top" ? "object-top" : ""}`
         }`}
         loading="lazy"
+        draggable={false}
         onError={(e) => {
           const img = e.currentTarget;
           if (project.thumbnailFallback && img.src !== project.thumbnailFallback) {
@@ -52,6 +39,7 @@ function Thumb({
         onError={(e) => ipfsImgFallback(e, project.thumbnailIpfsHash)}
         alt={project.title}
         className={`object-cover ${className}`}
+        draggable={false}
       />
     );
   }
@@ -64,69 +52,219 @@ function Thumb({
   );
 }
 
-function CardBody({
-  project,
+// Carousel katalog Recent Project persis referensi "YogaLab Portfolio"
+// (pola Masmedia): lima kartu kaca berjajar di layar lebar; kartu tengah
+// TINGGI (cover 16:9), tetangganya SEDANG (×0.42), dua terluar PENDEK
+// (×0.30) — varian menemani kartu saat barisan bergerak. Bergerak lewat
+// tombol Prev/Next (putih/biru + penghitung "n / 6"), geser/seret, klik
+// kartu samping, atau tombol panah keyboard; berputar tanpa ujung.
+function Catalogue({
+  items,
   onOpen,
-  wide = false,
 }: {
-  project: Project;
+  items: Project[];
   onOpen: (p: Project) => void;
-  wide?: boolean;
 }) {
+  const n = items.length;
+  const [active, setActive] = useState(0);
+  const [cw, setCw] = useState(264);
+  const [step, setStep] = useState(284);
+  const [maxOff, setMaxOff] = useState(2);
+  const [stageH, setStageH] = useState(644);
+  const [dragDx, setDragDx] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const dragState = useRef<{ startX: number; moved: boolean } | null>(null);
+
+  const layout = useCallback(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const W = stage.clientWidth;
+    let w: number, st: number, mo: number;
+    if (W >= 1280) {
+      w = (W - 80) / 5;
+      st = w + 20;
+      mo = 2;
+    } else if (W >= 1025) {
+      w = (W - 36) / 3;
+      st = w + 18;
+      mo = 1;
+    } else if (W >= 601) {
+      w = W * 0.5;
+      st = W * 0.5;
+      mo = 1;
+    } else {
+      w = W;
+      st = W + 20;
+      mo = 0;
+    }
+    setCw(w);
+    setStep(st);
+    setMaxOff(mo);
+    // Tinggi stage = kartu tertinggi (dengan cover varian tinggi) + 15%.
+    const cards = stage.querySelectorAll<HTMLElement>("[data-show-card]");
+    let max = 0;
+    cards.forEach((card) => {
+      const cover = card.querySelector<HTMLElement>("[data-show-cover]");
+      const coverH = cover ? cover.offsetHeight : 0;
+      const natural = card.offsetHeight - coverH + w * 0.5625;
+      if (natural > max) max = natural;
+    });
+    if (max > 0) setStageH(Math.round(max * 1.15));
+  }, []);
+
+  useEffect(() => {
+    layout();
+    const t = setTimeout(layout, 350);
+    window.addEventListener("resize", layout);
+    if (document.fonts?.ready) document.fonts.ready.then(() => layout());
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("resize", layout);
+    };
+  }, [layout]);
+
+  const go = useCallback(
+    (dir: number) => setActive((a) => (((a + dir) % n) + n) % n),
+    [n],
+  );
+
+  const offsetOf = (i: number) => {
+    let raw = (((i - active) % n) + n) % n;
+    if (raw > n / 2) raw -= n;
+    return raw;
+  };
+
+  const coverHFor = (off: number) => {
+    const a = Math.abs(off);
+    return cw * (a === 0 ? 0.5625 : a === 1 ? 0.42 : 0.3);
+  };
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    dragState.current = { startX: e.clientX, moved: false };
+    setDragging(true);
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = dragState.current;
+    if (!d) return;
+    const dx = e.clientX - d.startX;
+    if (Math.abs(dx) > 6) d.moved = true;
+    setDragDx(dx);
+  };
+  const endDrag = () => {
+    const d = dragState.current;
+    if (d && Math.abs(dragDx) > 50) go(dragDx < 0 ? 1 : -1);
+    dragState.current = null;
+    setDragging(false);
+    setDragDx(0);
+  };
+  const onCardClick = (i: number, off: number) => {
+    if (dragState.current?.moved) return;
+    if (off === 0) onOpen(items[i]);
+    else setActive(i);
+  };
+
+  const ease = "cubic-bezier(.22,.8,.3,1)";
+
   return (
-    <div className={`flex flex-1 flex-col ${wide ? "p-7 sm:p-10" : "p-6"}`}>
-      <div className="flex flex-wrap items-center gap-2">
-        <h3 className={`font-semibold ${wide ? "text-2xl sm:text-[28px]" : "text-lg"}`}>{project.title}</h3>
-        {project.featured && <Badge variant="default">Featured</Badge>}
+    <div>
+      <div
+        ref={stageRef}
+        role="region"
+        aria-label="Carousel proyek"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") go(1);
+          if (e.key === "ArrowLeft") go(-1);
+        }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onPointerLeave={endDrag}
+        className="relative mt-6 touch-pan-y select-none overflow-hidden outline-none focus-visible:outline-2 focus-visible:outline-[#5b93ff]"
+        style={{ height: stageH, cursor: dragging ? "grabbing" : "grab" }}
+      >
+        {items.map((p, i) => {
+          const off = offsetOf(i);
+          const hidden = Math.abs(off) > maxOff;
+          return (
+            <article
+              key={p.id}
+              data-show-card
+              onClick={() => onCardClick(i, off)}
+              className="glass-panel absolute left-1/2 top-1/2 flex w-full flex-col rounded-[24px] p-[14px]"
+              style={{
+                width: cw,
+                transform: `translate(-50%,-50%) translateX(${off * step + dragDx}px)`,
+                opacity: hidden ? 0 : 1,
+                zIndex: 10 - Math.abs(off),
+                pointerEvents: hidden ? "none" : "auto",
+                cursor: "pointer",
+                transition: dragging
+                  ? "none"
+                  : `transform .65s ${ease}, opacity .4s ease`,
+                borderColor:
+                  off === 0 ? "rgba(255,255,255,0.2)" : undefined,
+              }}
+            >
+              <div
+                data-show-cover
+                className="flex-none overflow-hidden rounded-[14px]"
+                style={{ height: coverHFor(off), transition: dragging ? "none" : `height .65s ${ease}` }}
+              >
+                <CoverImg project={p} className="h-full w-full" />
+              </div>
+              <div className="flex min-w-0 flex-1 flex-col px-[6px] pb-1 pt-4">
+                <h3 className="text-[clamp(19px,1.5vw,21px)] font-bold leading-[1.25] tracking-tight">
+                  {p.title}
+                </h3>
+                <p className="mt-2 line-clamp-3 text-[14.5px] leading-[1.55] text-zinc-600 dark:text-zinc-400">
+                  {p.description}
+                </p>
+                <div className="mt-auto flex flex-wrap gap-1.5 pt-[14px]">
+                  {p.techStack.map((t) => (
+                    <span
+                      key={t}
+                      className="rounded-full border border-zinc-900/15 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:border-[rgba(160,180,255,0.18)] dark:text-zinc-400"
+                    >
+                      {t}
+                    </span>
+                  ))}
+                </div>
+                <span className="mt-[34px] inline-flex min-h-[40px] w-full items-center justify-center rounded-full bg-[#2e6bff] px-5 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#1f4fd6]">
+                  View Details
+                </span>
+              </div>
+            </article>
+          );
+        })}
       </div>
-      <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-[15px]">
-        {project.description}
-      </p>
-      <div className="mt-4 flex flex-wrap gap-1.5">
-        {project.techStack.map((t) => (
-          <Badge key={t} variant="outline">
-            {t}
-          </Badge>
-        ))}
-      </div>
-      {project.contractAddress && (
-        <a
-          href={`${explorerFor(project.chainId)}/address/${project.contractAddress}`}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-3 block break-all font-mono text-[11px] text-blue-600 hover:underline dark:text-blue-400"
-        >
-          Contract: {project.contractAddress}
-        </a>
-      )}
-      <div className="mt-6 flex flex-wrap items-center gap-3">
+
+      <div className="mt-4 flex items-center justify-center gap-[14px]">
         <button
           type="button"
-          onClick={() => onOpen(project)}
-          className="inline-flex h-10 items-center rounded-full bg-zinc-900 px-6 text-sm font-semibold text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-[#0a1122] dark:hover:bg-[#dde8ff]"
+          onClick={() => go(-1)}
+          aria-label="Proyek sebelumnya"
+          className="flex h-[52px] w-[52px] flex-none items-center justify-center rounded-full border border-white bg-white text-[#0a1122] transition-all hover:bg-[#dde8ff] active:scale-95 dark:border-white"
         >
-          View Details
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
         </button>
-        {project.liveUrl && (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="text-sm font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
-          >
-            Live Demo ↗
-          </a>
-        )}
-        {project.githubUrl && (
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="text-sm font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
-          >
-            GitHub ↗
-          </a>
-        )}
+        <span className="min-w-[54px] text-center font-display text-[15px] font-semibold tracking-[0.06em] text-zinc-500 dark:text-zinc-400">
+          {active + 1} / {n}
+        </span>
+        <button
+          type="button"
+          onClick={() => go(1)}
+          aria-label="Proyek berikutnya"
+          className="flex h-[52px] w-[52px] flex-none items-center justify-center rounded-full border border-[#2e6bff] bg-[#2e6bff] text-white transition-all hover:bg-[#1f4fd6] active:scale-95"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
       </div>
     </div>
   );
@@ -157,12 +295,11 @@ export default function ProjectsSection({
 
   const groupProjects = useMemo(() => projects.filter((p) => p.group === group), [group]);
   const wide = group === "office";
-  const onPreview = (src: string, t: string) => setPreview({ src, title: t });
 
   return (
     <section id={sectionId} className="relative isolate border-t border-zinc-200 dark:border-[rgba(160,180,255,0.10)]">
       {wide && <div aria-hidden className="recent-glow" />}
-      <div className="mx-auto w-full max-w-6xl px-4 pb-6 pt-10 sm:px-6 min-[900px]:pb-8 min-[900px]:pt-16">
+      <div className="mx-auto w-[min(1440px,100%-48px)] pb-[60px] pt-[68px]">
         <Reveal>
           {wide ? (
             /* Header Recent Project persis referensi: satu baris —
@@ -195,29 +332,44 @@ export default function ProjectsSection({
         </Reveal>
 
         {wide ? (
-          /* Recent Project: kartu lebar menumpuk (sticky) seperti referensi. */
-          <div className="mt-10 flex flex-col gap-[22px]">
-            {groupProjects.map((p, i) => (
-              <article
-                key={p.id}
-                style={{ top: `calc(92px + ${i * 10}px)` }}
-                className="overflow-hidden rounded-[28px] border border-zinc-200 bg-white shadow-sm dark:border-[rgba(160,180,255,0.10)] dark:bg-[#0a0f1e] md:sticky md:grid md:grid-cols-[1fr_1.05fr]"
-              >
-                <Thumb project={p} onPreview={onPreview} className="h-56 w-full md:h-full md:min-h-[320px]" />
-                <CardBody project={p} onOpen={setSelected} wide />
-              </article>
-            ))}
-          </div>
+          <Catalogue items={groupProjects} onOpen={setSelected} />
         ) : (
-          /* Playground: grid dua kolom kartu vertikal. */
+          /* Playground: grid dua kolom kartu kaca vertikal (cover 16:9). */
           <div className="mt-10 grid gap-[22px] sm:grid-cols-2">
             {groupProjects.map((p) => (
               <article
                 key={p.id}
-                className="flex flex-col overflow-hidden rounded-[28px] border border-zinc-200 bg-white shadow-sm dark:border-[rgba(160,180,255,0.10)] dark:bg-[#0a0f1e]"
+                className="glass-panel flex flex-col overflow-hidden rounded-[28px] p-[clamp(22px,2.2vw,32px)]"
               >
-                <Thumb project={p} onPreview={onPreview} className="h-48 w-full" />
-                <CardBody project={p} onOpen={setSelected} />
+                <div
+                  className="aspect-[16/9] w-full flex-none cursor-zoom-in overflow-hidden rounded-[18px]"
+                  onClick={() => p.thumbnail && setPreview({ src: p.thumbnail, title: p.title })}
+                >
+                  <CoverImg project={p} className="h-full w-full" />
+                </div>
+                <div className="flex flex-1 flex-col pt-5">
+                  <h3 className="text-[clamp(21px,1.7vw,26px)] font-bold leading-snug">{p.title}</h3>
+                  <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {p.description}
+                  </p>
+                  <div className="mt-auto flex flex-wrap gap-1.5 pt-[18px]">
+                    {p.techStack.map((t) => (
+                      <span
+                        key={t}
+                        className="rounded-full border border-zinc-900/15 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:border-[rgba(160,180,255,0.18)] dark:text-zinc-400"
+                      >
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelected(p)}
+                    className="mt-[34px] inline-flex min-h-[40px] w-full items-center justify-center rounded-full bg-[#2e6bff] px-5 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#1f4fd6]"
+                  >
+                    View Details
+                  </button>
+                </div>
               </article>
             ))}
           </div>
