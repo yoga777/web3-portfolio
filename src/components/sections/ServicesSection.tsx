@@ -111,7 +111,7 @@ export default function ServicesSection() {
       <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-10 sm:px-6 min-[900px]:py-16 lg:grid-cols-[2fr_3fr] lg:gap-14">
         <Reveal>
           <div className="flex h-full flex-col items-center text-center lg:items-start lg:text-left">
-            <h2 className="text-[clamp(2.75rem,6.4vw,6rem)] font-bold uppercase leading-[1.02] tracking-tight">
+            <h2 className="text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">
               Service I Offer
             </h2>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-[15px]">

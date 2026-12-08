@@ -26,7 +26,6 @@ export default function Home() {
         sectionId="playground"
         title="Playground"
         blurb="Side projects I build to explore and learn."
-        showGithub={false}
       />
       <ExperienceSection />
       <SkillsSection />

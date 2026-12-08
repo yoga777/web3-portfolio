@@ -137,13 +137,11 @@ export default function ProjectsSection({
   sectionId = "projects",
   title = "Recent Project",
   blurb = "The recent project where my contributions matter.",
-  showGithub = true,
 }: {
   group?: "office" | "personal";
   sectionId?: string;
   title?: string;
   blurb?: string;
-  showGithub?: boolean;
 }) {
   const [selected, setSelected] = useState<Project | null>(null);
   const [preview, setPreview] = useState<{ src: string; title: string } | null>(null);
@@ -165,19 +163,33 @@ export default function ProjectsSection({
     <section id={sectionId} className="border-t border-zinc-200 dark:border-[rgba(160,180,255,0.10)]">
       <div className="mx-auto w-full max-w-6xl px-4 pb-6 pt-10 sm:px-6 min-[900px]:pb-8 min-[900px]:pt-16">
         <Reveal>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-[clamp(2.75rem,6.4vw,6rem)] font-bold uppercase leading-[1.02] tracking-tight">
-              {title}
-            </h2>
-            <p className="max-w-sm text-sm text-zinc-600 dark:text-zinc-400">{blurb}</p>
-          </div>
-          <span aria-hidden className="mt-5 block h-px w-full bg-zinc-200 dark:bg-[rgba(160,180,255,0.14)]" />
-          {showGithub && profile.socials.github && (
-            <a href={profile.socials.github} target="_blank" rel="noreferrer" className="mt-5 inline-block">
-              <Button variant="outline" size="sm">
-                GitHub ↗
-              </Button>
-            </a>
+          {wide ? (
+            /* Header Recent Project persis referensi: satu baris —
+               judul, garis 2px yang memanjang, desc satu baris di kanan.
+               Di HP berubah jadi kolom terpusat. */
+            <div className="flex flex-col items-center gap-3 text-center lg:flex-row lg:gap-9 lg:text-left">
+              <h2 className="flex-none text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">
+                {title}
+              </h2>
+              <span
+                aria-hidden
+                className="block h-[2px] w-[72px] rounded bg-zinc-900 dark:bg-white lg:w-auto lg:flex-1"
+              />
+              <p className="flex-none text-[clamp(14.4px,1.35vw,17.1px)] text-zinc-600 dark:text-zinc-400 lg:whitespace-nowrap">
+                {blurb}
+              </p>
+            </div>
+          ) : (
+            /* Header Playground persis referensi: kolom terpusat,
+               judul di atas, desc di bawahnya, tanpa garis. */
+            <div className="flex flex-col items-center gap-[14px] text-center">
+              <h2 className="text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">
+                {title}
+              </h2>
+              <p className="max-w-xl text-[clamp(14.4px,1.35vw,17.1px)] text-zinc-600 dark:text-zinc-400">
+                {blurb}
+              </p>
+            </div>
           )}
         </Reveal>
 

@@ -115,7 +115,7 @@ export default function SkillsSection() {
     <section id="skills" className="border-t border-zinc-200 dark:border-zinc-900">
       <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 min-[900px]:py-16">
         <Reveal>
-          <h2 className="text-[clamp(2.75rem,6.4vw,6rem)] font-bold uppercase leading-[1.02] tracking-tight">Tech Stack & Skills</h2>
+          <h2 className="text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">Tech Stack & Skills</h2>
           <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
             Skill dari CV asli pemilik portofolio.
             {isContractDeployed &&

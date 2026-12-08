@@ -87,7 +87,7 @@ export default function GuestbookSection() {
       <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-10 sm:px-6 min-[900px]:pb-16 min-[900px]:pt-16">
         <Reveal>
           <div className="text-center">
-            <h2 className="text-[clamp(2.75rem,6.4vw,6rem)] font-bold uppercase leading-[1.02] tracking-tight">Let&apos;s Connect</h2>
+            <h2 className="text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">Let&apos;s Connect</h2>
             <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-[15px]">
               I&apos;m exploring Web3 by bringing an on-chain guestbook to this portfolio. Leave a
               message through my smart contract on Base Sepolia, or send a little ETH tip to
