@@ -68,3 +68,206 @@ section {
     scroll-behavior: auto;
   }
 }
+
+/* ===== Intro hero persis referensi "YogaLab Portfolio" =====
+   Navbar = floating pill; nama hero adalah logo navbar itu sendiri yang
+   diskalakan raksasa oleh driver JS (HeroSection) dan menyusut masuk ke
+   pojok pill saat pengunjung menggulir. */
+:root {
+  --pad-x: clamp(16px, 4vw, 48px);
+  --bar-h: 76px;
+  --name-space: 340px;
+}
+@media (max-width: 1024px) {
+  :root {
+    --name-space: 156px;
+  }
+}
+
+.nav-pill {
+  height: var(--bar-h);
+  margin: 16px var(--pad-x) 0;
+  padding: 0 28px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition:
+    background 0.35s ease,
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+#siteHead.scrolled .nav-pill {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.55)),
+    rgba(255, 255, 255, 0.68);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border-color: rgba(10, 17, 34, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 12px 32px rgba(30, 60, 140, 0.12);
+}
+.dark #siteHead.scrolled .nav-pill {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.03)),
+    rgba(7, 11, 22, 0.68);
+  border-color: rgba(160, 180, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 32px rgba(0, 0, 0, 0.35);
+}
+.nav-divider {
+  width: 1px;
+  height: 24px;
+  background: currentColor;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+#siteHead.scrolled .nav-divider {
+  opacity: 0.25;
+}
+
+#heroName {
+  position: absolute;
+  left: var(--pad-x);
+  top: 40px;
+  z-index: 3;
+  display: inline-block;
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  font-size: 21px;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform-origin: 0 0;
+  will-change: transform;
+  background: linear-gradient(180deg, #8dbcff 0%, #4d86ff 38%, #2e6bff 62%, #173a9e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: opacity 0.5s ease 0.1s;
+}
+@media (min-width: 1025px) {
+  #heroName {
+    font-size: 27px;
+    opacity: 0;
+  }
+}
+#heroName.name-short .name-tail {
+  display: none;
+}
+
+/* Glow radial hero: satu bidang biru, diskalakan driver (0.4 diam → 1.1 penuh). */
+.hero-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(2500px, 240vw);
+  height: min(2050px, 197vw);
+  transform: translate(-50%, 50%) scale(0.4);
+  will-change: transform;
+  background: radial-gradient(
+    closest-side at 50% 50%,
+    rgba(150, 180, 255, 0.88) 0%,
+    rgba(176, 201, 255, 0.92) 20%,
+    rgba(207, 221, 255, 0.95) 42%,
+    rgba(207, 221, 255, 0.9) 60%,
+    rgba(207, 221, 255, 0.6) 72%,
+    rgba(207, 221, 255, 0.35) 82%,
+    rgba(207, 221, 255, 0.16) 90%,
+    rgba(207, 221, 255, 0.05) 96%,
+    rgba(207, 221, 255, 0) 100%
+  );
+}
+.dark .hero-glow {
+  background: radial-gradient(
+    closest-side at 50% 50%,
+    rgba(37, 94, 222, 0.9) 0%,
+    rgba(24, 66, 172, 0.93) 20%,
+    rgba(14, 46, 124, 0.96) 42%,
+    rgba(14, 46, 124, 0.92) 60%,
+    rgba(13, 42, 114, 0.62) 72%,
+    rgba(12, 37, 100, 0.36) 82%,
+    rgba(11, 32, 86, 0.17) 90%,
+    rgba(10, 29, 78, 0.06) 96%,
+    rgba(10, 29, 78, 0) 100%
+  );
+}
+
+/* Keadaan awal intro di desktop: sub-hero & tech stack tertutup rapat
+   sampai driver membukanya lewat progres gulir. Di ≤1024px keduanya
+   selalu terbuka (tidak ada intro). */
+@media (min-width: 1025px) {
+  #subHero,
+  #techStack {
+    height: 0;
+    opacity: 0;
+    visibility: hidden;
+    overflow: hidden;
+  }
+}
+#subHero,
+#techStack {
+  will-change: height, transform, opacity;
+}
+
+@keyframes cueBob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+.scroll-cue-chevron {
+  animation: cueBob 1.7s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-chevron {
+    animation: none;
+  }
+}
+
+/* Bidang glow yang sama menyambung di puncak section Recent Project. */
+.recent-glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: -1;
+  pointer-events: none;
+  width: 100%;
+  height: min(1128px, 118.25vh);
+  background: radial-gradient(
+    min(1375px, 132vw) min(1128px, 118.25vh) at 50% 0,
+    rgba(150, 180, 255, 0.88) 0%,
+    rgba(176, 201, 255, 0.92) 20%,
+    rgba(207, 221, 255, 0.95) 42%,
+    rgba(207, 221, 255, 0.9) 60%,
+    rgba(207, 221, 255, 0.6) 72%,
+    rgba(207, 221, 255, 0.35) 82%,
+    rgba(207, 221, 255, 0.16) 90%,
+    rgba(207, 221, 255, 0.05) 96%,
+    rgba(207, 221, 255, 0) 100%
+  );
+}
+.dark .recent-glow {
+  background: radial-gradient(
+    min(1375px, 132vw) min(1128px, 118.25vh) at 50% 0,
+    rgba(37, 94, 222, 0.9) 0%,
+    rgba(24, 66, 172, 0.93) 20%,
+    rgba(14, 46, 124, 0.96) 42%,
+    rgba(14, 46, 124, 0.92) 60%,
+    rgba(13, 42, 114, 0.62) 72%,
+    rgba(12, 37, 100, 0.36) 82%,
+    rgba(11, 32, 86, 0.17) 90%,
+    rgba(10, 29, 78, 0.06) 96%,
+    rgba(10, 29, 78, 0) 100%
+  );
+}

@@ -6,7 +6,6 @@ import { HeroSection } from "@/components/sections/HeroSection";
 // Urutan section mengikuti arahan reviewer: Projects (kantor) dan Playground
 // (mandiri) tepat setelah marquee agar cepat terlihat recruiter, lalu About
 // (riwayat kerja + tech stack), Services, dan Guestbook.
-const TechMarquee = dynamic(() => import("@/components/sections/TechMarquee"));
 const ProjectsSection = dynamic(() => import("@/components/sections/ProjectsSection"));
 const ExperienceSection = dynamic(
   () => import("@/components/sections/ExperienceSection"),
@@ -19,7 +18,6 @@ export default function Home() {
   return (
     <>
       <HeroSection />
-      <TechMarquee />
       <ProjectsSection />
       <ProjectsSection
         group="personal"

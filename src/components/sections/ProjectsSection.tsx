@@ -160,7 +160,8 @@ export default function ProjectsSection({
   const onPreview = (src: string, t: string) => setPreview({ src, title: t });
 
   return (
-    <section id={sectionId} className="border-t border-zinc-200 dark:border-[rgba(160,180,255,0.10)]">
+    <section id={sectionId} className="relative isolate border-t border-zinc-200 dark:border-[rgba(160,180,255,0.10)]">
+      {wide && <div aria-hidden className="recent-glow" />}
       <div className="mx-auto w-full max-w-6xl px-4 pb-6 pt-10 sm:px-6 min-[900px]:pb-8 min-[900px]:pt-16">
         <Reveal>
           {wide ? (
