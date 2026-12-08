@@ -43,14 +43,14 @@ function Item({ name }: { name: string }) {
   const [failed, setFailed] = useState(false);
   const logo = LOGOS[name];
   return (
-    <figure className="flex w-[82px] flex-none flex-col items-center">
+    <figure className="mr-[32px] flex w-[82px] flex-none flex-col items-center max-[700px]:mr-[19px] max-[700px]:w-[68px]">
       <div className="tech-tile">
         {logo && !failed ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={`https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/${logo}.svg`}
             alt={name}
-            className="h-[44px] w-[44px] object-contain"
+            className="h-[44px] w-[44px] object-contain max-[700px]:h-[38px] max-[700px]:w-[38px]"
             loading="lazy"
             draggable={false}
             onError={() => setFailed(true)}
@@ -59,7 +59,7 @@ function Item({ name }: { name: string }) {
           <span className="px-1 text-center text-[11px] font-semibold text-zinc-700">{name}</span>
         )}
       </div>
-      <figcaption className="mt-2 text-[11.9px] font-medium text-zinc-600 dark:text-[rgba(230,238,255,0.8)]">
+      <figcaption className="mt-[10px] text-[11.9px] font-medium text-zinc-600 dark:text-[rgba(230,238,255,0.8)]">
         {name}
       </figcaption>
     </figure>
@@ -78,7 +78,7 @@ function Row({ ariaHidden = false }: { ariaHidden?: boolean }) {
 
 export default function TechMarquee() {
   return (
-    <div className="marquee overflow-hidden py-[59px] pb-[52px] pt-[59px]">
+    <div className="marquee mx-auto w-[min(1440px,100%-48px)] overflow-hidden pb-[52px] pt-[59px]">
       <div data-decode-head>
         <p data-decode className="text-center text-[15px] font-bold uppercase tracking-[0.26em] text-[#10275e] dark:text-white">
           Tech Stack I Used
