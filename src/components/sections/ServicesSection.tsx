@@ -115,7 +115,7 @@ function SvcCard({
       aria-hidden={clone || undefined}
       onPointerMove={spot}
       onClick={onCardClick}
-      className="spot-card glass-panel flex flex-[0_0_calc((100%-18px)/1.5)] cursor-pointer flex-col overflow-hidden rounded-[24px] p-[clamp(24px,2.4vw,34px)] transition-transform duration-300 hover:-translate-y-[5px] max-[1024px]:flex-[0_0_calc((100%-18px)/2)] max-[600px]:flex-[0_0_100%] max-[600px]:p-[30px]"
+      className="spot-card glass-panel relative flex flex-[0_0_calc((100%-18px)/1.5)] cursor-pointer flex-col overflow-hidden rounded-[24px] p-[clamp(24px,2.4vw,34px)] transition-transform duration-300 hover:-translate-y-[5px] max-[1024px]:flex-[0_0_calc((100%-18px)/2)] max-[600px]:flex-[0_0_100%] max-[600px]:p-[30px]"
     >
       <span className="relative flex h-[52px] w-[52px] flex-none items-center justify-center rounded-[15px] border border-[rgba(91,147,255,0.32)] bg-[rgba(46,107,255,0.14)] text-[#5b93ff]">
         {svc.icon}

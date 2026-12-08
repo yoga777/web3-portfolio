@@ -108,7 +108,7 @@ export default function GuestbookSection() {
             onSubmit={submit}
             onPointerMove={spot}
             noValidate
-            className="spot-card glass-panel mx-auto mt-[46px] flex w-[min(920px,100%)] flex-col gap-5 overflow-hidden rounded-[24px] p-[clamp(26px,3.4vw,44px)]"
+            className="spot-card glass-panel relative mx-auto mt-[46px] flex w-[min(920px,100%)] flex-col gap-5 overflow-hidden rounded-[24px] p-[clamp(26px,3.4vw,44px)]"
           >
             <div className="relative grid gap-5 min-[641px]:grid-cols-2">
               <div className="flex flex-col gap-[9px]">

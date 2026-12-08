@@ -524,8 +524,12 @@ body.menu-open #heroName {
 }
 
 /* ===== Spotlight kursor untuk kartu kaca (Services / Guestbook / Katalog) ===== */
+/* JANGAN beri position di sini: kelas ini menempel juga pada kartu
+   katalog yang position:absolute (utility Tailwind) — CSS tak berlapis
+   mengalahkan @layer utilities dan kartunya runtuh jadi tangga. Kartu
+   yang butuh konteks posisi memakainya dari kelas Tailwind `relative`. */
 .spot-card {
-  position: relative;
+  isolation: isolate;
 }
 .spot-card::before {
   content: "";
