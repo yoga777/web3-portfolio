@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { Web3Provider } from "@/components/providers/Web3Provider";
+import { LanguageProvider } from "@/i18n/lang";
 import { Navbar } from "@/components/layout/Navbar";
 import { PageLoader } from "@/components/layout/PageLoader";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
@@ -178,10 +179,12 @@ export default function RootLayout({
         />
         <ThemeProvider>
           <Web3Provider>
-            <PageLoader />
-            <Navbar />
-            <main className="flex-1">{children}</main>
-            <WhatsAppFloat />
+            <LanguageProvider>
+              <PageLoader />
+              <Navbar />
+              <main className="flex-1">{children}</main>
+              <WhatsAppFloat />
+            </LanguageProvider>
           </Web3Provider>
         </ThemeProvider>
       </body>

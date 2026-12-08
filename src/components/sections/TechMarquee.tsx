@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLang } from "@/i18n/lang";
 
 // Baris Tech Stack persis referensi "YogaLab Portfolio": judul kecil
 // berhuruf renggang, lalu SATU baris tile kaca keputihan 70px berisi logo
@@ -77,14 +78,15 @@ function Row({ ariaHidden = false }: { ariaHidden?: boolean }) {
 }
 
 export default function TechMarquee() {
+  const { lang, t } = useLang();
   return (
-    <div className="marquee mx-auto w-[min(1440px,100%-48px)] overflow-hidden pb-[52px] pt-[59px]">
+    <div className="marquee mx-auto w-[min(1440px,100%-48px)] overflow-hidden pb-[52px] pt-[59px] max-[1024px]:pt-[48px]">
       <div data-decode-head>
-        <p data-decode className="text-center text-[15px] font-bold uppercase tracking-[0.26em] text-[#10275e] dark:text-white">
-          Tech Stack I Used
+        <p key={lang} data-decode className="text-center text-[15px] font-bold uppercase tracking-[0.26em] text-[#10275e] dark:text-white">
+          {t("tech.title")}
         </p>
       </div>
-      <div className="tech-logos-mask mt-[40px] overflow-hidden">
+      <div className="tech-logos-mask mt-[40px] overflow-hidden max-[1024px]:mt-[32px]">
         <div className="marquee-track flex w-max">
           <Row />
           <Row ariaHidden />

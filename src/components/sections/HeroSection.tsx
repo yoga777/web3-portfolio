@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { profile } from "@/data/portfolio";
+import { useLang } from "@/i18n/lang";
 import TechMarquee from "./TechMarquee";
 
 // Hero + driver intro yang meniru mekanisme referensi "YogaLab Portfolio"
@@ -20,6 +21,9 @@ import TechMarquee from "./TechMarquee";
 // Semua penulisan gaya dilakukan langsung ke DOM per frame (rAF), persis
 // cara referensi bekerja — tanpa re-render React.
 export function HeroSection() {
+  const { lang, t } = useLang();
+  // `lang` menjadi dependensi driver di bawah: ganti bahasa mengubah
+  // panjang teks sub-hero, jadi driver harus mengukur ulang tingginya.
   useEffect(() => {
     const $ = (id: string) => document.getElementById(id);
     const head = $("siteHead");
@@ -181,7 +185,7 @@ export function HeroSection() {
       window.removeEventListener("resize", onResize);
       cue?.removeEventListener("click", onCueClick);
     };
-  }, []);
+  }, [lang]);
 
   return (
     <section id="heroTrack" className="relative" style={{ height: "calc(100vh + 120vh)" }}>
@@ -196,27 +200,27 @@ export function HeroSection() {
         {/* Pita kosong tempat nama raksasa berdiri; tingginya diukur driver. */}
         <div aria-hidden className="flex-none" style={{ height: "var(--name-space)" }} />
 
-        <div id="subHero" className="relative z-[2] mx-auto w-full max-w-[1150px] px-6 pb-[59px] text-center">
-          <h1 className="text-[clamp(38px,6.1vw,90px)] font-bold uppercase leading-[1.04] tracking-tight">
-            <span className="block">Built for</span>
-            <span className="block text-[#2e6bff]">complexity,</span>
-            <span className="block">driven by impact</span>
+        <div id="subHero" className="relative z-[2] mx-auto w-full max-w-[1150px] px-6 pb-[59px] text-center max-[1024px]:pb-[44px]">
+          <h1 className="text-[clamp(38px,6.1vw,90px)] font-bold uppercase leading-[1.04] tracking-tight max-[600px]:text-[clamp(31px,9.2vw,42px)]">
+            <span className="block">{t("hero.line1")}</span>
+            <span className="block text-[#2e6bff]">{t("hero.line2")}</span>
+            <span className="block">{t("hero.line3")}</span>
           </h1>
           <p className="mx-auto mt-7 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-[#c9d4f2] sm:text-xl">
-            {profile.tagline}
+            {t("hero.tagline")}
           </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">
+          <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5 max-[600px]:flex-col max-[600px]:flex-nowrap max-[600px]:items-stretch">
             <a
               href="#projects"
-              className="inline-flex h-12 items-center rounded-full bg-zinc-900 px-8 text-[15px] font-semibold text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-[#0a1122] dark:hover:bg-[#dde8ff]"
+              className="inline-flex h-12 items-center rounded-full bg-zinc-900 px-8 text-[15px] font-semibold text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-[#0a1122] dark:hover:bg-[#dde8ff] max-[600px]:justify-center"
             >
-              Explore Project ↗
+              {t("hero.explore")} ↗
             </a>
             <a
               href={`mailto:${profile.email}`}
-              className="inline-flex h-12 items-center rounded-full bg-[#2e6bff] px-8 text-[15px] font-semibold text-white transition-colors hover:bg-[#1f4fd6]"
+              className="inline-flex h-12 items-center rounded-full bg-[#2e6bff] px-8 text-[15px] font-semibold text-white transition-colors hover:bg-[#1f4fd6] max-[600px]:justify-center"
             >
-              Contact Me ↗
+              {t("hero.contact")} ↗
             </a>
           </div>
           <div className="mt-12 flex flex-wrap items-center justify-center gap-4 text-sm text-zinc-600 dark:text-zinc-400">
@@ -243,7 +247,7 @@ export function HeroSection() {
           type="button"
           className="absolute bottom-7 left-1/2 z-[5] inline-flex min-h-[44px] -translate-x-1/2 items-center gap-[9px] whitespace-nowrap rounded-full border border-zinc-900/15 bg-white/50 px-5 py-2.5 text-[13px] font-semibold uppercase tracking-[0.2em] text-zinc-700 backdrop-blur-md dark:border-[rgba(160,180,255,0.25)] dark:bg-[rgba(7,11,22,0.45)] dark:text-zinc-100"
         >
-          Scrolling Down
+          {t("hero.scrollCue")}
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="scroll-cue-chevron h-4 w-4" aria-hidden="true">
             <path d="M5 9l7 7 7-7" strokeLinecap="round" strokeLinejoin="round" />
           </svg>

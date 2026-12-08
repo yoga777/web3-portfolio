@@ -8,6 +8,7 @@ import { profile } from "@/data/portfolio";
 import { isContractDeployed } from "@/contracts/abi";
 import { useIsMounted } from "@/hooks/useIsMounted";
 import { useTheme } from "@/components/providers/ThemeProvider";
+import { useLang, type DictKey, type Lang } from "@/i18n/lang";
 
 // Navbar mengikuti referensi "YogaLab Portfolio": floating pill yang
 // transparan saat diam dan berubah kaca saat halaman digulir. Nama
@@ -15,15 +16,47 @@ import { useTheme } from "@/components/providers/ThemeProvider";
 // HeroSection menskalakannya menjadi nama raksasa hero dan menyusutkannya
 // kembali ke pojok pill seiring guliran. Tautan menyebar merata saat
 // diam, lalu bergeser merapat ke kanan mengikuti progres yang sama.
-const links = [
-  { href: "#projects", label: "Projects" },
-  { href: "#playground", label: "Playground" },
-  { href: "#about-me", label: "About" },
-  { href: "#layanan", label: "Services" },
-  { href: "#guestbook", label: "Guestbook" },
+const links: { href: string; key: DictKey }[] = [
+  { href: "#projects", key: "nav.projects" },
+  { href: "#playground", key: "nav.playground" },
+  { href: "#about-me", key: "nav.about" },
+  { href: "#layanan", key: "nav.services" },
+  { href: "#guestbook", key: "nav.guestbook" },
 ];
 
+// Sakelar bahasa EN/ID: pill segmented ringkas mengikuti material kaca
+// navbar. Sengaja ditaruh di #navActions — BUKAN di #navLinks — agar
+// pengukuran driver intro hero (yang membaca tautan) tidak terganggu,
+// dan tidak menyentuh #heroName sama sekali.
+function LangToggle() {
+  const { lang, setLang } = useLang();
+  return (
+    <div
+      role="group"
+      aria-label="Language / Bahasa"
+      className="flex flex-none items-center rounded-full border border-zinc-900/15 bg-[rgba(120,150,255,0.06)] p-[3px] dark:border-[rgba(160,180,255,0.18)]"
+    >
+      {(["en", "id"] as Lang[]).map((l) => (
+        <button
+          key={l}
+          type="button"
+          onClick={() => setLang(l)}
+          aria-pressed={lang === l}
+          className={`flex h-[26px] items-center rounded-full px-2.5 text-[12px] font-semibold uppercase transition-colors ${
+            lang === l
+              ? "bg-[#2e6bff] text-white"
+              : "text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-white"
+          }`}
+        >
+          {l}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 export function Navbar() {
+  const { t } = useLang();
   const [menuOpen, setMenuOpen] = useState(false);
   // Menu mobile terbuka: nama hero disembunyikan dan pill memakai
   // keadaan kaca, persis perilaku referensi (body.menu-open).
@@ -71,14 +104,14 @@ export function Navbar() {
         {nameTail && <span className="name-tail">{nameTail}</span>}
       </a>
       <div id="navBar" className="nav-pill relative">
-        <nav id="navLinks" aria-label="Utama" className="relative hidden min-w-0 flex-1 items-center justify-between min-[901px]:flex">
+        <nav id="navLinks" aria-label="Utama" className="relative hidden min-w-0 flex-1 items-center justify-between min-[1025px]:flex">
           {links.map((link) => (
             <a
               key={link.href}
               href={link.href}
               className="flex h-10 items-center whitespace-nowrap rounded-full px-[14px] text-[15px] font-medium text-zinc-700 transition-colors hover:bg-[rgba(120,150,255,0.12)] hover:text-zinc-950 dark:text-zinc-100 dark:hover:text-white"
             >
-              {link.label}
+              {t(link.key)}
             </a>
           ))}
         </nav>
@@ -88,7 +121,7 @@ export function Navbar() {
             aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
             aria-expanded={menuOpen}
             onClick={() => setMenuOpen((o) => !o)}
-            className="flex h-10 flex-none items-center justify-center gap-[9px] rounded-full border border-zinc-900/15 bg-[rgba(120,150,255,0.06)] px-4 transition-colors hover:bg-[rgba(120,150,255,0.12)] dark:border-[rgba(160,180,255,0.18)] min-[901px]:hidden"
+            className="flex h-10 flex-none items-center justify-center gap-[9px] rounded-full border border-zinc-900/15 bg-[rgba(120,150,255,0.06)] px-4 transition-colors hover:bg-[rgba(120,150,255,0.12)] dark:border-[rgba(160,180,255,0.18)] min-[1025px]:hidden"
           >
             <span className="flex flex-col gap-[4px]" aria-hidden="true">
               <span className={`block h-[2px] w-4 rounded bg-current transition-all duration-300 ${menuOpen ? "translate-y-[6px] rotate-45" : ""}`} />
@@ -97,16 +130,19 @@ export function Navbar() {
             </span>
             <span className="font-display text-[15px] font-semibold">Menu</span>
           </button>
-          <span aria-hidden className="nav-divider" />
+          <span aria-hidden className="nav-divider max-[1024px]:hidden" />
           {mounted && isConnected && ensName && (
             <span className="hidden text-xs text-zinc-500 dark:text-zinc-400 md:block">{ensName}</span>
           )}
+          <span className="max-[1024px]:hidden">
+            <LangToggle />
+          </span>
           <button
             type="button"
             onClick={toggleTheme}
             aria-label="Ganti tema terang/gelap"
             title="Ganti tema terang/gelap"
-            className="flex h-11 w-11 flex-none items-center justify-center rounded-full border border-zinc-900/15 bg-[rgba(120,150,255,0.06)] transition-colors hover:bg-[rgba(120,150,255,0.14)] dark:border-[rgba(160,180,255,0.18)]"
+            className="flex h-11 w-11 flex-none items-center justify-center rounded-full border border-zinc-900/15 bg-[rgba(120,150,255,0.06)] transition-colors hover:bg-[rgba(120,150,255,0.14)] dark:border-[rgba(160,180,255,0.18)] max-[1024px]:hidden"
           >
             {mounted && theme === "dark" ? (
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-5 w-5" aria-hidden="true">
@@ -145,9 +181,13 @@ export function Navbar() {
               onClick={() => setMenuOpen(false)}
               className="flex min-h-[38px] items-center rounded-[12px] px-[14px] py-[3px] font-display text-[16.5px] font-semibold transition-colors hover:bg-[rgba(120,150,255,0.1)]"
             >
-              {link.label}
+              {t(link.key)}
             </a>
           ))}
+          <div className="mt-1 flex items-center justify-between rounded-[12px] px-[14px] py-2">
+            <span className="font-display text-[16.5px] font-semibold">{t("nav.language")}</span>
+            <LangToggle />
+          </div>
         </div>
       )}
     </header>

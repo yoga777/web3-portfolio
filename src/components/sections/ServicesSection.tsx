@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { profile } from "@/data/portfolio";
 import { Reveal } from "@/components/ui/reveal";
+import { useLang } from "@/i18n/lang";
 
 // Section Services persis referensi "YogaLab Portfolio": grid dua kolom
 // (2fr/3fr) — kiri judul + desc + kontrol (Prev putih / penghitung /
@@ -24,10 +25,12 @@ const ICON_PROPS = {
   strokeLinejoin: "round",
 } as const;
 
-const SERVICES: { title: string; desc: string; icon: React.ReactNode }[] = [
+const SERVICES: { title: string; titleId: string; desc: string; descId: string; icon: React.ReactNode }[] = [
   {
     title: "Full Stack Web Development",
+    titleId: "Pengembangan Web Full Stack",
     desc: "From frontend to backend, I build complete web applications tailored to your needs. Whether it's a business platform, internal tool, or even a custom web app.",
+    descId: "Dari frontend sampai backend, saya membangun aplikasi web lengkap yang disesuaikan dengan kebutuhanmu. Baik itu platform bisnis, tool internal, maupun aplikasi web khusus.",
     icon: (
       <svg {...ICON_PROPS}>
         <path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.4 4.5l-2.8 15" />
@@ -36,7 +39,9 @@ const SERVICES: { title: string; desc: string; icon: React.ReactNode }[] = [
   },
   {
     title: "Mobile App Development",
+    titleId: "Pengembangan Aplikasi Mobile",
     desc: "I build Android and Flutter apps designed for everyday use, from field operations and sales activities to employee management and internal workflows.",
+    descId: "Saya membangun aplikasi Android dan Flutter yang dirancang untuk penggunaan sehari-hari, dari operasional lapangan dan aktivitas penjualan hingga manajemen karyawan dan alur kerja internal.",
     icon: (
       <svg {...ICON_PROPS}>
         <rect x="7" y="2.8" width="10" height="18.4" rx="2.4" />
@@ -46,7 +51,9 @@ const SERVICES: { title: string; desc: string; icon: React.ReactNode }[] = [
   },
   {
     title: "Database & API Development",
+    titleId: "Pengembangan Database & API",
     desc: "I work with databases and APIs to keep your applications connected and running smoothly, from structuring data to integrating third-party services.",
+    descId: "Saya menangani database dan API agar aplikasimu tetap terhubung dan berjalan lancar, dari penataan data hingga integrasi layanan pihak ketiga.",
     icon: (
       <svg {...ICON_PROPS}>
         <ellipse cx="12" cy="5.4" rx="7.2" ry="2.9" />
@@ -57,7 +64,9 @@ const SERVICES: { title: string; desc: string; icon: React.ReactNode }[] = [
   },
   {
     title: "Payment Gateway Integration",
+    titleId: "Integrasi Payment Gateway",
     desc: "Need to accept online payments? I can integrate payment gateways like Midtrans and set up automated processes to handle transactions and service activation.",
+    descId: "Perlu menerima pembayaran online? Saya bisa mengintegrasikan payment gateway seperti Midtrans dan menyiapkan proses otomatis untuk menangani transaksi dan aktivasi layanan.",
     icon: (
       <svg {...ICON_PROPS}>
         <rect x="2.8" y="5.4" width="18.4" height="13.2" rx="2.4" />
@@ -68,7 +77,9 @@ const SERVICES: { title: string; desc: string; icon: React.ReactNode }[] = [
   },
   {
     title: "Automation & AI Integration",
+    titleId: "Integrasi Otomasi & AI",
     desc: "I help automate repetitive tasks using scripts, AI, and custom workflows, so you can spend less time on manual work and more time getting things done.",
+    descId: "Saya membantu mengotomatiskan pekerjaan berulang memakai script, AI, dan alur kerja khusus, supaya kamu menghabiskan lebih sedikit waktu untuk pekerjaan manual dan lebih banyak waktu untuk menyelesaikan hal yang penting.",
     icon: (
       <svg {...ICON_PROPS}>
         <rect x="6" y="6" width="12" height="12" rx="2" />
@@ -79,7 +90,9 @@ const SERVICES: { title: string; desc: string; icon: React.ReactNode }[] = [
   },
   {
     title: "Deployment & SEO Optimization",
+    titleId: "Deployment & Optimasi SEO",
     desc: "I help get your website online, from deployment and domain setup to basic SEO and Google Search Console, making it easier for people to find your site.",
+    descId: "Saya membantu websitemu online, dari deployment dan pengaturan domain hingga SEO dasar dan Google Search Console, agar situsmu lebih mudah ditemukan orang.",
     icon: (
       <svg {...ICON_PROPS}>
         <circle cx="10.8" cy="10.8" r="6.6" />
@@ -104,6 +117,7 @@ function SvcCard({
   width: number;
   onCardClick?: () => void;
 }) {
+  const { lang, t } = useLang();
   const href = `https://wa.me/${waNumber}?text=${encodeURIComponent(
     `Halo Yuga, saya tertarik dengan layanan ${svc.title}.`,
   )}`;
@@ -124,10 +138,10 @@ function SvcCard({
         {svc.icon}
       </span>
       <h3 className="relative mt-5 text-[clamp(19px,1.6vw,22px)] font-bold leading-[1.28] tracking-tight">
-        {svc.title}
+        {lang === "en" ? svc.title : svc.titleId}
       </h3>
       <p className="relative mb-6 mt-[10px] text-[15px] leading-[1.62] text-zinc-600 dark:text-zinc-400">
-        {svc.desc}
+        {lang === "en" ? svc.desc : svc.descId}
       </p>
       <a
         href={href}
@@ -137,7 +151,7 @@ function SvcCard({
         onClick={(e) => e.stopPropagation()}
         className="group relative mt-auto inline-flex min-h-[40px] items-center gap-2 self-start rounded-full border border-[#2e6bff] bg-[#2e6bff] px-[26px] py-[9px] text-[15px] font-semibold text-white transition-colors hover:bg-[#1f4fd6] max-[600px]:w-full max-[600px]:justify-center max-[600px]:self-stretch"
       >
-        Start Project
+        {t("services.start")}
         <span className="transition-transform duration-200 group-hover:translate-x-[3px]">→</span>
       </a>
     </article>
@@ -145,6 +159,7 @@ function SvcCard({
 }
 
 export default function ServicesSection() {
+  const { lang, t } = useLang();
   const trackRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const [domIdx, setDomIdx] = useState(N);
@@ -241,14 +256,14 @@ export default function ServicesSection() {
           <Reveal className="min-w-0 lg:col-start-1 lg:row-start-1">
             <div data-decode-head>
               <h2
+                key={`title-${lang}`}
                 data-decode
                 className="text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight"
               >
-                Service I Offer
+                {t("services.title")}
               </h2>
-              <p data-decode className="mt-[18px] max-w-[46ch] text-[16.5px] leading-[1.65] text-zinc-600 dark:text-zinc-400">
-                Choose the services that best fit your needs. For custom package services, feel free
-                to contact me through the WhatsApp&nbsp;button.
+              <p key={`desc-${lang}`} data-decode className="mt-[18px] max-w-[46ch] text-[16.5px] leading-[1.65] text-zinc-600 dark:text-zinc-400">
+                {t("services.desc")}
               </p>
             </div>
           </Reveal>

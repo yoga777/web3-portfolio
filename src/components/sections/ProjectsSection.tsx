@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { projects, type Project } from "@/data/portfolio";
 import { resolveIpfsUrl, ipfsImgFallback } from "@/lib/ipfs";
 import { Reveal } from "@/components/ui/reveal";
+import { useLang } from "@/i18n/lang";
 
 function CoverImg({ project, className }: { project: Project; className: string }) {
   if (project.thumbnail) {
@@ -62,6 +63,7 @@ function Catalogue({
   items: Project[];
   onOpen: (p: Project) => void;
 }) {
+  const { lang, t } = useLang();
   const n = items.length;
   const [active, setActive] = useState(0);
   const [cw, setCw] = useState(264);
@@ -226,7 +228,7 @@ function Catalogue({
                   {p.title}
                 </h3>
                 <p className="mt-2 line-clamp-3 h-[68px] text-[14.5px] leading-[1.55] text-zinc-600 dark:text-zinc-400">
-                  {p.description}
+                  {lang === "en" ? p.descriptionEn : p.description}
                 </p>
                 <div className="mt-auto flex h-[72px] flex-wrap content-start gap-1.5 overflow-hidden pt-[14px]">
                   {p.techStack.map((t) => (
@@ -239,7 +241,7 @@ function Catalogue({
                   ))}
                 </div>
                 <span className="mt-[34px] inline-flex min-h-[40px] w-full items-center justify-center rounded-full bg-[#2e6bff] px-5 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#1f4fd6]">
-                  View Details
+                  {t("project.viewDetails")}
                 </span>
               </div>
             </article>
@@ -289,6 +291,7 @@ function PgCard({
   className?: string;
   style?: React.CSSProperties;
 }) {
+  const { lang, t } = useLang();
   return (
     <article
       style={style}
@@ -303,7 +306,7 @@ function PgCard({
       <div className="flex flex-1 flex-col pt-5">
         <h3 className="text-[clamp(21px,1.7vw,26px)] font-bold leading-snug">{p.title}</h3>
         <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-          {p.description}
+          {lang === "en" ? p.descriptionEn : p.description}
         </p>
         <div className="mt-auto flex flex-wrap gap-1.5 pt-[18px]">
           {p.techStack.map((t) => (
@@ -320,7 +323,7 @@ function PgCard({
           onClick={() => onOpen(p)}
           className="mt-[34px] inline-flex min-h-[40px] w-full items-center justify-center rounded-full bg-[#2e6bff] px-5 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#1f4fd6]"
         >
-          View Details
+          {t("project.viewDetails")}
         </button>
       </div>
     </article>
@@ -340,7 +343,9 @@ function PgCarousel({
   onOpen: (p: Project) => void;
   onPreview: (v: { src: string; title: string }) => void;
 }) {
+  const { lang } = useLang();
   const stageRef = useRef<HTMLDivElement>(null);
+  const [cardH, setCardH] = useState(0);
   const [perView, setPerView] = useState(1);
   const [stageW, setStageW] = useState(0);
   const [pos, setPos] = useState(0);
@@ -367,6 +372,22 @@ function PgCarousel({
   useEffect(() => {
     setPos((p) => Math.min(p, slides - 1));
   }, [slides]);
+  // Semua kartu disamakan ke tinggi kartu tertinggi (persis referensi:
+  // tombol View Details segaris di dasar setiap slide).
+  useEffect(() => {
+    if (!stageW) return;
+    const measure = () => {
+      const cards = stageRef.current?.querySelectorAll<HTMLElement>("article");
+      if (!cards?.length) return;
+      let max = 0;
+      cards.forEach((c) => { if (c.scrollHeight > max) max = c.scrollHeight; });
+      if (max > 0) setCardH(max);
+    };
+    measure();
+    const t = setTimeout(measure, 350);
+    if (document.fonts?.ready) document.fonts.ready.then(measure);
+    return () => clearTimeout(t);
+  }, [stageW, perView, lang]);
 
   const go = (d: number) => setPos((p) => (((p + d) % slides) + slides) % slides);
   const onPointerDown = (e: React.PointerEvent) => {
@@ -419,7 +440,7 @@ function PgCarousel({
               onOpen={onOpen}
               onPreview={onPreview}
               className="flex-none"
-              style={{ width: perView === 1 ? stageW || undefined : stageW ? (stageW - 22) / 2 : undefined }}
+              style={{ width: perView === 1 ? stageW || undefined : stageW ? (stageW - 22) / 2 : undefined, height: cardH || undefined }}
             />
           ))}
         </div>
@@ -456,14 +477,15 @@ function PgCarousel({
 export default function ProjectsSection({
   group = "office",
   sectionId = "projects",
-  title = "Recent Project",
-  blurb = "The recent project where my contributions matter.",
 }: {
   group?: "office" | "personal";
   sectionId?: string;
+  // title/blurb masih diterima demi kompatibilitas pemanggil, tetapi teks
+  // yang tampil kini selalu dari kamus dwibahasa berdasarkan `group`.
   title?: string;
   blurb?: string;
 }) {
+  const { lang, t } = useLang();
   const [selected, setSelected] = useState<Project | null>(null);
   const [preview, setPreview] = useState<{ src: string; title: string } | null>(null);
 
@@ -492,6 +514,8 @@ export default function ProjectsSection({
     return [...list].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
   }, [group]);
   const wide = group === "office";
+  const title = t(wide ? "projects.title" : "playground.title");
+  const blurb = t(wide ? "projects.blurb" : "playground.blurb");
   const stackRef = useRef<HTMLDivElement>(null);
   const glowRef = useRef<HTMLDivElement>(null);
 
@@ -626,15 +650,15 @@ export default function ProjectsSection({
                judul, garis 2px yang memanjang, desc satu baris di kanan.
                Di HP berubah jadi kolom terpusat. */
             <div data-decode-head className="flex flex-col items-center gap-3 text-center lg:flex-row lg:gap-9 lg:text-left">
-              <h2 data-decode className="flex-none text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">
+              <h2 key={`title-${lang}`} data-decode className="flex-none text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">
                 {title}
               </h2>
               <span
                 data-rule
                 aria-hidden
-                className="block h-[2px] w-[72px] rounded bg-zinc-900 dark:bg-white lg:w-auto lg:flex-1"
+                className="block h-[2px] w-[72px] rounded bg-zinc-900 dark:bg-white max-lg:hidden lg:w-auto lg:flex-1"
               />
-              <p data-decode className="flex-none text-[clamp(14.4px,1.35vw,17.1px)] text-zinc-600 dark:text-zinc-400 lg:whitespace-nowrap">
+              <p key={`blurb-${lang}`} data-decode className="flex-none text-[clamp(14.4px,1.35vw,17.1px)] text-zinc-600 dark:text-zinc-400 lg:whitespace-nowrap">
                 {blurb}
               </p>
             </div>
@@ -642,10 +666,10 @@ export default function ProjectsSection({
             /* Header Playground persis referensi: kolom terpusat,
                judul di atas, desc di bawahnya, tanpa garis. */
             <div data-decode-head className="flex flex-col items-center gap-[14px] text-center">
-              <h2 data-decode className="text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">
+              <h2 key={`title-${lang}`} data-decode className="text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">
                 {title}
               </h2>
-              <p data-decode className="max-w-xl text-[clamp(14.4px,1.35vw,17.1px)] text-zinc-600 dark:text-zinc-400">
+              <p key={`blurb-${lang}`} data-decode className="max-w-xl text-[clamp(14.4px,1.35vw,17.1px)] text-zinc-600 dark:text-zinc-400">
                 {blurb}
               </p>
             </div>
@@ -698,7 +722,7 @@ export default function ProjectsSection({
               {selected.title}
             </h3>
             <p className="mt-[10px] text-[15.5px] leading-[1.65] text-zinc-600 dark:text-zinc-400">
-              {selected.description}
+              {lang === "en" ? selected.descriptionEn : selected.description}
             </p>
             <div className="flex flex-wrap gap-1.5 pt-4">
               {selected.techStack.map((t) => (
@@ -718,7 +742,7 @@ export default function ProjectsSection({
                   rel="noreferrer"
                   className="inline-flex min-h-[48px] items-center rounded-full bg-[#2e6bff] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#1f4fd6]"
                 >
-                  Live Demo ↗
+                  {t("dialog.liveDemo")} ↗
                 </a>
               )}
               {selected.githubUrl && (
@@ -728,7 +752,7 @@ export default function ProjectsSection({
                   rel="noreferrer"
                   className="inline-flex min-h-[48px] items-center rounded-full border border-zinc-900/15 px-6 text-[15px] font-semibold transition-colors hover:bg-[rgba(120,150,255,0.12)] dark:border-[rgba(160,180,255,0.2)]"
                 >
-                  GitHub ↗
+                  {t("dialog.github")} ↗
                 </a>
               )}
               <button
@@ -736,7 +760,7 @@ export default function ProjectsSection({
                 onClick={() => setSelected(null)}
                 className="inline-flex min-h-[48px] items-center rounded-full border border-zinc-900/15 px-6 text-[15px] font-semibold transition-colors hover:bg-[rgba(120,150,255,0.12)] dark:border-[rgba(160,180,255,0.2)]"
               >
-                Close
+                {t("dialog.close")}
               </button>
             </div>
           </div>

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { experiences } from "@/data/portfolio";
 import { Reveal } from "@/components/ui/reveal";
+import { useLang } from "@/i18n/lang";
 
 // Section About mengikuti desain referensi "YogaLab Portfolio" secara
 // harfiah: header satu baris (judul + garis 2px + pill Download Resume
@@ -14,26 +15,27 @@ const PILL =
   "inline-flex min-h-[40px] items-center gap-2 whitespace-nowrap rounded-full bg-zinc-900 px-8 text-[15px] font-semibold text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-[#0a1122] dark:hover:bg-[#dde8ff]";
 
 export default function ExperienceSection() {
+  const { lang, t } = useLang();
   return (
     <section id="about-me" className="scroll-mt-24 border-t border-zinc-200 dark:border-[rgba(160,180,255,0.10)]">
       <div className="mx-auto w-[min(1440px,100%-48px)] pb-8 pt-12 min-[900px]:pt-16">
         <Reveal>
           <div data-decode-head className="flex flex-col items-center gap-3 text-center lg:flex-row lg:gap-9 lg:text-left">
-            <h2 data-decode className="flex-none text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">
-              About Me
+            <h2 key={lang} data-decode className="flex-none text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">
+              {t("about.title")}
             </h2>
             <span
               data-rule
               aria-hidden
-              className="block h-[2px] w-[72px] rounded bg-zinc-900 dark:bg-white lg:w-auto lg:flex-1"
+              className="block h-[2px] w-[72px] rounded bg-zinc-900 dark:bg-white max-lg:hidden lg:w-auto lg:flex-1"
             />
             <a href="/cv" className={`${PILL} max-lg:hidden`}>
-              Download Resume <span aria-hidden>↗</span>
+              {t("about.download")} <span aria-hidden>↗</span>
             </a>
           </div>
         </Reveal>
 
-        <div className="mt-9 grid gap-10 min-[900px]:mt-11 lg:grid-cols-2 lg:gap-[clamp(36px,5vw,84px)]">
+        <div className="mt-9 grid gap-[46px] min-[900px]:mt-11 min-[901px]:grid-cols-2 lg:gap-[clamp(36px,5vw,84px)]">
           {/* Panel profil gradien biru + foto lingkaran. */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -52,13 +54,10 @@ export default function ExperienceSection() {
               />
             </div>
             <h3 className="mt-[clamp(26px,3vw,38px)] font-display text-[clamp(25px,2.3vw,33px)] font-bold leading-[1.3] tracking-tight">
-              Coming from nearly 6 years in retail leadership, I took a leap into the world of
-              technology.
+              {t("about.headline")}
             </h3>
             <p className="mt-4 text-base leading-[1.65] text-white/85">
-              And now, four years later, I&apos;ve grown as a Full Stack Developer, exploring
-              different technologies and building digital solutions across web and mobile
-              platforms.
+              {t("about.story")}
             </p>
           </motion.div>
 
@@ -66,7 +65,7 @@ export default function ExperienceSection() {
           <div className="flex flex-col">
             <Reveal>
               <h3 className="text-[clamp(24px,2.4vw,32px)] font-bold tracking-tight max-[600px]:text-center">
-                Work Experiences
+                {t("about.workTitle")}
               </h3>
             </Reveal>
             <div className="mt-[30px] flex flex-1 flex-col">
@@ -126,7 +125,7 @@ export default function ExperienceSection() {
             {/* Pill Download Resume versi bawah daftar (tablet & HP). */}
             <div className="mt-8 flex justify-center lg:hidden">
               <a href="/cv" className={`${PILL} max-[600px]:w-full max-[600px]:justify-center`}>
-                Download Resume <span aria-hidden>↗</span>
+                {t("about.download")} <span aria-hidden>↗</span>
               </a>
             </div>
           </div>

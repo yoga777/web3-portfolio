@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useChainId } from "wagmi";
 import { useToast, friendlyTxError } from "@/components/ui/toast";
+import { useLang } from "@/i18n/lang";
 
 /**
  * Drives the 4 transaction UX states (PRD 5.2) as toasts for a wagmi write:
@@ -24,6 +25,7 @@ export function useTxLifecycle({
   onSuccess?: () => void;
 }) {
   const toast = useToast();
+  const { lang, t } = useLang();
   const chainId = useChainId();
   const toastId = useRef<number | null>(null);
   const handledHash = useRef<string | null>(null);
@@ -37,25 +39,25 @@ export function useTxLifecycle({
     if (isPending && toastId.current === null) {
       toastId.current = toast.push({
         kind: "signing",
-        title: "Menunggu konfirmasi di wallet…",
-        description: "Periksa wallet kamu dan setujui tanda tangan transaksi.",
+        title: t("tx.signingTitle"),
+        description: t("tx.signingDesc"),
       });
     }
-  }, [isPending, toast]);
+  }, [isPending, toast, t]);
 
   useEffect(() => {
     if (hash && handledHash.current !== hash) {
       handledHash.current = hash;
       const payload = {
         kind: "pending" as const,
-        title: "Transaksi terkirim — menunggu konfirmasi blok…",
+        title: t("tx.pendingTitle"),
         description: hash,
         explorerUrl: `${explorerBase}${hash}`,
       };
       if (toastId.current !== null) toast.update(toastId.current, payload);
       else toastId.current = toast.push(payload);
     }
-  }, [hash, toast, explorerBase]);
+  }, [hash, toast, explorerBase, t]);
 
   useEffect(() => {
     if (isSuccess && hash) {
@@ -75,12 +77,12 @@ export function useTxLifecycle({
     if (error) {
       const payload = {
         kind: "error" as const,
-        title: "Transaksi gagal",
-        description: friendlyTxError(error),
+        title: t("tx.failedTitle"),
+        description: friendlyTxError(error, lang),
       };
       if (toastId.current !== null) toast.update(toastId.current, payload);
       else toast.push(payload);
       toastId.current = null;
     }
-  }, [error, toast]);
+  }, [error, toast, t, lang]);
 }

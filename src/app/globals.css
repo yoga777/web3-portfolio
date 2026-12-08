@@ -83,6 +83,10 @@ section {
   :root {
     --name-space: 156px;
   }
+  .nav-pill {
+    margin-top: 12px;
+    padding: 0 18px;
+  }
 }
 
 .nav-pill {

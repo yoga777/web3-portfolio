@@ -4,11 +4,13 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useRef,
   useState,
   type ReactNode,
 } from "react";
+import { dict, type Lang } from "@/i18n/dict";
 
 // Minimal hand-written toast system (shadcn/sonner style) with the four
 // transaction UX states required by PRD 5.2.
@@ -42,6 +44,25 @@ const icons: Record<ToastKind, string> = {
 export function ToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
   const nextId = useRef(1);
+  // ToastProvider duduk DI LUAR LanguageProvider (ia membungkusnya lewat
+  // Web3Provider), jadi bahasa chrome toast dibaca dari <html data-lang>
+  // yang ditulis LanguageProvider, disinkronkan lewat MutationObserver.
+  const [lang, setLang] = useState<Lang>(() =>
+    typeof document !== "undefined" && document.documentElement.dataset.lang === "en"
+      ? "en"
+      : "id",
+  );
+  useEffect(() => {
+    const sync = () =>
+      setLang(document.documentElement.dataset.lang === "en" ? "en" : "id");
+    sync();
+    const mo = new MutationObserver(sync);
+    mo.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-lang"],
+    });
+    return () => mo.disconnect();
+  }, []);
 
   const dismiss = useCallback((id: number) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -84,7 +105,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               </p>
               <button
                 onClick={() => dismiss(t.id)}
-                aria-label="Tutup notifikasi"
+                aria-label={dict[lang]["toast.dismiss"]}
                 className="text-zinc-500 hover:text-zinc-900 dark:hover:text-white"
               >
                 ✕
@@ -100,7 +121,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 rel="noreferrer"
                 className="mt-2 inline-block text-xs font-medium text-blue-600 hover:underline dark:text-blue-400"
               >
-                Lihat di Block Explorer ↗
+                {dict[lang]["toast.explorer"]}
               </a>
             )}
           </div>
@@ -117,16 +138,16 @@ export function useToast(): ToastContextValue {
 }
 
 /** Map a wagmi write error into a friendly message (PRD 5.2 state 4). */
-export function friendlyTxError(error: unknown): string {
+export function friendlyTxError(error: unknown, lang: Lang = "id"): string {
   const message = error instanceof Error ? error.message : String(error ?? "");
   if (/user rejected|denied|rejected the request/i.test(message)) {
-    return "Transaksi dibatalkan di wallet.";
+    return dict[lang]["tx.errRejected"];
   }
   if (/insufficient funds/i.test(message)) {
-    return "Saldo tidak cukup untuk gas fee. Isi ETH testnet (Base Sepolia) dulu lewat faucet.";
+    return dict[lang]["tx.errFunds"];
   }
   if (/chain|network/i.test(message)) {
-    return "Jaringan wallet tidak sesuai. Pindah ke Base Sepolia dulu.";
+    return dict[lang]["tx.errChain"];
   }
-  return message.slice(0, 220) || "Transaksi gagal.";
+  return message.slice(0, 220) || dict[lang]["tx.errGeneric"];
 }

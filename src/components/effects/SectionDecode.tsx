@@ -131,13 +131,49 @@ export function SectionDecode() {
       });
     }
 
+    // Ganti bahasa: elemen [data-decode] di-remount React (key={lang})
+    // dengan teks baru, tetapi kepala section tetap bertanda decodeReady
+    // dan span lama sudah dibuang — jadi tanda itu harus dicabut dan
+    // seluruh setup dijalankan ulang agar teks bahasa baru ikut dipecah
+    // dan ter-decode. Garis yang sudah tumbuh ditarik ulang supaya
+    // animasinya mengulang bersama decode.
+    function resetAndSetup() {
+      document.querySelectorAll<HTMLElement>("[data-decode-head]").forEach((head) => {
+        delete head.dataset.decodeReady;
+        const rule = head.querySelector("[data-rule]");
+        if (rule) rule.classList.remove("rule-grown");
+      });
+      setup();
+    }
+
     setup();
     // Section lazy (next/dynamic) bisa terpasang belakangan; sapu ulang
     // beberapa kali untuk kepala yang baru muncul.
     const sweeps = [400, 1000, 2000, 3500].map((ms) => setTimeout(setup, ms));
+
+    // LanguageProvider menulis bahasa aktif ke <html data-lang="…">;
+    // perubahan NILAI-nya (bukan penetapan awal dari kosong) memicu
+    // setup ulang di atas.
+    let lastLang: string | undefined;
+    const langObserver = new MutationObserver(() => {
+      const current = document.documentElement.dataset.lang;
+      if (lastLang === undefined) {
+        lastLang = current;
+        return;
+      }
+      if (current === lastLang) return;
+      lastLang = current;
+      resetAndSetup();
+    });
+    langObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-lang"],
+    });
+
     return () => {
       sweeps.forEach(clearTimeout);
       timers.forEach(clearInterval);
+      langObserver.disconnect();
       if (io) io.disconnect();
     };
   }, []);

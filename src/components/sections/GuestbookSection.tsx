@@ -7,6 +7,7 @@ import { useIsMounted } from "@/hooks/useIsMounted";
 import { useTxLifecycle } from "@/hooks/useTxLifecycle";
 import { profile } from "@/data/portfolio";
 import { Reveal } from "@/components/ui/reveal";
+import { useLang } from "@/i18n/lang";
 
 // Section Let's Connect persis referensi "YogaLab Portfolio": glow biru
 // besar diam di belakang, judul + desc terpusat, lalu kartu form KACA
@@ -19,6 +20,7 @@ import { Reveal } from "@/components/ui/reveal";
 // signGuestbook lewat wallet pengunjung dan daftar pesan tampil di
 // bawah form.
 export default function GuestbookSection() {
+  const { lang, t } = useLang();
   const mounted = useIsMounted();
   const { isConnected } = useAccount();
   const [name, setName] = useState("");
@@ -40,10 +42,10 @@ export default function GuestbookSection() {
     isPending,
     isSuccess: receipt.isSuccess,
     error: error ?? receipt.error ?? null,
-    successTitle: "Pesan guestbook tersimpan on-chain 🎉",
+    successTitle: t("guestbook.successTitle"),
     onSuccess: () => {
       setMessage("");
-      setStatus("Pesanmu sudah tercatat on-chain. Terima kasih sudah mampir!");
+      setStatus(t("guestbook.success"));
       entriesQuery.refetch();
     },
   });
@@ -53,17 +55,15 @@ export default function GuestbookSection() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!name.trim() || !message.trim()) {
-      setStatus("Isi field Name dan Your Message terlebih dahulu sebelum mengirim.");
+      setStatus(t("guestbook.errEmpty"));
       return;
     }
     if (!isContractDeployed) {
-      setStatus(
-        "Guestbook contract belum terhubung — alamat contract (NEXT_PUBLIC_CONTRACT_ADDRESS) belum diatur, jadi pesanmu belum bisa dikirim on-chain.",
-      );
+      setStatus(t("guestbook.errNoContract"));
       return;
     }
     if (!isConnected) {
-      setStatus("Hubungkan wallet-mu dulu lewat tombol Connect Wallet di kanan atas, lalu kirim lagi.");
+      setStatus(t("guestbook.errConnectWallet"));
       return;
     }
     writeContract({
@@ -92,13 +92,11 @@ export default function GuestbookSection() {
 
         <Reveal>
           <div data-decode-head className="text-center">
-            <h2 data-decode className="text-[clamp(44px,7.4vw,118px)] font-bold uppercase leading-[1.02] tracking-[-0.01em] text-[#2e6bff]">
-              Let&apos;s Connect
+            <h2 key={`title-${lang}`} data-decode className="text-[clamp(44px,7.4vw,118px)] font-bold uppercase leading-[1.02] tracking-[-0.01em] text-[#2e6bff]">
+              {t("guestbook.title")}
             </h2>
-            <p data-decode className="mx-auto mt-[24px] max-w-[880px] text-[clamp(15px,1.3vw,16.5px)] leading-[1.6] text-zinc-600 dark:text-zinc-400">
-              I&apos;m exploring Web3 by bringing an on-chain guestbook to this portfolio. Leave a
-              message through my smart contract on Base Sepolia, or send a little ETH tip to show
-              your support!
+            <p key={`desc-${lang}`} data-decode className="mx-auto mt-[24px] max-w-[880px] text-[clamp(15px,1.3vw,16.5px)] leading-[1.6] text-zinc-600 dark:text-zinc-400">
+              {t("guestbook.desc")}
             </p>
           </div>
         </Reveal>
@@ -113,14 +111,14 @@ export default function GuestbookSection() {
             <div className="relative grid gap-5 min-[641px]:grid-cols-2">
               <div className="flex flex-col gap-[9px]">
                 <label htmlFor="gbName" className="font-display text-[14.5px] font-semibold tracking-[0.02em]">
-                  Name
+                  {t("guestbook.nameLabel")}
                 </label>
                 <input
                   id="gbName"
                   name="name"
                   type="text"
                   autoComplete="name"
-                  placeholder="Write your name here"
+                  placeholder={t("guestbook.namePlaceholder")}
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className={inputCls}
@@ -128,13 +126,13 @@ export default function GuestbookSection() {
               </div>
               <div className="flex flex-col gap-[9px]">
                 <label htmlFor="gbMessage" className="font-display text-[14.5px] font-semibold tracking-[0.02em]">
-                  Your Message
+                  {t("guestbook.messageLabel")}
                 </label>
                 <input
                   id="gbMessage"
                   name="message"
                   type="text"
-                  placeholder="Write your message here"
+                  placeholder={t("guestbook.messagePlaceholder")}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   className={inputCls}
@@ -146,7 +144,7 @@ export default function GuestbookSection() {
               disabled={mounted && isContractDeployed && isPending}
               className="relative mt-[14px] inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-[#2e6bff] px-5 text-[15.5px] font-semibold text-white transition-colors hover:bg-[#1f4fd6] disabled:opacity-60"
             >
-              {isContractDeployed && isPending ? "Mengirim…" : "Send Message"}
+              {isContractDeployed && isPending ? t("guestbook.sending") : t("guestbook.send")}
             </button>
             {status && (
               <p role="status" aria-live="polite" className="relative text-center text-sm text-zinc-600 dark:text-zinc-400">
@@ -164,7 +162,7 @@ export default function GuestbookSection() {
                   <p className="text-[15px] leading-relaxed">{en.message}</p>
                   <p className="mt-1.5 font-mono text-xs text-zinc-500 dark:text-zinc-400">
                     {en.sender.slice(0, 6)}…{en.sender.slice(-4)} ·{" "}
-                    {new Date(Number(en.timestamp) * 1000).toLocaleDateString("id-ID")}
+                    {new Date(Number(en.timestamp) * 1000).toLocaleDateString(lang === "id" ? "id-ID" : "en-US")}
                   </p>
                 </li>
               ))}
@@ -176,7 +174,7 @@ export default function GuestbookSection() {
           data-foot-base
           className="relative mt-[40px] flex flex-wrap items-center justify-between gap-[14px] border-t border-zinc-900/15 pt-5 text-[13.5px] text-zinc-500 dark:border-[rgba(255,255,255,0.22)] dark:text-zinc-400 max-[600px]:flex-col max-[600px]:justify-center max-[600px]:text-center"
         >
-          <span>© 2026, {profile.name}. All rights reserved.</span>
+          <span>© 2026, {profile.name}. {t("footer.rights")}</span>
           <div className="flex items-center gap-2">
             <a
               href={profile.socials.github}
