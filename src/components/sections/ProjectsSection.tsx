@@ -293,12 +293,140 @@ export default function ProjectsSection({
     return () => window.removeEventListener("keydown", onKey);
   }, [preview]);
 
-  const groupProjects = useMemo(() => projects.filter((p) => p.group === group), [group]);
+  const groupProjects = useMemo(() => {
+    const list = projects.filter((p) => p.group === group);
+    if (group !== "personal") return list;
+    const order = ["md5-tools", "lowongan-it", "web-code-playground", "undangankita"];
+    return [...list].sort((a, b) => order.indexOf(a.id) - order.indexOf(b.id));
+  }, [group]);
   const wide = group === "office";
+  const stackRef = useRef<HTMLDivElement>(null);
+  const glowRef = useRef<HTMLDivElement>(null);
+
+  // Driver deck → spread Playground, meniru skrip referensi angka demi
+  // angka: sebelum section terjangkau, keempat kartu menumpuk di tengah
+  // stack sebagai deck (kartu pertama di depan terang dan tajam; kartu di
+  // belakangnya mengintip ke samping — 1 & 3 ke kiri, 3 dua langkah; 2 ke
+  // kanan — sambil meredup, mengabu, dan blur sesuai kedalaman); saat
+  // pengunjung menggulir, deck MEKAR (easeOutCubic) ke slot grid dua
+  // kolomnya masing-masing dan glow biru di belakangnya membesar
+  // (skala .35 → 1.25, opacity .5 → 1). Jendela progres: dari stack
+  // mencapai 92% tinggi viewport sampai pusat stack melewati tengah
+  // viewport. Di ≤1024px driver tidak pernah menulis gaya. Gerakan
+  // tereduksi: efek dilewati sepenuhnya.
+  useEffect(() => {
+    if (group !== "personal") return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const stack = stackRef.current;
+    const glow = glowRef.current;
+    if (!stack || !glow) return;
+    const cards = Array.from(stack.querySelectorAll<HTMLElement>(".pg-card"));
+    if (!cards.length) return;
+    const mobileMQ = window.matchMedia("(max-width: 1024px)");
+    let deckApplied = false;
+    let tops: number[] = [], lefts: number[] = [], pileX: number[] = [], pileY: number[] = [];
+    let stackH = 0, peek = 44, start = 0, end = 1, lastP = -1;
+    const docTop = (el: HTMLElement) => el.getBoundingClientRect().top + (window.scrollY || 0);
+    function clearDeck() {
+      cards.forEach((c) => {
+        c.style.transform = "";
+        c.style.filter = "";
+        c.style.zIndex = "";
+      });
+      glow!.style.transform = "";
+      glow!.style.opacity = "";
+      deckApplied = false;
+    }
+    function apply() {
+      if (mobileMQ.matches) {
+        if (deckApplied) clearDeck();
+        return;
+      }
+      const y = window.scrollY || 0;
+      const p = Math.min(1, Math.max(0, (y - start) / (end - start)));
+      if (p === lastP) return;
+      lastP = p;
+      deckApplied = true;
+      const e = 1 - Math.pow(1 - p, 3);
+      const t = 1 - e;
+      cards.forEach((c, i) => {
+        const cx = (pileX[i] - lefts[i]) * t;
+        const cy = (pileY[i] - tops[i]) * t + i * 10 * t;
+        if (i === 0) {
+          c.style.transform = t <= 0.001 ? "" : `translate(${cx.toFixed(1)}px,${cy.toFixed(1)}px)`;
+          c.style.filter = "";
+        } else {
+          const side = i === 2 ? 1 : -1;
+          const step = i === 3 ? 2 : 1;
+          const dx = cx + side * peek * step * t;
+          const rot = side * (1.6 + (step - 1) * 1.1) * t;
+          const sc = 1 - 0.035 * i * t;
+          c.style.transform =
+            t <= 0.001
+              ? ""
+              : `translate(${dx.toFixed(1)}px,${cy.toFixed(1)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+          c.style.filter =
+            t <= 0.001
+              ? ""
+              : `blur(${(i * 2.4 * t).toFixed(2)}px) brightness(${(1 - 0.16 * i * t).toFixed(3)}) saturate(${(1 - 0.18 * i * t).toFixed(3)})`;
+        }
+        c.style.zIndex = String(20 - i);
+      });
+      const gs = 0.35 + 0.9 * e;
+      glow!.style.transform = `translate(-50%,-50%) scale(${gs.toFixed(3)})`;
+      glow!.style.opacity = (0.5 + 0.5 * e).toFixed(3);
+    }
+    function compute() {
+      if (mobileMQ.matches) {
+        if (deckApplied) clearDeck();
+        lastP = -1;
+        return;
+      }
+      stackH = stack!.offsetHeight;
+      const stackW = stack!.offsetWidth;
+      const stackTop = docTop(stack!);
+      tops = cards.map((c) => c.offsetTop);
+      lefts = cards.map((c) => c.offsetLeft);
+      pileX = cards.map((c) => Math.round((stackW - c.offsetWidth) / 2));
+      pileY = cards.map((c) => Math.round((stackH - c.offsetHeight) / 2));
+      peek = Math.max(26, Math.min(76, stackW * 0.078));
+      const vh = window.innerHeight;
+      start = stackTop - vh * 0.92;
+      end = stackTop + stackH * 0.5 - vh * 0.5;
+      if (end <= start) end = start + 1;
+      lastP = -1;
+      apply();
+    }
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          apply();
+        });
+      }
+    };
+    compute();
+    // Tinggi halaman di atas section ini masih bisa bergeser sesaat
+    // setelah mount (stage katalog Recent Project menyesuaikan diri);
+    // ukur ulang beberapa kali agar jendela progres tetap tepat.
+    const timers = [400, 1200].map((ms) => setTimeout(compute, ms));
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", compute);
+    window.addEventListener("load", compute);
+    if (document.fonts?.ready) document.fonts.ready.then(compute);
+    return () => {
+      timers.forEach(clearTimeout);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", compute);
+      window.removeEventListener("load", compute);
+    };
+  }, [group]);
 
   return (
-    <section id={sectionId} className="relative isolate border-t border-zinc-200 dark:border-[rgba(160,180,255,0.10)]">
-      {wide && <div aria-hidden className="recent-glow" />}
+    <section id={sectionId} className={`relative isolate border-t border-zinc-200 dark:border-[rgba(160,180,255,0.10)] ${wide ? "" : "overflow-x-clip"}`}>
+            {wide && <div aria-hidden className="recent-glow" />}
       <div className="mx-auto w-[min(1440px,100%-48px)] pb-[60px] pt-[68px]">
         <Reveal>
           {wide ? (
@@ -334,12 +462,16 @@ export default function ProjectsSection({
         {wide ? (
           <Catalogue items={groupProjects} onOpen={setSelected} />
         ) : (
-          /* Playground: grid dua kolom kartu kaca vertikal (cover 16:9). */
-          <div className="mt-10 grid gap-[22px] sm:grid-cols-2">
+          /* Playground: grid dua kolom kartu kaca vertikal (cover 16:9)
+             yang sebelum terjangkau scroll menumpuk sebagai deck di
+             tengah stack, lalu mekar ke grid (driver di atas). */
+          <div className="relative mt-10">
+            <div ref={glowRef} aria-hidden className="play-glow" />
+            <div ref={stackRef} className="relative z-[1] grid gap-[22px] sm:grid-cols-2">
             {groupProjects.map((p) => (
               <article
                 key={p.id}
-                className="glass-panel flex flex-col overflow-hidden rounded-[28px] p-[clamp(22px,2.2vw,32px)]"
+                className="pg-card glass-panel flex flex-col overflow-hidden rounded-[28px] p-[clamp(22px,2.2vw,32px)]"
               >
                 <div
                   className="aspect-[16/9] w-full flex-none cursor-zoom-in overflow-hidden rounded-[18px]"
@@ -372,6 +504,7 @@ export default function ProjectsSection({
                 </div>
               </article>
             ))}
+            </div>
           </div>
         )}
       </div>

@@ -325,3 +325,45 @@ section {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
 }
+
+/* Glow biru di belakang tumpukan kartu Playground: bidang radial yang sama
+   dengan glow hero, berlabuh di tengah stack dan terangkat 150px, membesar
+   (0.35 → 1.25) dan menebal (0.5 → 1) mengikuti progres deck → spread. */
+.play-glow {
+  position: absolute;
+  left: 50%;
+  top: calc(50% - 150px);
+  z-index: 0;
+  pointer-events: none;
+  width: min(1500px, 170vw);
+  height: min(1250px, 130%);
+  transform: translate(-50%, -50%) scale(0.35);
+  opacity: 0.5;
+  will-change: transform, opacity;
+  background: radial-gradient(
+    closest-side at 50% 50%,
+    rgba(150, 180, 255, 0.88) 0%,
+    rgba(176, 201, 255, 0.92) 20%,
+    rgba(207, 221, 255, 0.95) 42%,
+    rgba(207, 221, 255, 0.9) 60%,
+    rgba(207, 221, 255, 0.6) 72%,
+    rgba(207, 221, 255, 0.35) 82%,
+    rgba(207, 221, 255, 0.16) 90%,
+    rgba(207, 221, 255, 0.05) 96%,
+    rgba(207, 221, 255, 0) 100%
+  );
+}
+.dark .play-glow {
+  background: radial-gradient(
+    closest-side at 50% 50%,
+    rgba(37, 94, 222, 0.9) 0%,
+    rgba(24, 66, 172, 0.93) 20%,
+    rgba(14, 46, 124, 0.96) 42%,
+    rgba(14, 46, 124, 0.92) 60%,
+    rgba(13, 42, 114, 0.62) 72%,
+    rgba(12, 37, 100, 0.36) 82%,
+    rgba(11, 32, 86, 0.17) 90%,
+    rgba(10, 29, 78, 0.06) 96%,
+    rgba(10, 29, 78, 0) 100%
+  );
+}
