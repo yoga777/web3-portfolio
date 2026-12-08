@@ -61,7 +61,10 @@ function Row({ ariaHidden = false }: { ariaHidden?: boolean }) {
 
 export default function TechMarquee() {
   return (
-    <div className="marquee overflow-hidden border-t border-zinc-200 bg-zinc-50 py-4 dark:border-zinc-900 dark:bg-zinc-950">
+    <div className="marquee overflow-hidden border-t border-zinc-200 bg-zinc-50 py-4 dark:border-[rgba(160,180,255,0.10)] dark:bg-[#060a15]">
+      <p className="mb-3 text-center font-mono text-[11px] uppercase tracking-[0.3em] text-zinc-500 dark:text-zinc-400">
+        Tech Stack I Used
+      </p>
       <div className="marquee-track flex w-max">
         <Row />
         <Row ariaHidden />

@@ -5,7 +5,7 @@ type Variant = "default" | "secondary" | "outline" | "success";
 
 const variants: Record<Variant, string> = {
   default:
-    "bg-blue-600/10 text-blue-700 border-blue-600/25 dark:bg-blue-600/15 dark:text-blue-300 dark:border-blue-500/30",
+    "bg-[#2e6bff]/10 text-blue-700 border-blue-600/25 dark:bg-[#2e6bff]/15 dark:text-blue-300 dark:border-blue-500/30",
   secondary:
     "bg-zinc-100 text-zinc-700 border-zinc-300 dark:bg-zinc-800 dark:text-zinc-300 dark:border-zinc-700",
   outline:

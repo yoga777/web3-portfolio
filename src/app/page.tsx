@@ -12,7 +12,7 @@ const ExperienceSection = dynamic(
   () => import("@/components/sections/ExperienceSection"),
 );
 const SkillsSection = dynamic(() => import("@/components/sections/SkillsSection"));
-const IncludedSection = dynamic(() => import("@/components/sections/IncludedSection"));
+const ServicesSection = dynamic(() => import("@/components/sections/ServicesSection"));
 const GuestbookSection = dynamic(() => import("@/components/sections/GuestbookSection"));
 
 export default function Home() {
@@ -25,13 +25,12 @@ export default function Home() {
         group="personal"
         sectionId="playground"
         title="Playground"
-        eyebrow="( Playground )"
-        blurb="Proyek mandiri dan eksperimen — dibangun untuk mengasah skill dan mencoba teknologi baru. Semuanya live dan bisa langsung dicoba."
+        blurb="Side projects I build to explore and learn."
         showGithub={false}
       />
       <ExperienceSection />
       <SkillsSection />
-      <IncludedSection />
+      <ServicesSection />
       <GuestbookSection />
     </>
   );

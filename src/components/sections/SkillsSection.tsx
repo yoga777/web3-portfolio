@@ -115,8 +115,7 @@ export default function SkillsSection() {
     <section id="skills" className="border-t border-zinc-200 dark:border-zinc-900">
       <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 min-[900px]:py-16">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-zinc-500 dark:text-zinc-400">( Tech Stack )</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight">Tech Stack & Skills</h2>
+          <h2 className="text-3xl font-bold tracking-tight">Tech Stack & Skills</h2>
           <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">
             Skill dari CV asli pemilik portofolio.
             {isContractDeployed &&
@@ -124,7 +123,7 @@ export default function SkillsSection() {
           </p>
           <motion.span
             aria-hidden
-            className="mt-4 block h-1 w-14 origin-left rounded-full bg-blue-600"
+            className="mt-4 block h-1 w-14 origin-left rounded-full bg-[#2e6bff]"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true, margin: "-80px" }}

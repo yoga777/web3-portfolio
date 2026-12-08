@@ -19,21 +19,26 @@ export default function ExperienceSection() {
   const scaleY = useSpring(scrollYProgress, { stiffness: 90, damping: 25, mass: 0.4 });
 
   return (
-    <section id="about" className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-900 dark:bg-zinc-950">
+    <section id="about" className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-900 dark:bg-[#060a15]">
       <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 min-[900px]:py-16">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-zinc-500 dark:text-zinc-400">( About )</p>
           <h2 className="mt-2 text-3xl font-bold tracking-tight">About Me</h2>
+          <p className="mt-4 max-w-3xl text-xl font-medium leading-snug text-zinc-900 dark:text-white sm:text-2xl">
+            Coming from nearly 6 years in retail leadership, I took a leap into the world of
+            technology.
+          </p>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-base">
-            {profile.bio}
+            And now, four years later, I&apos;ve grown as a Full Stack Developer, exploring
+            different technologies and building digital solutions across web and mobile
+            platforms.
           </p>
           <a href="/cv" className="mt-5 inline-block">
-            <Button size="sm">Download CV</Button>
+            <Button size="sm">Download Resume ↗</Button>
           </a>
           <h3 className="mt-12 text-xl font-bold tracking-tight">Riwayat Kerja</h3>
           <motion.span
             aria-hidden
-            className="mt-4 block h-1 w-14 origin-left rounded-full bg-blue-600"
+            className="mt-4 block h-1 w-14 origin-left rounded-full bg-[#2e6bff]"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true, margin: "-80px" }}

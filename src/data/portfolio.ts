@@ -134,7 +134,7 @@ export const experiences: Experience[] = [
     id: "nusantara-jaya-raya-mujur",
     role: "IT Developer",
     company: "PT Nusantara Jaya Raya Mujur",
-    location: "Indonesia",
+    location: "Surabaya, Indonesia",
     startDate: "Feb 2025",
     endDate: "Present",
     highlights: [
@@ -146,7 +146,7 @@ export const experiences: Experience[] = [
     id: "educa-sisfomedia",
     role: "Full Stack Developer",
     company: "PT Educa Sisfomedia Indonesia",
-    location: "Indonesia",
+    location: "Salatiga, Indonesia",
     startDate: "Jan 2023",
     endDate: "Jan 2025",
     highlights: [
@@ -158,7 +158,7 @@ export const experiences: Experience[] = [
     id: "indomarco-prismatama",
     role: "Senior Store Leader",
     company: "Indomarco Prismatama",
-    location: "Indonesia",
+    location: "Jombang, Indonesia",
     startDate: "Nov 2016",
     endDate: "Oct 2022",
     highlights: [

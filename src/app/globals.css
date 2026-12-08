@@ -10,14 +10,15 @@
 }
 
 .dark {
-  --background: #09090b;
-  --foreground: #f4f4f5;
+  --background: #04060c;
+  --foreground: #f2f5ff;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-display);
   --font-mono: var(--font-geist-mono);
 }
 
@@ -28,6 +29,13 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+/* Judul memakai Space Grotesk mengikuti desain referensi YogaLab Portfolio. */
+h1,
+h2,
+h3 {
+  font-family: var(--font-display), var(--font-inter), sans-serif;
 }
 
 section {

@@ -1,21 +1,14 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { profile } from "@/data/portfolio";
-import { isContractDeployed } from "@/contracts/abi";
-import { resolveIpfsUrl } from "@/lib/ipfs";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 
+// Hero mengikuti desain referensi "YogaLab Portfolio": judul display raksasa
+// di tengah (Space Grotesk), tagline reviewer, dan dua tombol pill.
 export function HeroSection() {
-  const reduced = useReducedMotion();
   return (
     <section className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(37,99,235,0.10),transparent)] dark:bg-[radial-gradient(60%_50%_at_50%_0%,rgba(37,99,235,0.12),transparent)]" />
-      {/* Glow biru statis di belakang hero. Sengaja TIDAK digerakkan:
-          menganimasikan posisi elemen blur besar memaksa browser menggambar
-          ulang area blur setiap frame dan membuat animasi lain patah-patah
-          di perangkat kelas menengah. */}
       <div
         aria-hidden
         className="pointer-events-none absolute -top-24 left-[6%] h-72 w-72 rounded-full bg-blue-500/15 blur-3xl dark:bg-blue-500/20"
@@ -24,60 +17,32 @@ export function HeroSection() {
         aria-hidden
         className="pointer-events-none absolute right-[4%] top-24 h-80 w-80 rounded-full bg-sky-400/10 blur-3xl dark:bg-sky-400/15"
       />
-      <div className="relative mx-auto flex w-full max-w-6xl flex-col items-start gap-6 px-4 py-20 sm:px-6 md:py-28">
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
+      <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center px-4 py-20 text-center sm:px-6 md:py-28">
+        <motion.p
+          initial={{ opacity: 0, y: 14 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="flex flex-wrap items-center gap-2"
+          className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-500 dark:text-zinc-400"
         >
-          <Badge variant="default">{profile.role}</Badge>
-          <Badge variant="outline">📍 {profile.location}</Badge>
-          {/* On-chain verification badge is shown ONLY when a real owner wallet
-              is configured — never faked. */}
-          {profile.ownerWallet ? (
-            <Badge variant="success">
-              ✓ Terverifikasi on-chain · {profile.ownerWallet.slice(0, 6)}…
-              {profile.ownerWallet.slice(-4)}
-            </Badge>
-          ) : null}
-          {isContractDeployed && (
-            <Badge variant="success">Smart contract: live (testnet)</Badge>
-          )}
-        </motion.div>
+          {profile.name} — {profile.role}
+        </motion.p>
 
         <motion.h1
-          initial="hidden"
-          animate="show"
-          variants={{
-            hidden: {},
-            show: { transition: { staggerChildren: 0.09, delayChildren: 0.1 } },
-          }}
-          className="text-4xl font-bold tracking-tight sm:text-6xl"
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.08 }}
+          className="mt-6 text-[clamp(2.7rem,8vw,6.2rem)] font-bold leading-[1.04] tracking-tight"
         >
-          {profile.name.split(" ").map((word) => (
-            <motion.span
-              key={word}
-              className="mr-[0.28em] inline-block last:mr-0"
-              variants={{
-                hidden: { opacity: 0, y: 26 },
-                show: {
-                  opacity: 1,
-                  y: 0,
-                  transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
-                },
-              }}
-            >
-              {word}
-            </motion.span>
-          ))}
+          Built for <span className="text-[#2e6bff]">complexity,</span>
+          <br />
+          driven by impact
         </motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.16 }}
-          className="max-w-2xl text-xl font-medium leading-relaxed text-zinc-800 dark:text-zinc-200 sm:text-2xl"
+          transition={{ duration: 0.5, delay: 0.18 }}
+          className="mt-7 max-w-2xl text-base leading-relaxed text-zinc-600 dark:text-[#c9d4f2] sm:text-xl"
         >
           {profile.tagline}
         </motion.p>
@@ -85,39 +50,30 @@ export function HeroSection() {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.24 }}
-          className="flex flex-wrap items-center gap-3"
+          transition={{ duration: 0.5, delay: 0.26 }}
+          className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
         >
-          <a href="#projects">
-            <Button size="lg">Explore Projects</Button>
+          <a
+            href="#projects"
+            className="inline-flex h-12 items-center rounded-full bg-zinc-900 px-8 text-[15px] font-semibold text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-[#0a1122] dark:hover:bg-[#dde8ff]"
+          >
+            Explore Project ↗
           </a>
-          {/* Download CV (IPFS) appears only when a real IPFS CID is configured. */}
-          {profile.cvIpfsCid ? (
-            <a href={resolveIpfsUrl(profile.cvIpfsCid)} target="_blank" rel="noreferrer">
-              <Button size="lg" variant="outline">
-                Download CV (IPFS)
-              </Button>
-            </a>
-          ) : (
-            <a href={`mailto:${profile.email}`}>
-              <Button
-                size="lg"
-                variant="outline"
-                className="border-zinc-300 bg-zinc-900/5 hover:bg-zinc-900/10 dark:border-white/25 dark:bg-white/10 dark:hover:bg-white/20"
-              >
-                Contact Me
-              </Button>
-            </a>
-          )}
+          <a
+            href={`mailto:${profile.email}`}
+            className="inline-flex h-12 items-center rounded-full bg-[#2e6bff] px-8 text-[15px] font-semibold text-white transition-colors hover:bg-[#1f4fd6]"
+          >
+            Contact Me ↗
+          </a>
         </motion.div>
 
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.32 }}
-          className="flex flex-wrap items-center gap-4 text-sm text-zinc-600 dark:text-zinc-400"
+          transition={{ duration: 0.5, delay: 0.36 }}
+          className="mt-10 flex flex-wrap items-center justify-center gap-4 text-sm text-zinc-600 dark:text-zinc-400"
         >
-
+          <span>📍 {profile.location}</span>
           {profile.socials.linkedin && (
             <a
               href={profile.socials.linkedin}
@@ -138,19 +94,8 @@ export function HeroSection() {
               X / Twitter ↗
             </a>
           )}
-          {profile.ownerWallet && (
-            <a
-              href={`https://basescan.org/address/${profile.ownerWallet}`}
-              target="_blank"
-              rel="noreferrer"
-              className="hover:text-zinc-950 dark:hover:text-white"
-            >
-              Block Explorer ↗
-            </a>
-          )}
         </motion.div>
       </div>
-
     </section>
   );
 }

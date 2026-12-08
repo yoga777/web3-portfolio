@@ -83,21 +83,18 @@ export default function GuestbookSection() {
   };
 
   return (
-    <section id="guestbook" className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-900 dark:bg-zinc-950">
+    <section id="guestbook" className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-900 dark:bg-[#060a15]">
       <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-6 sm:px-6 min-[900px]:pb-16 min-[900px]:pt-8">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-zinc-500 dark:text-zinc-400">( Guestbook )</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight">On-Chain Guestbook & Tipping</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            Belakangan ini saya sedang mendalami Web3 — dan guestbook ini cara saya
-            mempraktikkannya langsung di portofolio ini. Tinggalkan pesan yang tercatat
-            permanen di blockchain lewat smart contract (Base Sepolia), sekalian kita
-            terhubung; anggap saja &quot;Buy Me a Coffee&quot; versi on-chain, lengkap
-            dengan opsi tip ETH untuk memberi dukungan.
+          <h2 className="text-3xl font-bold uppercase tracking-tight sm:text-4xl">Let&apos;s Connect</h2>
+          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+            I&apos;m exploring Web3 by bringing an on-chain guestbook to this portfolio. Leave a
+            message through my smart contract on Base Sepolia, or send a little ETH tip to
+            support my work — a &quot;Buy Me a Coffee&quot;, on-chain.
           </p>
           <motion.span
             aria-hidden
-            className="mt-4 block h-1 w-14 origin-left rounded-full bg-blue-600"
+            className="mt-4 block h-1 w-14 origin-left rounded-full bg-[#2e6bff]"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true, margin: "-80px" }}
@@ -107,7 +104,7 @@ export default function GuestbookSection() {
 
         {!isContractDeployed ? (
           <Reveal delay={0.08} className="mt-10">
-          <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center dark:border-zinc-700 dark:bg-zinc-900/40">
+          <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center dark:border-zinc-700 dark:bg-[#0d1428]/40">
             <p className="text-base font-medium">Smart contract belum di-deploy</p>
             <p className="mx-auto mt-2 max-w-xl text-sm text-zinc-600 dark:text-zinc-400">
               Guestbook on-chain aktif setelah kontrak PortfolioRegistry di-deploy ke
@@ -125,7 +122,7 @@ export default function GuestbookSection() {
                   className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-500 opacity-60"
                   style={{ animationDuration: "2s" }}
                 />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-blue-600" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#2e6bff]" />
               </span>
               Status: menunggu deployment kontrak
             </Badge>
@@ -163,7 +160,7 @@ export default function GuestbookSection() {
                       onChange={(e) => setMessage(e.target.value)}
                       rows={4}
                       placeholder="Tulis pesanmu di sini…"
-                      className="w-full rounded-lg border border-zinc-300 bg-white p-3 text-sm text-zinc-900 outline-none focus:border-blue-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                      className="w-full rounded-lg border border-zinc-300 bg-white p-3 text-sm text-zinc-900 outline-none focus:border-blue-500 dark:border-zinc-700 dark:bg-[#0d1428] dark:text-zinc-100"
                     />
                     <p className="text-right text-xs text-zinc-600 dark:text-zinc-500">
                       {message.length}/{MAX_LEN}
@@ -177,7 +174,7 @@ export default function GuestbookSection() {
                       onChange={(e) => setTip(e.target.value)}
                       inputMode="decimal"
                       placeholder="0.001"
-                      className="w-full rounded-lg border border-zinc-300 bg-white p-3 text-sm text-zinc-900 outline-none focus:border-blue-500 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-100"
+                      className="w-full rounded-lg border border-zinc-300 bg-white p-3 text-sm text-zinc-900 outline-none focus:border-blue-500 dark:border-zinc-700 dark:bg-[#0d1428] dark:text-zinc-100"
                     />
                     {!tipValid && (
                       <p className="text-xs text-red-600 dark:text-red-400">Format tip tidak valid.</p>

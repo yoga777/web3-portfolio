@@ -1,19 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useState, type MouseEvent, type ReactNode } from "react";
-import {
-  AnimatePresence,
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from "framer-motion";
+import { useEffect, useMemo, useState } from "react";
 import { profile, projects, type Project } from "@/data/portfolio";
 import { resolveIpfsUrl, ipfsImgFallback } from "@/lib/ipfs";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Modal } from "@/components/ui/modal";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -30,40 +21,7 @@ function explorerFor(chainId?: number): string {
   return chainId === 8453 ? "https://basescan.org" : "https://sepolia.basescan.org";
 }
 
-// Kemiringan 3D halus mengikuti posisi mouse di atas kartu (maks ±5°,
-// dipegaskan spring). Nonaktif untuk reduced motion; di layar sentuh
-// tidak ada mouse sehingga kartu tampil datar seperti biasa.
-function TiltCard({ children }: { children: ReactNode }) {
-  const reduced = useReducedMotion();
-  const mx = useMotionValue(0.5);
-  const my = useMotionValue(0.5);
-  const rotateX = useSpring(useTransform(my, [0, 1], [5, -5]), { stiffness: 180, damping: 20 });
-  const rotateY = useSpring(useTransform(mx, [0, 1], [-5, 5]), { stiffness: 180, damping: 20 });
-
-  const onMove = (e: MouseEvent<HTMLDivElement>) => {
-    const r = e.currentTarget.getBoundingClientRect();
-    mx.set((e.clientX - r.left) / r.width);
-    my.set((e.clientY - r.top) / r.height);
-  };
-  const onLeave = () => {
-    mx.set(0.5);
-    my.set(0.5);
-  };
-
-  if (reduced) return <div className="h-full">{children}</div>;
-  return (
-    <motion.div
-      className="h-full"
-      style={{ rotateX, rotateY, transformPerspective: 900 }}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-function ProjectCard({
+function ProjectSlide({
   project,
   onOpen,
   onPreview,
@@ -73,7 +31,7 @@ function ProjectCard({
   onPreview: (src: string, title: string) => void;
 }) {
   return (
-    <Card className="flex h-full flex-col overflow-hidden transition-shadow duration-300 hover:shadow-xl dark:hover:shadow-black/50">
+    <article className="mx-auto w-full max-w-3xl overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-sm dark:border-[rgba(160,180,255,0.14)] dark:bg-[#0d1428]">
       {project.thumbnail ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
@@ -81,9 +39,9 @@ function ProjectCard({
           alt={project.title}
           title="Klik untuk memperbesar"
           onClick={() => onPreview(project.thumbnail!, project.title)}
-          className={`h-40 w-full cursor-zoom-in ${
+          className={`h-52 w-full cursor-zoom-in sm:h-64 ${
             project.thumbnailFit === "contain"
-              ? "bg-zinc-100 object-contain dark:bg-zinc-900"
+              ? "bg-zinc-100 object-contain dark:bg-[#0d1428]"
               : `object-cover ${project.thumbnailPos === "top" ? "object-top" : ""}`
           }`}
           loading="lazy"
@@ -100,20 +58,22 @@ function ProjectCard({
           src={resolveIpfsUrl(project.thumbnailIpfsHash)}
           onError={(e) => ipfsImgFallback(e, project.thumbnailIpfsHash)}
           alt={project.title}
-          className="h-40 w-full object-cover"
+          className="h-52 w-full object-cover sm:h-64"
         />
       ) : (
-        <div className="flex h-40 w-full items-center justify-center bg-gradient-to-br from-blue-100 via-zinc-100 to-zinc-50 px-6 text-center text-sm font-medium text-zinc-600 dark:from-blue-950 dark:via-zinc-900 dark:to-zinc-950 dark:text-zinc-400">
+        <div className="flex h-52 w-full items-center justify-center bg-gradient-to-br from-blue-100 via-zinc-100 to-zinc-50 px-6 text-center text-sm font-medium text-zinc-600 dark:from-blue-950 dark:via-[#0d1428] dark:to-[#060a15] dark:text-zinc-400 sm:h-64">
           {project.title}
         </div>
       )}
-      <CardContent className="flex flex-1 flex-col">
-        <div className="flex items-center gap-2">
-          <h3 className="text-base font-semibold">{project.title}</h3>
+      <div className="p-6 sm:p-8">
+        <div className="flex flex-wrap items-center gap-2">
+          <h3 className="text-xl font-semibold sm:text-2xl">{project.title}</h3>
           {project.featured && <Badge variant="default">Featured</Badge>}
         </div>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">{project.summary}</p>
-        <div className="mt-3 flex flex-wrap gap-1.5">
+        <p className="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-[15px]">
+          {project.description}
+        </p>
+        <div className="mt-4 flex flex-wrap gap-1.5">
           {project.techStack.map((t) => (
             <Badge key={t} variant="outline">
               {t}
@@ -125,55 +85,61 @@ function ProjectCard({
             href={`${explorerFor(project.chainId)}/address/${project.contractAddress}`}
             target="_blank"
             rel="noreferrer"
-            className="mt-3 break-all font-mono text-[11px] text-blue-600 hover:underline dark:text-blue-400"
+            className="mt-3 block break-all font-mono text-[11px] text-blue-600 hover:underline dark:text-blue-400"
           >
             Contract: {project.contractAddress}
           </a>
         )}
-        <div className="mt-4 flex flex-wrap gap-2">
-          <Button size="sm" onClick={() => onOpen(project)}>
-            Detail
-          </Button>
+        <div className="mt-6 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onClick={() => onOpen(project)}
+            className="inline-flex h-10 items-center rounded-full bg-zinc-900 px-6 text-sm font-semibold text-white transition-colors hover:bg-zinc-700 dark:bg-white dark:text-[#0a1122] dark:hover:bg-[#dde8ff]"
+          >
+            View Details
+          </button>
           {project.liveUrl && (
-            <a href={project.liveUrl} target="_blank" rel="noreferrer">
-              <Button size="sm" variant="secondary">
-                Live Demo ↗
-              </Button>
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
+            >
+              Live Demo ↗
             </a>
           )}
           {project.githubUrl && (
-            <a href={project.githubUrl} target="_blank" rel="noreferrer">
-              <Button size="sm" variant="ghost">
-                GitHub ↗
-              </Button>
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="text-sm font-medium text-zinc-600 hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
+            >
+              GitHub ↗
             </a>
           )}
         </div>
-      </CardContent>
-    </Card>
+      </div>
+    </article>
   );
 }
-
-const PAGE_SIZE = 6;
 
 export default function ProjectsSection({
   group = "office",
   sectionId = "projects",
-  title = "Projects",
-  eyebrow = "( Projects )",
-  blurb = "Proyek profesional dari pekerjaan saya — platform dan aplikasi yang dipakai nyata oleh perusahaan dan penggunanya.",
+  title = "Recent Project",
+  blurb = "The recent project where my contributions matter.",
   showGithub = true,
 }: {
   group?: "office" | "personal";
   sectionId?: string;
   title?: string;
-  eyebrow?: string;
   blurb?: string;
   showGithub?: boolean;
 }) {
   const [filter, setFilter] = useState<FilterKey>("All");
   const [selected, setSelected] = useState<Project | null>(null);
-  const [shown, setShown] = useState(PAGE_SIZE);
+  const [index, setIndex] = useState(0);
   const [preview, setPreview] = useState<{ src: string; title: string } | null>(null);
 
   useEffect(() => {
@@ -198,28 +164,25 @@ export default function ProjectsSection({
     (f) => f.key === "All" || groupProjects.some((p) => p.category === f.key),
   );
 
+  const clamped = Math.min(index, Math.max(0, visible.length - 1));
+  const go = (dir: number) => {
+    setIndex((i) => {
+      const cur = Math.min(i, visible.length - 1);
+      return (cur + dir + visible.length) % visible.length;
+    });
+  };
+
   return (
-    <section id={sectionId} className="border-t border-zinc-200 dark:border-zinc-900">
+    <section id={sectionId} className="border-t border-zinc-200 dark:border-[rgba(160,180,255,0.10)]">
       <div className="mx-auto w-full max-w-6xl px-4 pb-6 pt-10 sm:px-6 min-[900px]:pb-8 min-[900px]:pt-16">
         <Reveal>
-          <p className="font-mono text-xs uppercase tracking-[0.25em] text-zinc-500 dark:text-zinc-400">{eyebrow}</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight">{title}</h2>
-          <p className="mt-2 max-w-2xl text-sm text-zinc-600 dark:text-zinc-400">{blurb}</p>
-          <motion.span
-            aria-hidden
-            className="mt-4 block h-1 w-14 origin-left rounded-full bg-blue-600"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          />
+          <div className="flex flex-wrap items-end justify-between gap-4">
+            <h2 className="text-3xl font-bold uppercase tracking-tight sm:text-4xl">{title}</h2>
+            <p className="max-w-sm text-sm text-zinc-600 dark:text-zinc-400">{blurb}</p>
+          </div>
+          <span aria-hidden className="mt-5 block h-px w-full bg-zinc-200 dark:bg-[rgba(160,180,255,0.14)]" />
           {showGithub && profile.socials.github && (
-            <a
-              href={profile.socials.github}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-5 inline-block"
-            >
+            <a href={profile.socials.github} target="_blank" rel="noreferrer" className="mt-5 inline-block">
               <Button variant="outline" size="sm">
                 GitHub ↗
               </Button>
@@ -227,72 +190,68 @@ export default function ProjectsSection({
           )}
         </Reveal>
 
-        <div className="mt-8 flex flex-wrap gap-2">
-          {availableFilters.map((f) => (
-            <Button
-              key={f.key}
-              size="sm"
-              variant={filter === f.key ? "default" : "outline"}
-              onClick={() => {
-                setFilter(f.key);
-                setShown(PAGE_SIZE);
-              }}
-            >
-              {f.label}
-            </Button>
-          ))}
-        </div>
-
-        {visible.length === 0 ? (
-          <p className="mt-10 rounded-xl border border-dashed border-zinc-300 p-8 text-center text-sm text-zinc-600 dark:border-zinc-800 dark:text-zinc-500">
-            Belum ada proyek riil di kategori ini.
-          </p>
-        ) : (
-          <motion.div layout className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {visible.slice(0, shown).map((p) => (
-                <motion.div
-                  key={p.id}
-                  layout
-                  initial={{ opacity: 0, scale: 0.97 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.97 }}
-                  whileHover={{ y: -5 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <TiltCard>
-                    <ProjectCard
-                      project={p}
-                      onOpen={setSelected}
-                      onPreview={(src, title) => setPreview({ src, title })}
-                    />
-                  </TiltCard>
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
+        {availableFilters.length > 2 && (
+          <div className="mt-8 flex flex-wrap gap-2">
+            {availableFilters.map((f) => (
+              <Button
+                key={f.key}
+                size="sm"
+                variant={filter === f.key ? "default" : "outline"}
+                onClick={() => {
+                  setFilter(f.key);
+                  setIndex(0);
+                }}
+              >
+                {f.label}
+              </Button>
+            ))}
+          </div>
         )}
 
-        {visible.length > PAGE_SIZE && (
-          <div className="mt-8 text-center">
-            {shown < visible.length ? (
-              <Button variant="outline" onClick={() => setShown(visible.length)}>
-                Tampilkan Semua {visible.length} Proyek
-              </Button>
-            ) : (
-              <Button variant="outline" onClick={() => setShown(PAGE_SIZE)}>
-                Tampilkan Lebih Sedikit
-              </Button>
-            )}
+        {/* Carousel satu kartu per tampang, mengikuti desain referensi. */}
+        <div className="mt-8 overflow-hidden">
+          <div
+            className="flex transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+            style={{ transform: `translateX(-${clamped * 100}%)` }}
+          >
+            {visible.map((p) => (
+              <div key={p.id} className="w-full shrink-0 px-0.5 py-1">
+                <ProjectSlide project={p} onOpen={setSelected} onPreview={(src, t) => setPreview({ src, title: t })} />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {visible.length > 1 && (
+          <div className="mt-6 flex items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => go(-1)}
+              aria-label="Proyek sebelumnya"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300 text-zinc-600 transition-colors hover:bg-zinc-100 dark:border-[rgba(160,180,255,0.25)] dark:text-zinc-300 dark:hover:bg-[#0d1428]"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
+                <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+            <span className="font-mono text-sm text-zinc-500 dark:text-zinc-400">
+              {clamped + 1} / {visible.length}
+            </span>
+            <button
+              type="button"
+              onClick={() => go(1)}
+              aria-label="Proyek berikutnya"
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-zinc-300 text-zinc-600 transition-colors hover:bg-zinc-100 dark:border-[rgba(160,180,255,0.25)] dark:text-zinc-300 dark:hover:bg-[#0d1428]"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
+                <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
           </div>
         )}
       </div>
 
-      <Modal
-        open={selected !== null}
-        onClose={() => setSelected(null)}
-        title={selected?.title ?? ""}
-      >
+      <Modal open={selected !== null} onClose={() => setSelected(null)} title={selected?.title ?? ""}>
         {selected && (
           <div className="flex flex-col gap-5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
             <p>{selected.description}</p>
