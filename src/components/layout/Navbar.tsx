@@ -11,7 +11,7 @@ import { useTheme } from "@/components/providers/ThemeProvider";
 const links = [
   { href: "#projects", label: "Projects" },
   { href: "#playground", label: "Playground" },
-  { href: "#about", label: "About" },
+  { href: "#about-me", label: "About" },
   { href: "#layanan", label: "Services" },
 ];
 
@@ -42,7 +42,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-black/10 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-[#060a15]/70">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-4 px-4 sm:px-6">
-        <a href="#about" className="flex items-center gap-2 font-display text-[15px] font-bold uppercase tracking-[0.08em]">
+        <a href="#about-me" className="flex items-center gap-2 font-display text-[15px] font-bold uppercase tracking-[0.08em]">
           {mounted && ensAvatar ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={ensAvatar} alt="" className="h-7 w-7 rounded-full" />

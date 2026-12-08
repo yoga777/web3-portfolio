@@ -15,7 +15,7 @@ const PILL =
 
 export default function ExperienceSection() {
   return (
-    <section id="about" className="border-t border-zinc-200 dark:border-[rgba(160,180,255,0.10)]">
+    <section id="about-me" className="scroll-mt-24 border-t border-zinc-200 dark:border-[rgba(160,180,255,0.10)]">
       <div className="mx-auto w-full max-w-6xl px-4 pb-8 pt-12 sm:px-6 min-[900px]:pt-16">
         <Reveal>
           <div className="flex flex-col items-center gap-3 text-center lg:flex-row lg:gap-9 lg:text-left">
