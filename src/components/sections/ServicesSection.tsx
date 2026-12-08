@@ -96,10 +96,12 @@ const GAP = 18;
 function SvcCard({
   svc,
   clone = false,
+  width,
   onCardClick,
 }: {
   svc: (typeof SERVICES)[number];
   clone?: boolean;
+  width: number;
   onCardClick?: () => void;
 }) {
   const href = `https://wa.me/${waNumber}?text=${encodeURIComponent(
@@ -115,7 +117,8 @@ function SvcCard({
       aria-hidden={clone || undefined}
       onPointerMove={spot}
       onClick={onCardClick}
-      className="spot-card glass-panel relative flex flex-[0_0_calc((100%-18px)/1.5)] cursor-pointer flex-col overflow-hidden rounded-[24px] p-[clamp(24px,2.4vw,34px)] transition-transform duration-300 hover:-translate-y-[5px] max-[1024px]:flex-[0_0_calc((100%-18px)/2)] max-[600px]:flex-[0_0_100%] max-[600px]:p-[30px]"
+      style={{ width: width || undefined }}
+      className="spot-card glass-panel relative flex flex-none cursor-pointer flex-col overflow-hidden rounded-[24px] p-[clamp(24px,2.4vw,34px)] transition-transform duration-300 hover:-translate-y-[5px] max-[600px]:p-[30px]"
     >
       <span className="relative flex h-[52px] w-[52px] flex-none items-center justify-center rounded-[15px] border border-[rgba(91,147,255,0.32)] bg-[rgba(46,107,255,0.14)] text-[#5b93ff]">
         {svc.icon}
@@ -152,9 +155,15 @@ export default function ServicesSection() {
   const normTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [stepPx, setStepPx] = useState(0);
+  const [cardW, setCardW] = useState(0);
   const measureStep = useCallback(() => {
-    const card = trackRef.current?.querySelector<HTMLElement>("article");
-    setStepPx(card ? card.offsetWidth + GAP : 0);
+    const stage = stageRef.current;
+    if (!stage) return;
+    const W = stage.clientWidth;
+    if (!W) return;
+    const w = W <= 600 ? W : W <= 1024 ? (W - GAP) / 2 : (W - GAP) / 1.5;
+    setCardW(w);
+    setStepPx(w + GAP);
   }, []);
   const step = useCallback(() => stepPx, [stepPx]);
   const logical = (((domIdx - N) % N) + N) % N;
@@ -281,6 +290,7 @@ export default function ServicesSection() {
                     <SvcCard
                       key={`${set}-${svc.title}`}
                       svc={svc}
+                      width={cardW}
                       clone={set !== 1}
                       onCardClick={() => {
                         if (drag.current?.moved) return;

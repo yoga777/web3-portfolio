@@ -277,14 +277,17 @@ function PgCard({
   onOpen,
   onPreview,
   className = "",
+  style,
 }: {
   p: Project;
   onOpen: (p: Project) => void;
   onPreview: (v: { src: string; title: string }) => void;
   className?: string;
+  style?: React.CSSProperties;
 }) {
   return (
     <article
+      style={style}
       className={`pg-card glass-panel flex flex-col overflow-hidden rounded-[28px] p-[clamp(22px,2.2vw,32px)] ${className}`}
     >
       <div
@@ -411,7 +414,8 @@ function PgCarousel({
               p={p}
               onOpen={onOpen}
               onPreview={onPreview}
-              className="flex-[0_0_100%] min-[601px]:flex-[0_0_calc((100%-22px)/2)]"
+              className="flex-none"
+              style={{ width: perView === 1 ? stageW || undefined : stageW ? (stageW - 22) / 2 : undefined }}
             />
           ))}
         </div>
