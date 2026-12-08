@@ -225,7 +225,7 @@ export default function ServicesSection() {
 
   return (
     <section id="layanan" className="border-t border-zinc-200 dark:border-[rgba(160,180,255,0.10)]">
-      <div className="mx-auto w-[min(1440px,100%-48px)] py-10 min-[900px]:py-16">
+      <div className="mx-auto w-[min(1440px,100%-48px)] pb-[10px] pt-[48px]">
         <div className="flex flex-col lg:grid lg:grid-cols-[2fr_3fr] lg:grid-rows-[auto_1fr] lg:gap-x-[clamp(32px,4vw,64px)]">
           <Reveal className="lg:col-start-1 lg:row-start-1">
             <div data-decode-head>
@@ -235,7 +235,7 @@ export default function ServicesSection() {
               >
                 Service I Offer
               </h2>
-              <p data-decode className="mt-5 max-w-md leading-relaxed text-zinc-600 dark:text-zinc-400">
+              <p data-decode className="mt-[18px] max-w-[46ch] text-[16.5px] leading-[1.65] text-zinc-600 dark:text-zinc-400">
                 Choose the services that best fit your needs. For custom package services, feel free
                 to contact me through the WhatsApp&nbsp;button.
               </p>

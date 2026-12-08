@@ -92,10 +92,10 @@ export default function GuestbookSection() {
 
         <Reveal>
           <div data-decode-head className="text-center">
-            <h2 data-decode className="text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">
+            <h2 data-decode className="text-[clamp(44px,7.4vw,118px)] font-bold uppercase leading-[1.02] tracking-[-0.01em] text-[#2e6bff]">
               Let&apos;s Connect
             </h2>
-            <p data-decode className="mx-auto mt-4 max-w-2xl leading-relaxed text-zinc-600 dark:text-zinc-400">
+            <p data-decode className="mx-auto mt-[24px] max-w-[880px] text-[clamp(15px,1.3vw,16.5px)] leading-[1.6] text-zinc-600 dark:text-zinc-400">
               I&apos;m exploring Web3 by bringing an on-chain guestbook to this portfolio. Leave a
               message through my smart contract on Base Sepolia, or send a little ETH tip to show
               your support!

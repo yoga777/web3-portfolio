@@ -145,7 +145,10 @@ section {
   text-transform: uppercase;
   white-space: nowrap;
   transform-origin: 0 0;
-  will-change: transform;
+  /* TANPA will-change: lapisan yang dipromosikan diraster sekali di
+     ukuran layout (27px) lalu diperbesar kompositor — nama raksasa
+     jadi buram. Tanpa will-change, teks diraster ulang mengikuti
+     skala dan tetap tajam seperti referensi. */
   background: linear-gradient(180deg, #8dbcff 0%, #4d86ff 38%, #2e6bff 62%, #173a9e 100%);
   -webkit-background-clip: text;
   background-clip: text;
