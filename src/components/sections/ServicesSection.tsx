@@ -1,10 +1,13 @@
+"use client";
+
+import { useRef, useState } from "react";
 import { profile } from "@/data/portfolio";
 import { Reveal } from "@/components/ui/reveal";
 
 // Section Services mengikuti desain referensi "YogaLab Portfolio":
-// grid kartu statis berisi 6 layanan (teks Inggris dari referensi),
-// menggantikan section orbit sebelumnya. CTA tiap kartu membuka WhatsApp
-// dengan pesan otomatis sesuai layanan — nomor ASLI pemilik portofolio.
+// kolom kiri berisi judul + kontrol, kolom kanan carousel kartu layanan
+// yang bisa digeser. CTA tiap kartu membuka WhatsApp (nomor asli pemilik)
+// dengan pesan otomatis sesuai layanan.
 const waNumber = profile.phone.replace(/\D/g, "").replace(/^0/, "62");
 
 const SERVICES: { title: string; desc: string; icon: React.ReactNode }[] = [
@@ -80,48 +83,102 @@ const SERVICES: { title: string; desc: string; icon: React.ReactNode }[] = [
 ];
 
 export default function ServicesSection() {
+  const trackRef = useRef<HTMLDivElement>(null);
+  const [index, setIndex] = useState(0);
+
+  const cardStep = () => {
+    const el = trackRef.current;
+    if (!el) return 0;
+    const card = el.querySelector<HTMLElement>("article");
+    return card ? card.offsetWidth + 18 : el.clientWidth;
+  };
+
+  const go = (dir: number) => {
+    const el = trackRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir * cardStep(), behavior: "smooth" });
+  };
+
+  const onScroll = () => {
+    const el = trackRef.current;
+    if (!el) return;
+    const step = cardStep();
+    if (step > 0) setIndex(Math.min(SERVICES.length - 1, Math.round(el.scrollLeft / step)));
+  };
+
   return (
     <section id="layanan" className="border-t border-zinc-200 dark:border-[rgba(160,180,255,0.10)]">
-      <div className="mx-auto w-full max-w-6xl px-4 py-10 sm:px-6 min-[900px]:py-16">
+      <div className="mx-auto grid w-full max-w-6xl gap-10 px-4 py-10 sm:px-6 min-[900px]:py-16 lg:grid-cols-[2fr_3fr] lg:gap-14">
         <Reveal>
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <h2 className="text-3xl font-bold uppercase tracking-tight sm:text-4xl">Service I Offer</h2>
-            <p className="max-w-sm text-sm text-zinc-600 dark:text-zinc-400">
+          <div className="flex h-full flex-col items-center text-center lg:items-start lg:text-left">
+            <h2 className="text-[clamp(2.75rem,6.4vw,6rem)] font-bold uppercase leading-[1.02] tracking-tight">
+              Service I Offer
+            </h2>
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-[15px]">
               Choose the services that best fit your needs. For custom package services, feel free
               to contact me through the WhatsApp button.
             </p>
+            <div className="mt-8 flex items-center gap-4">
+              <button
+                type="button"
+                onClick={() => go(-1)}
+                aria-label="Layanan sebelumnya"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-300 text-zinc-600 transition-colors hover:bg-zinc-100 dark:border-[rgba(160,180,255,0.25)] dark:text-zinc-300 dark:hover:bg-[#0d1428]"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
+                  <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+              <span className="font-mono text-sm text-zinc-500 dark:text-zinc-400">
+                {index + 1} / {SERVICES.length}
+              </span>
+              <button
+                type="button"
+                onClick={() => go(1)}
+                aria-label="Layanan berikutnya"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-300 text-zinc-600 transition-colors hover:bg-zinc-100 dark:border-[rgba(160,180,255,0.25)] dark:text-zinc-300 dark:hover:bg-[#0d1428]"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
+                  <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
           </div>
-          <span aria-hidden className="mt-5 block h-px w-full bg-zinc-200 dark:bg-[rgba(160,180,255,0.14)]" />
         </Reveal>
 
-        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SERVICES.map((s, i) => (
-            <Reveal key={s.title} delay={i * 0.05}>
-              <article className="flex h-full flex-col rounded-3xl border border-zinc-200 bg-white p-6 shadow-sm dark:border-[rgba(160,180,255,0.14)] dark:bg-[#0d1428]">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.7"
-                  className="h-8 w-8 text-[#2e6bff]"
-                  aria-hidden="true"
-                >
-                  {s.icon}
-                </svg>
-                <h3 className="mt-4 text-lg font-semibold leading-snug">{s.title}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-                  {s.desc}
-                </p>
-                <a
-                  href={`https://wa.me/${waNumber}?text=${encodeURIComponent(`Halo Yuga, saya tertarik dengan layanan ${s.title}.`)}`}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2e6bff] hover:underline"
-                >
-                  Start Project →
-                </a>
-              </article>
-            </Reveal>
+        <div
+          ref={trackRef}
+          onScroll={onScroll}
+          className="flex snap-x snap-mandatory gap-[18px] overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        >
+          {SERVICES.map((s) => (
+            <article
+              key={s.title}
+              className="flex w-[86%] shrink-0 snap-start flex-col rounded-[24px] border border-zinc-200 bg-white p-7 shadow-sm sm:w-[64%] sm:p-8 lg:w-[76%] dark:border-[rgba(160,180,255,0.14)] dark:bg-[#0d1428]"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                className="h-9 w-9 text-[#2e6bff]"
+                aria-hidden="true"
+              >
+                {s.icon}
+              </svg>
+              <h3 className="mt-5 text-xl font-semibold leading-snug sm:text-2xl">{s.title}</h3>
+              <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-[15px]">
+                {s.desc}
+              </p>
+              <a
+                href={`https://wa.me/${waNumber}?text=${encodeURIComponent(`Halo Yuga, saya tertarik dengan layanan ${s.title}.`)}`}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2e6bff] hover:underline"
+              >
+                Start Project →
+              </a>
+            </article>
           ))}
         </div>
       </div>

@@ -3,37 +3,28 @@
 import { motion } from "framer-motion";
 import { profile } from "@/data/portfolio";
 
-// Hero mengikuti desain referensi "YogaLab Portfolio": judul display raksasa
-// di tengah (Space Grotesk), tagline reviewer, dan dua tombol pill.
+// Hero mengikuti desain referensi "YogaLab Portfolio": judul display
+// uppercase tiga baris di tengah, glow biru dari bawah, tagline reviewer,
+// dan dua tombol pill.
 export function HeroSection() {
   return (
     <section className="relative overflow-hidden">
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_0%,rgba(37,99,235,0.10),transparent)] dark:bg-[radial-gradient(60%_50%_at_50%_0%,rgba(37,99,235,0.12),transparent)]" />
+      {/* Glow biru besar dari bawah hero, seperti bidang cahaya di referensi. */}
       <div
         aria-hidden
-        className="pointer-events-none absolute -top-24 left-[6%] h-72 w-72 rounded-full bg-blue-500/15 blur-3xl dark:bg-blue-500/20"
+        className="pointer-events-none absolute bottom-0 left-1/2 h-[420px] w-[900px] max-w-none -translate-x-1/2 translate-y-1/2 rounded-[100%] bg-[radial-gradient(closest-side,rgba(37,94,222,0.5),rgba(24,66,172,0.25),transparent)] blur-2xl dark:bg-[radial-gradient(closest-side,rgba(37,94,222,0.65),rgba(24,66,172,0.3),transparent)]"
       />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute right-[4%] top-24 h-80 w-80 rounded-full bg-sky-400/10 blur-3xl dark:bg-sky-400/15"
-      />
-      <div className="relative mx-auto flex w-full max-w-6xl flex-col items-center px-4 py-20 text-center sm:px-6 md:py-28">
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="font-mono text-xs uppercase tracking-[0.3em] text-zinc-500 dark:text-zinc-400"
-        >
-          {profile.name} — {profile.role}
-        </motion.p>
-
+      <div className="relative mx-auto flex min-h-[88svh] w-full max-w-6xl flex-col items-center justify-center px-4 py-20 text-center sm:px-6">
         <motion.h1
-          initial={{ opacity: 0, y: 22 }}
+          initial={{ opacity: 0, y: 26 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.08 }}
-          className="mt-6 text-[clamp(2.7rem,8vw,6.2rem)] font-bold leading-[1.04] tracking-tight"
+          transition={{ duration: 0.65 }}
+          className="text-[clamp(2.9rem,7.2vw,6.5rem)] font-bold uppercase leading-[1.02] tracking-tight"
         >
-          Built for <span className="text-[#2e6bff]">complexity,</span>
+          Built for
+          <br />
+          <span className="text-[#2e6bff]">complexity,</span>
           <br />
           driven by impact
         </motion.h1>
@@ -50,7 +41,7 @@ export function HeroSection() {
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.26 }}
+          transition={{ duration: 0.5, delay: 0.28 }}
           className="mt-9 flex flex-wrap items-center justify-center gap-3.5"
         >
           <a
@@ -70,8 +61,8 @@ export function HeroSection() {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.36 }}
-          className="mt-10 flex flex-wrap items-center justify-center gap-4 text-sm text-zinc-600 dark:text-zinc-400"
+          transition={{ duration: 0.5, delay: 0.4 }}
+          className="mt-12 flex flex-wrap items-center justify-center gap-4 text-sm text-zinc-600 dark:text-zinc-400"
         >
           <span>📍 {profile.location}</span>
           {profile.socials.linkedin && (

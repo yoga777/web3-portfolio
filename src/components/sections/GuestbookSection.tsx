@@ -84,27 +84,21 @@ export default function GuestbookSection() {
 
   return (
     <section id="guestbook" className="border-t border-zinc-200 bg-zinc-50 dark:border-zinc-900 dark:bg-[#060a15]">
-      <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-6 sm:px-6 min-[900px]:pb-16 min-[900px]:pt-8">
+      <div className="mx-auto w-full max-w-6xl px-4 pb-10 pt-10 sm:px-6 min-[900px]:pb-16 min-[900px]:pt-16">
         <Reveal>
-          <h2 className="text-3xl font-bold uppercase tracking-tight sm:text-4xl">Let&apos;s Connect</h2>
-          <p className="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
-            I&apos;m exploring Web3 by bringing an on-chain guestbook to this portfolio. Leave a
-            message through my smart contract on Base Sepolia, or send a little ETH tip to
-            support my work — a &quot;Buy Me a Coffee&quot;, on-chain.
-          </p>
-          <motion.span
-            aria-hidden
-            className="mt-4 block h-1 w-14 origin-left rounded-full bg-[#2e6bff]"
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-          />
+          <div className="text-center">
+            <h2 className="text-[clamp(2.75rem,6.4vw,6rem)] font-bold uppercase leading-[1.02] tracking-tight">Let&apos;s Connect</h2>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-[15px]">
+              I&apos;m exploring Web3 by bringing an on-chain guestbook to this portfolio. Leave a
+              message through my smart contract on Base Sepolia, or send a little ETH tip to
+              support my work — a &quot;Buy Me a Coffee&quot;, on-chain.
+            </p>
+          </div>
         </Reveal>
 
         {!isContractDeployed ? (
           <Reveal delay={0.08} className="mt-10">
-          <div className="rounded-2xl border border-dashed border-zinc-300 bg-white p-8 text-center dark:border-zinc-700 dark:bg-[#0d1428]/40">
+          <div className="mx-auto max-w-3xl rounded-[28px] border border-dashed border-zinc-300 bg-white p-8 text-center dark:border-[rgba(160,180,255,0.25)] dark:bg-[#0d1428] sm:p-10">
             <p className="text-base font-medium">Smart contract belum di-deploy</p>
             <p className="mx-auto mt-2 max-w-xl text-sm text-zinc-600 dark:text-zinc-400">
               Guestbook on-chain aktif setelah kontrak PortfolioRegistry di-deploy ke
