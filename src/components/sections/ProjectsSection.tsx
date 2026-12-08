@@ -3,9 +3,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { projects, type Project } from "@/data/portfolio";
 import { resolveIpfsUrl, ipfsImgFallback } from "@/lib/ipfs";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Modal } from "@/components/ui/modal";
 import { Reveal } from "@/components/ui/reveal";
 
 function CoverImg({ project, className }: { project: Project; className: string }) {
@@ -193,7 +190,12 @@ function Catalogue({
               key={p.id}
               data-show-card
               onClick={() => onCardClick(i, off)}
-              className="glass-panel absolute left-1/2 top-1/2 flex w-full flex-col rounded-[24px] p-[14px]"
+              onPointerMove={(e) => {
+                const r = e.currentTarget.getBoundingClientRect();
+                e.currentTarget.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
+                e.currentTarget.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+              }}
+              className="spot-card glass-panel absolute left-1/2 top-1/2 flex w-full flex-col overflow-hidden rounded-[24px] p-[14px]"
               style={{
                 width: cw,
                 transform: `translate(-50%,-50%) translateX(${off * step + dragDx}px)`,
@@ -270,6 +272,179 @@ function Catalogue({
   );
 }
 
+function PgCard({
+  p,
+  onOpen,
+  onPreview,
+  className = "",
+}: {
+  p: Project;
+  onOpen: (p: Project) => void;
+  onPreview: (v: { src: string; title: string }) => void;
+  className?: string;
+}) {
+  return (
+    <article
+      className={`pg-card glass-panel flex flex-col overflow-hidden rounded-[28px] p-[clamp(22px,2.2vw,32px)] ${className}`}
+    >
+      <div
+        className="aspect-[16/9] w-full flex-none cursor-zoom-in overflow-hidden rounded-[18px]"
+        onClick={() => p.thumbnail && onPreview({ src: p.thumbnail, title: p.title })}
+      >
+        <CoverImg project={p} className="h-full w-full" />
+      </div>
+      <div className="flex flex-1 flex-col pt-5">
+        <h3 className="text-[clamp(21px,1.7vw,26px)] font-bold leading-snug">{p.title}</h3>
+        <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+          {p.description}
+        </p>
+        <div className="mt-auto flex flex-wrap gap-1.5 pt-[18px]">
+          {p.techStack.map((t) => (
+            <span
+              key={t}
+              className="rounded-full border border-zinc-900/15 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:border-[rgba(160,180,255,0.18)] dark:text-zinc-400"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+        <button
+          type="button"
+          onClick={() => onOpen(p)}
+          className="mt-[34px] inline-flex min-h-[40px] w-full items-center justify-center rounded-full bg-[#2e6bff] px-5 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#1f4fd6]"
+        >
+          View Details
+        </button>
+      </div>
+    </article>
+  );
+}
+
+// Carousel Playground untuk HP & tablet (≤1024px), menggantikan deck
+// yang hanya berjalan di desktop — pola referensi: HP satu kartu penuh
+// per slide ("n / 4"), tablet dua kartu per slide ("n / 2"), digerakkan
+// tombol Prev/Next, seret, atau panah keyboard, berputar tanpa ujung.
+function PgCarousel({
+  items,
+  onOpen,
+  onPreview,
+}: {
+  items: Project[];
+  onOpen: (p: Project) => void;
+  onPreview: (v: { src: string; title: string }) => void;
+}) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [perView, setPerView] = useState(1);
+  const [stageW, setStageW] = useState(0);
+  const [pos, setPos] = useState(0);
+  const [dragDx, setDragDx] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const drag = useRef<{ startX: number; moved: boolean } | null>(null);
+  const slides = Math.max(1, Math.ceil(items.length / perView));
+
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 600px)");
+    const apply = () => setPerView(mq.matches ? 1 : 2);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+  useEffect(() => {
+    const el = stageRef.current;
+    if (!el) return;
+    const measure = () => setStageW(el.clientWidth);
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+  useEffect(() => {
+    setPos((p) => Math.min(p, slides - 1));
+  }, [slides]);
+
+  const go = (d: number) => setPos((p) => (((p + d) % slides) + slides) % slides);
+  const onPointerDown = (e: React.PointerEvent) => {
+    drag.current = { startX: e.clientX, moved: false };
+    setDragging(true);
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (!drag.current) return;
+    const dx = e.clientX - drag.current.startX;
+    if (Math.abs(dx) > 6) drag.current.moved = true;
+    setDragDx(dx);
+  };
+  const endDrag = () => {
+    if (drag.current && Math.abs(dragDx) > 50) go(dragDx < 0 ? 1 : -1);
+    drag.current = null;
+    setDragging(false);
+    setDragDx(0);
+  };
+
+  return (
+    <div className="relative z-[1] min-[1025px]:hidden">
+      <div
+        ref={stageRef}
+        role="region"
+        aria-label="Carousel playground"
+        tabIndex={0}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") go(1);
+          if (e.key === "ArrowLeft") go(-1);
+        }}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={endDrag}
+        onPointerCancel={endDrag}
+        onPointerLeave={endDrag}
+        className="touch-pan-y select-none overflow-hidden outline-none"
+        style={{ cursor: dragging ? "grabbing" : "grab" }}
+      >
+        <div
+          className="flex gap-[22px] will-change-transform"
+          style={{
+            transform: `translateX(${(-pos * (stageW + 22) + dragDx).toFixed(1)}px)`,
+            transition: dragging ? "none" : "transform .65s cubic-bezier(.22,.8,.3,1)",
+          }}
+        >
+          {items.map((p) => (
+            <PgCard
+              key={p.id}
+              p={p}
+              onOpen={onOpen}
+              onPreview={onPreview}
+              className="flex-[0_0_100%] min-[601px]:flex-[0_0_calc((100%-22px)/2)]"
+            />
+          ))}
+        </div>
+      </div>
+      <div className="mt-4 flex items-center justify-center gap-[14px]">
+        <button
+          type="button"
+          onClick={() => go(-1)}
+          aria-label="Slide sebelumnya"
+          className="flex h-[52px] w-[52px] flex-none items-center justify-center rounded-full border border-white bg-white text-[#0a1122] transition-all hover:bg-[#dde8ff] active:scale-95"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+        <span className="min-w-[54px] text-center font-display text-[15px] font-semibold tracking-[0.06em] text-zinc-500 dark:text-zinc-400">
+          {pos + 1} / {slides}
+        </span>
+        <button
+          type="button"
+          onClick={() => go(1)}
+          aria-label="Slide berikutnya"
+          className="flex h-[52px] w-[52px] flex-none items-center justify-center rounded-full border border-[#2e6bff] bg-[#2e6bff] text-white transition-all hover:bg-[#1f4fd6] active:scale-95"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-5 w-5" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  );
+}
+
 export default function ProjectsSection({
   group = "office",
   sectionId = "projects",
@@ -283,6 +458,15 @@ export default function ProjectsSection({
 }) {
   const [selected, setSelected] = useState<Project | null>(null);
   const [preview, setPreview] = useState<{ src: string; title: string } | null>(null);
+
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [selected]);
 
   useEffect(() => {
     if (!preview) return;
@@ -433,26 +617,27 @@ export default function ProjectsSection({
             /* Header Recent Project persis referensi: satu baris —
                judul, garis 2px yang memanjang, desc satu baris di kanan.
                Di HP berubah jadi kolom terpusat. */
-            <div className="flex flex-col items-center gap-3 text-center lg:flex-row lg:gap-9 lg:text-left">
-              <h2 className="flex-none text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">
+            <div data-decode-head className="flex flex-col items-center gap-3 text-center lg:flex-row lg:gap-9 lg:text-left">
+              <h2 data-decode className="flex-none text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">
                 {title}
               </h2>
               <span
+                data-rule
                 aria-hidden
                 className="block h-[2px] w-[72px] rounded bg-zinc-900 dark:bg-white lg:w-auto lg:flex-1"
               />
-              <p className="flex-none text-[clamp(14.4px,1.35vw,17.1px)] text-zinc-600 dark:text-zinc-400 lg:whitespace-nowrap">
+              <p data-decode className="flex-none text-[clamp(14.4px,1.35vw,17.1px)] text-zinc-600 dark:text-zinc-400 lg:whitespace-nowrap">
                 {blurb}
               </p>
             </div>
           ) : (
             /* Header Playground persis referensi: kolom terpusat,
                judul di atas, desc di bawahnya, tanpa garis. */
-            <div className="flex flex-col items-center gap-[14px] text-center">
-              <h2 className="text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">
+            <div data-decode-head className="flex flex-col items-center gap-[14px] text-center">
+              <h2 data-decode className="text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">
                 {title}
               </h2>
-              <p className="max-w-xl text-[clamp(14.4px,1.35vw,17.1px)] text-zinc-600 dark:text-zinc-400">
+              <p data-decode className="max-w-xl text-[clamp(14.4px,1.35vw,17.1px)] text-zinc-600 dark:text-zinc-400">
                 {blurb}
               </p>
             </div>
@@ -467,96 +652,103 @@ export default function ProjectsSection({
              tengah stack, lalu mekar ke grid (driver di atas). */
           <div className="relative mt-10">
             <div ref={glowRef} aria-hidden className="play-glow" />
-            <div ref={stackRef} className="relative z-[1] grid gap-[22px] sm:grid-cols-2">
+            <div ref={stackRef} className="relative z-[1] grid gap-[22px] max-[1024px]:hidden sm:grid-cols-2">
             {groupProjects.map((p) => (
-              <article
-                key={p.id}
-                className="pg-card glass-panel flex flex-col overflow-hidden rounded-[28px] p-[clamp(22px,2.2vw,32px)]"
-              >
-                <div
-                  className="aspect-[16/9] w-full flex-none cursor-zoom-in overflow-hidden rounded-[18px]"
-                  onClick={() => p.thumbnail && setPreview({ src: p.thumbnail, title: p.title })}
-                >
-                  <CoverImg project={p} className="h-full w-full" />
-                </div>
-                <div className="flex flex-1 flex-col pt-5">
-                  <h3 className="text-[clamp(21px,1.7vw,26px)] font-bold leading-snug">{p.title}</h3>
-                  <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-                    {p.description}
-                  </p>
-                  <div className="mt-auto flex flex-wrap gap-1.5 pt-[18px]">
-                    {p.techStack.map((t) => (
-                      <span
-                        key={t}
-                        className="rounded-full border border-zinc-900/15 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:border-[rgba(160,180,255,0.18)] dark:text-zinc-400"
-                      >
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setSelected(p)}
-                    className="mt-[34px] inline-flex min-h-[40px] w-full items-center justify-center rounded-full bg-[#2e6bff] px-5 text-[14.5px] font-semibold text-white transition-colors hover:bg-[#1f4fd6]"
-                  >
-                    View Details
-                  </button>
-                </div>
-              </article>
+              <PgCard key={p.id} p={p} onOpen={setSelected} onPreview={setPreview} />
             ))}
             </div>
+            <PgCarousel items={groupProjects} onOpen={setSelected} onPreview={setPreview} />
           </div>
         )}
       </div>
 
-      <Modal open={selected !== null} onClose={() => setSelected(null)} title={selected?.title ?? ""}>
-        {selected && (
-          <div className="flex flex-col gap-5 text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
-            <p>{selected.description}</p>
+      {selected && (
+        <div
+          className="fixed inset-0 z-[90] flex items-center justify-center p-5"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selected.title}
+        >
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[rgba(2,5,12,0.72)] backdrop-blur-[6px]"
+            onClick={() => setSelected(null)}
+          />
+          <div className="relative max-h-[calc(100svh-40px)] w-[min(560px,100%)] overflow-auto rounded-[24px] border border-zinc-200 bg-white p-[18px] shadow-2xl dark:border-[rgba(160,180,255,0.14)] dark:bg-[#0a0f1e]">
+            <figure className="relative aspect-[16/9] overflow-hidden rounded-[14px] bg-[#0a1122]">
+              <CoverImg project={selected} className="h-full w-full" />
+              <button
+                type="button"
+                aria-label="Tutup detail"
+                onClick={() => setSelected(null)}
+                className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[rgba(6,10,20,0.72)] text-[15px] text-white transition-colors hover:bg-[rgba(6,10,20,0.94)]"
+              >
+                ✕
+              </button>
+            </figure>
+            <h3 className="mt-5 text-[clamp(24px,3vw,32px)] font-bold leading-[1.15] tracking-tight">
+              {selected.title}
+            </h3>
+            <p className="mt-[10px] text-[15.5px] leading-[1.65] text-zinc-600 dark:text-zinc-400">
+              {selected.description}
+            </p>
             {selected.caseStudy && (
-              <>
+              <div className="mt-5 flex flex-col gap-4 text-sm leading-relaxed">
                 <div>
-                  <h4 className="mb-1 font-semibold text-zinc-950 dark:text-white">Overview</h4>
+                  <h4 className="mb-1 font-semibold">Overview</h4>
                   <p className="text-zinc-600 dark:text-zinc-400">{selected.caseStudy.overview}</p>
                 </div>
                 <div>
-                  <h4 className="mb-1 font-semibold text-zinc-950 dark:text-white">Problem</h4>
+                  <h4 className="mb-1 font-semibold">Problem</h4>
                   <p className="text-zinc-600 dark:text-zinc-400">{selected.caseStudy.problem}</p>
                 </div>
                 <div>
-                  <h4 className="mb-1 font-semibold text-zinc-950 dark:text-white">Yang Saya Kerjakan</h4>
+                  <h4 className="mb-1 font-semibold">Yang Saya Kerjakan</h4>
                   <p className="text-zinc-600 dark:text-zinc-400">{selected.caseStudy.role}</p>
                 </div>
                 <div>
-                  <h4 className="mb-1 font-semibold text-zinc-950 dark:text-white">Hasil</h4>
+                  <h4 className="mb-1 font-semibold">Hasil</h4>
                   <p className="text-zinc-600 dark:text-zinc-400">{selected.caseStudy.solution}</p>
                 </div>
-              </>
+              </div>
             )}
-            <div className="flex flex-wrap gap-1.5">
+            <div className="flex flex-wrap gap-1.5 pt-4">
               {selected.techStack.map((t) => (
-                <Badge key={t} variant="outline">
+                <span
+                  key={t}
+                  className="rounded-full border border-zinc-900/15 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:border-[rgba(160,180,255,0.18)] dark:text-zinc-400"
+                >
                   {t}
-                </Badge>
+                </span>
               ))}
             </div>
-            <div className="flex flex-wrap gap-2">
-              {selected.liveUrl && (
-                <a href={selected.liveUrl} target="_blank" rel="noreferrer">
-                  <Button size="sm">Live Demo ↗</Button>
-                </a>
-              )}
-              {selected.githubUrl && (
-                <a href={selected.githubUrl} target="_blank" rel="noreferrer">
-                  <Button size="sm" variant="secondary">
+            {(selected.liveUrl || selected.githubUrl) && (
+              <div className="mt-[22px] flex flex-wrap items-center gap-3">
+                {selected.liveUrl && (
+                  <a
+                    href={selected.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-[40px] items-center rounded-full bg-[#2e6bff] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#1f4fd6]"
+                  >
+                    Live Demo ↗
+                  </a>
+                )}
+                {selected.githubUrl && (
+                  <a
+                    href={selected.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-[40px] items-center rounded-full border border-zinc-900/15 px-5 text-sm font-semibold transition-colors hover:bg-[rgba(120,150,255,0.12)] dark:border-[rgba(160,180,255,0.2)]"
+                  >
                     GitHub ↗
-                  </Button>
-                </a>
-              )}
-            </div>
+                  </a>
+                )}
+              </div>
+            )}
           </div>
-        )}
-      </Modal>
+        </div>
+      )}
 
       {preview && (
         <div

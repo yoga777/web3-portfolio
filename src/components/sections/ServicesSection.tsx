@@ -1,185 +1,329 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { profile } from "@/data/portfolio";
 import { Reveal } from "@/components/ui/reveal";
 
-// Section Services mengikuti desain referensi "YogaLab Portfolio":
-// kolom kiri berisi judul + kontrol, kolom kanan carousel kartu layanan
-// yang bisa digeser. CTA tiap kartu membuka WhatsApp (nomor asli pemilik)
+// Section Services persis referensi "YogaLab Portfolio": grid dua kolom
+// (2fr/3fr) — kiri judul + desc + kontrol (Prev putih / penghitung /
+// Next biru, panah panjang), kanan carousel kartu kaca yang menampilkan
+// 1,5 kartu (2 di tablet, 1 di HP) dan berputar TANPA UJUNG lewat set
+// kloning di kedua sisi, digerakkan tombol, seret, klik kartu, atau
+// tombol panah. CTA tiap kartu membuka WhatsApp (nomor asli pemilik)
 // dengan pesan otomatis sesuai layanan.
 const waNumber = profile.phone.replace(/\D/g, "").replace(/^0/, "62");
+
+const ICON_PROPS = {
+  width: 26,
+  height: 26,
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 1.8,
+  strokeLinecap: "round",
+  strokeLinejoin: "round",
+} as const;
 
 const SERVICES: { title: string; desc: string; icon: React.ReactNode }[] = [
   {
     title: "Full Stack Web Development",
     desc: "From frontend to backend, I build complete web applications tailored to your needs. Whether it's a business platform, internal tool, or even a custom web app.",
     icon: (
-      <>
-        <rect x="3" y="4.5" width="18" height="12.5" rx="2" />
-        <path d="M12 20.5v-3.5M8.5 20.5h7" strokeLinecap="round" />
-        <path d="M10.2 8.3l4.3 2.7-4.3 2.7z" strokeLinejoin="round" />
-      </>
+      <svg {...ICON_PROPS}>
+        <path d="M8.5 7 3.5 12l5 5M15.5 7l5 5-5 5M13.4 4.5l-2.8 15" />
+      </svg>
     ),
   },
   {
     title: "Mobile App Development",
     desc: "I build Android and Flutter apps designed for everyday use, from field operations and sales activities to employee management and internal workflows.",
     icon: (
-      <>
-        <rect x="7" y="3" width="10" height="18" rx="2" />
-        <path d="M10.8 17.8h2.4" strokeLinecap="round" />
-      </>
+      <svg {...ICON_PROPS}>
+        <rect x="7" y="2.8" width="10" height="18.4" rx="2.4" />
+        <path d="M10.8 18.4h2.4" />
+      </svg>
     ),
   },
   {
     title: "Database & API Development",
     desc: "I work with databases and APIs to keep your applications connected and running smoothly, from structuring data to integrating third-party services.",
     icon: (
-      <>
-        <ellipse cx="12" cy="5.6" rx="7" ry="2.7" />
-        <path d="M5 5.6v12.8c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V5.6" />
-        <path d="M5 12c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7" />
-      </>
+      <svg {...ICON_PROPS}>
+        <ellipse cx="12" cy="5.4" rx="7.2" ry="2.9" />
+        <path d="M4.8 5.4v13.2c0 1.6 3.2 2.9 7.2 2.9s7.2-1.3 7.2-2.9V5.4" />
+        <path d="M4.8 12c0 1.6 3.2 2.9 7.2 2.9s7.2-1.3 7.2-2.9" />
+      </svg>
     ),
   },
   {
     title: "Payment Gateway Integration",
     desc: "Need to accept online payments? I can integrate payment gateways like Midtrans and set up automated processes to handle transactions and service activation.",
     icon: (
-      <>
-        <rect x="3" y="6" width="18" height="13" rx="2.5" />
-        <path d="M3 10h18" />
-        <path d="M16.5 15h.01" strokeLinecap="round" strokeWidth="2.2" />
-      </>
+      <svg {...ICON_PROPS}>
+        <rect x="2.8" y="5.4" width="18.4" height="13.2" rx="2.4" />
+        <path d="M2.8 10h18.4" />
+        <path d="M6.4 15h4" />
+      </svg>
     ),
   },
   {
     title: "Automation & AI Integration",
     desc: "I help automate repetitive tasks using scripts, AI, and custom workflows, so you can spend less time on manual work and more time getting things done.",
     icon: (
-      <>
-        <rect x="7" y="7" width="10" height="10" rx="1.5" />
-        <path
-          d="M10 7V4M14 7V4M10 20v-3M14 20v-3M7 10H4M7 14H4M20 10h-3M20 14h-3"
-          strokeLinecap="round"
-        />
-      </>
+      <svg {...ICON_PROPS}>
+        <rect x="6" y="6" width="12" height="12" rx="2" />
+        <rect x="9.7" y="9.7" width="4.6" height="4.6" rx="1" />
+        <path d="M9 2.8V6M15 2.8V6M9 18v3.2M15 18v3.2M2.8 9H6M2.8 15H6M18 9h3.2M18 15h3.2" />
+      </svg>
     ),
   },
   {
     title: "Deployment & SEO Optimization",
     desc: "I help get your website online, from deployment and domain setup to basic SEO and Google Search Console, making it easier for people to find your site.",
     icon: (
-      <>
-        <path
-          d="M20 12a8 8 0 1 1-2.34-5.66M20 3.5V8h-4.5"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </>
+      <svg {...ICON_PROPS}>
+        <circle cx="10.8" cy="10.8" r="6.6" />
+        <path d="M15.6 15.6 21 21" />
+        <path d="M8 13.6l1.9-2.4 1.6 1.5 2.6-3.2" />
+      </svg>
     ),
   },
 ];
 
+const N = SERVICES.length;
+const GAP = 18;
+
+function SvcCard({
+  svc,
+  clone = false,
+  onCardClick,
+}: {
+  svc: (typeof SERVICES)[number];
+  clone?: boolean;
+  onCardClick?: () => void;
+}) {
+  const href = `https://wa.me/${waNumber}?text=${encodeURIComponent(
+    `Halo Yuga, saya tertarik dengan layanan ${svc.title}.`,
+  )}`;
+  const spot = (e: React.PointerEvent<HTMLElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--mx", (e.clientX - r.left).toFixed(1) + "px");
+    e.currentTarget.style.setProperty("--my", (e.clientY - r.top).toFixed(1) + "px");
+  };
+  return (
+    <article
+      aria-hidden={clone || undefined}
+      onPointerMove={spot}
+      onClick={onCardClick}
+      className="spot-card glass-panel flex flex-[0_0_calc((100%-18px)/1.5)] cursor-pointer flex-col overflow-hidden rounded-[24px] p-[clamp(24px,2.4vw,34px)] transition-transform duration-300 hover:-translate-y-[5px] max-[1024px]:flex-[0_0_calc((100%-18px)/2)] max-[600px]:flex-[0_0_100%] max-[600px]:p-[30px]"
+    >
+      <span className="relative flex h-[52px] w-[52px] flex-none items-center justify-center rounded-[15px] border border-[rgba(91,147,255,0.32)] bg-[rgba(46,107,255,0.14)] text-[#5b93ff]">
+        {svc.icon}
+      </span>
+      <h3 className="relative mt-5 text-[clamp(19px,1.6vw,22px)] font-bold leading-[1.28] tracking-tight">
+        {svc.title}
+      </h3>
+      <p className="relative mb-6 mt-[10px] text-[15px] leading-[1.62] text-zinc-600 dark:text-zinc-400">
+        {svc.desc}
+      </p>
+      <a
+        href={href}
+        target="_blank"
+        rel="noreferrer"
+        tabIndex={clone ? -1 : undefined}
+        onClick={(e) => e.stopPropagation()}
+        className="group relative mt-auto inline-flex min-h-[40px] items-center gap-2 self-start rounded-full border border-[#2e6bff] bg-[#2e6bff] px-[26px] py-[9px] text-[15px] font-semibold text-white transition-colors hover:bg-[#1f4fd6] max-[600px]:w-full max-[600px]:justify-center max-[600px]:self-stretch"
+      >
+        Start Project
+        <span className="transition-transform duration-200 group-hover:translate-x-[3px]">→</span>
+      </a>
+    </article>
+  );
+}
+
 export default function ServicesSection() {
   const trackRef = useRef<HTMLDivElement>(null);
-  const [index, setIndex] = useState(0);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [domIdx, setDomIdx] = useState(N);
+  const [dragDx, setDragDx] = useState(0);
+  const [dragging, setDragging] = useState(false);
+  const [noAnim, setNoAnim] = useState(false);
+  const drag = useRef<{ startX: number; moved: boolean } | null>(null);
+  const normTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const cardStep = () => {
-    const el = trackRef.current;
-    if (!el) return 0;
-    const card = el.querySelector<HTMLElement>("article");
-    return card ? card.offsetWidth + 18 : el.clientWidth;
+  const [stepPx, setStepPx] = useState(0);
+  const measureStep = useCallback(() => {
+    const card = trackRef.current?.querySelector<HTMLElement>("article");
+    setStepPx(card ? card.offsetWidth + GAP : 0);
+  }, []);
+  const step = useCallback(() => stepPx, [stepPx]);
+  const logical = (((domIdx - N) % N) + N) % N;
+  const stepDelta = () =>
+    window.matchMedia("(min-width: 601px) and (max-width: 1024px)").matches ? 2 : 1;
+
+  const normalize = useCallback(() => {
+    const target = N + (((domIdx - N) % N) + N) % N;
+    if (target === domIdx) return;
+    setNoAnim(true);
+    setDomIdx(target);
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => setNoAnim(false)),
+    );
+  }, [domIdx]);
+
+  const goDelta = (d: number) => {
+    const next = domIdx + d;
+    if (next < 1 || next > N * 3 - 3) {
+      normalize();
+      return;
+    }
+    setDomIdx(next);
+    if (next < N || next >= N * 2) {
+      if (normTimer.current) clearTimeout(normTimer.current);
+      normTimer.current = setTimeout(() => {
+        if (!dragging) normalize();
+      }, 700);
+    }
   };
 
-  const go = (dir: number) => {
-    const el = trackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: dir * cardStep(), behavior: "smooth" });
+  const onPointerDown = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest("a, button")) return;
+    drag.current = { startX: e.clientX, moved: false };
+    setDragging(true);
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    if (!drag.current) return;
+    const dx = e.clientX - drag.current.startX;
+    if (Math.abs(dx) > 6) drag.current.moved = true;
+    setDragDx(dx);
+  };
+  const endDrag = () => {
+    if (!drag.current) return;
+    const st = step();
+    if (st > 0 && Math.abs(dragDx) > 40) {
+      const steps = Math.max(1, Math.round(Math.abs(dragDx) / st)) * stepDelta();
+      goDelta(dragDx < 0 ? steps : -steps);
+    }
+    drag.current = null;
+    setDragging(false);
+    setDragDx(0);
   };
 
-  const onScroll = () => {
-    const el = trackRef.current;
-    if (!el) return;
-    const step = cardStep();
-    if (step > 0) setIndex(Math.min(SERVICES.length - 1, Math.round(el.scrollLeft / step)));
-  };
+  useEffect(() => {
+    measureStep();
+    const t = setTimeout(measureStep, 350);
+    window.addEventListener("resize", measureStep);
+    if (document.fonts?.ready) document.fonts.ready.then(measureStep);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("resize", measureStep);
+    };
+  }, [measureStep]);
+
+  const trackX = -(domIdx * step()) + dragDx;
+  const sets = [0, 1, 2];
 
   return (
     <section id="layanan" className="border-t border-zinc-200 dark:border-[rgba(160,180,255,0.10)]">
-      <div className="mx-auto grid w-[min(1440px,100%-48px)] gap-10 py-10 min-[900px]:py-16 lg:grid-cols-[2fr_3fr] lg:gap-14">
-        <Reveal>
-          <div className="flex h-full flex-col items-center text-center lg:items-start lg:text-left">
-            <h2 className="text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight">
-              Service I Offer
-            </h2>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-[15px]">
-              Choose the services that best fit your needs. For custom package services, feel free
-              to contact me through the WhatsApp button.
-            </p>
-            <div className="mt-8 flex items-center gap-4">
-              <button
-                type="button"
-                onClick={() => go(-1)}
-                aria-label="Layanan sebelumnya"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-300 text-zinc-600 transition-colors hover:bg-zinc-100 dark:border-[rgba(160,180,255,0.25)] dark:text-zinc-300 dark:hover:bg-[#0d1428]"
+      <div className="mx-auto w-[min(1440px,100%-48px)] py-10 min-[900px]:py-16">
+        <div className="flex flex-col lg:grid lg:grid-cols-[2fr_3fr] lg:grid-rows-[auto_1fr] lg:gap-x-[clamp(32px,4vw,64px)]">
+          <Reveal className="lg:col-start-1 lg:row-start-1">
+            <div data-decode-head>
+              <h2
+                data-decode
+                className="text-[clamp(38px,4.6vw,68px)] font-bold uppercase leading-[1.02] tracking-tight"
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
-                  <path d="M15 5l-7 7 7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-              <span className="font-mono text-sm text-zinc-500 dark:text-zinc-400">
-                {index + 1} / {SERVICES.length}
-              </span>
-              <button
-                type="button"
-                onClick={() => go(1)}
-                aria-label="Layanan berikutnya"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-zinc-300 text-zinc-600 transition-colors hover:bg-zinc-100 dark:border-[rgba(160,180,255,0.25)] dark:text-zinc-300 dark:hover:bg-[#0d1428]"
+                Service I Offer
+              </h2>
+              <p data-decode className="mt-5 max-w-md leading-relaxed text-zinc-600 dark:text-zinc-400">
+                Choose the services that best fit your needs. For custom package services, feel free
+                to contact me through the WhatsApp&nbsp;button.
+              </p>
+            </div>
+          </Reveal>
+
+          <div className="order-2 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <div
+              ref={stageRef}
+              role="group"
+              aria-roledescription="carousel"
+              aria-label="Services"
+              tabIndex={0}
+              onKeyDown={(e) => {
+                if (e.key === "ArrowRight") goDelta(stepDelta());
+                if (e.key === "ArrowLeft") goDelta(-stepDelta());
+              }}
+              onPointerDown={onPointerDown}
+              onPointerMove={onPointerMove}
+              onPointerUp={endDrag}
+              onPointerCancel={endDrag}
+              onPointerLeave={endDrag}
+              className="touch-pan-y select-none overflow-hidden px-[3px] pb-[26px] pt-[10px] outline-none focus-visible:outline-2 focus-visible:outline-[#5b93ff]"
+              style={{ cursor: dragging ? "grabbing" : "grab" }}
+            >
+              <div
+                ref={trackRef}
+                className="flex w-full gap-[18px] will-change-transform"
+                style={{
+                  transform: `translateX(${trackX.toFixed(1)}px)`,
+                  transition: dragging || noAnim ? "none" : "transform .65s cubic-bezier(.22,.8,.3,1)",
+                }}
+                onTransitionEnd={(e) => {
+                  if (e.propertyName !== "transform") return;
+                  if (domIdx < N || domIdx >= N * 2) {
+                    if (normTimer.current) clearTimeout(normTimer.current);
+                    if (!dragging) normalize();
+                  }
+                }}
               >
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="h-4 w-4" aria-hidden="true">
-                  <path d="M9 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
+                {sets.map((set) =>
+                  SERVICES.map((svc) => (
+                    <SvcCard
+                      key={`${set}-${svc.title}`}
+                      svc={svc}
+                      clone={set !== 1}
+                      onCardClick={() => {
+                        if (drag.current?.moved) return;
+                        window.open(
+                          `https://wa.me/${waNumber}?text=${encodeURIComponent(
+                            `Halo Yuga, saya tertarik dengan layanan ${svc.title}.`,
+                          )}`,
+                          "_blank",
+                          "noopener",
+                        );
+                      }}
+                    />
+                  )),
+                )}
+              </div>
             </div>
           </div>
-        </Reveal>
 
-        <div
-          ref={trackRef}
-          onScroll={onScroll}
-          className="flex snap-x snap-mandatory gap-[18px] overflow-x-auto pb-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {SERVICES.map((s) => (
-            <article
-              key={s.title}
-              className="glass-panel flex w-[86%] shrink-0 snap-start flex-col rounded-[24px] p-7 sm:w-[64%] sm:p-8 lg:w-[76%]"
+          <div className="order-3 mt-2 flex items-center justify-center gap-[14px] lg:col-start-1 lg:row-start-2 lg:mt-[34px] lg:justify-start">
+            <button
+              type="button"
+              onClick={() => goDelta(-stepDelta())}
+              aria-label="Previous service"
+              className="flex h-[52px] w-[52px] flex-none items-center justify-center rounded-full border border-white bg-white text-[#0a1122] transition-all hover:bg-[#dde8ff] active:scale-95"
             >
-              <svg
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                className="h-9 w-9 text-[#2e6bff]"
-                aria-hidden="true"
-              >
-                {s.icon}
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M20.5 12h-17M9.8 5.7 3.5 12l6.3 6.3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
-              <h3 className="mt-5 text-xl font-semibold leading-snug sm:text-2xl">{s.title}</h3>
-              <p className="mt-3 flex-1 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400 sm:text-[15px]">
-                {s.desc}
-              </p>
-              <a
-                href={`https://wa.me/${waNumber}?text=${encodeURIComponent(`Halo Yuga, saya tertarik dengan layanan ${s.title}.`)}`}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2e6bff] hover:underline"
-              >
-                Start Project →
-              </a>
-            </article>
-          ))}
+            </button>
+            <span className="min-w-[54px] text-center font-display text-[15px] font-semibold tracking-[0.06em] text-zinc-500 dark:text-zinc-400" aria-live="polite">
+              {logical + 1} / {N}
+            </span>
+            <button
+              type="button"
+              onClick={() => goDelta(stepDelta())}
+              aria-label="Next service"
+              className="flex h-[52px] w-[52px] flex-none items-center justify-center rounded-full border border-[#2e6bff] bg-[#2e6bff] text-white transition-all hover:bg-[#1f4fd6] active:scale-95"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3.5 12h17M14.2 5.7l6.3 6.3-6.3 6.3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>

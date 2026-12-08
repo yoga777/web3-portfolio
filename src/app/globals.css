@@ -367,3 +367,261 @@ section {
     rgba(10, 29, 78, 0) 100%
   );
 }
+
+/* ===== Page loader + decode nama (persis referensi) ===== */
+body.is-loading {
+  overflow: hidden;
+}
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: #f6f8ff;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    opacity 0.44s ease,
+    visibility 0s linear 0.44s;
+}
+.dark .page-loader {
+  background: #04060c;
+}
+.page-loader.done {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.loader-glow {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(2500px, 240vw);
+  height: min(2050px, 197vw);
+  transform: translate(-50%, 50%) scale(0.4);
+  pointer-events: none;
+  transition: transform 0.84s cubic-bezier(0.22, 0.8, 0.3, 1);
+  will-change: transform;
+  background: radial-gradient(
+    closest-side at 50% 50%,
+    rgba(150, 180, 255, 0.88) 0%,
+    rgba(176, 201, 255, 0.92) 20%,
+    rgba(207, 221, 255, 0.95) 42%,
+    rgba(207, 221, 255, 0.9) 60%,
+    rgba(207, 221, 255, 0.6) 72%,
+    rgba(207, 221, 255, 0.35) 82%,
+    rgba(207, 221, 255, 0.16) 90%,
+    rgba(207, 221, 255, 0.05) 96%,
+    rgba(207, 221, 255, 0) 100%
+  );
+}
+.dark .loader-glow {
+  background: radial-gradient(
+    closest-side at 50% 50%,
+    rgba(37, 94, 222, 0.9) 0%,
+    rgba(24, 66, 172, 0.93) 20%,
+    rgba(14, 46, 124, 0.96) 42%,
+    rgba(14, 46, 124, 0.92) 60%,
+    rgba(13, 42, 114, 0.62) 72%,
+    rgba(12, 37, 100, 0.36) 82%,
+    rgba(11, 32, 86, 0.17) 90%,
+    rgba(10, 29, 78, 0.06) 96%,
+    rgba(10, 29, 78, 0) 100%
+  );
+}
+.page-loader.bloom .loader-glow {
+  transform: translate(-50%, 30%) scale(1.15);
+}
+.loader-inner {
+  position: relative;
+  text-align: center;
+  padding: 0 16px;
+  transition: opacity 0.45s ease;
+}
+.page-loader.exit-name .loader-inner {
+  opacity: 0;
+}
+.loader-name {
+  font-family: var(--font-display), sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  white-space: nowrap;
+  font-size: clamp(30px, 8.4vw, 148px);
+  background: linear-gradient(180deg, #8dbcff 0%, #4d86ff 38%, #2e6bff 62%, #173a9e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.loader-name.is-split {
+  background: none;
+  -webkit-background-clip: initial;
+  background-clip: initial;
+}
+.loader-name .name-ch,
+#heroName .name-ch {
+  display: inline-block;
+  text-align: center;
+  background: linear-gradient(180deg, #8dbcff 0%, #4d86ff 38%, #2e6bff 62%, #173a9e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.loader-bar {
+  width: min(320px, 62vw);
+  height: 3px;
+  border-radius: 999px;
+  margin: 36px auto 0;
+  background: rgba(20, 40, 110, 0.14);
+  overflow: hidden;
+}
+.dark .loader-bar {
+  background: rgba(160, 180, 255, 0.16);
+}
+.loader-bar span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #2e6bff, #5b93ff);
+  transition: width 0.16s linear;
+}
+/* Dua nama tak boleh tampil bersamaan: nama hero padam tanpa transisi
+   selama loader larut, lalu menyala perlahan sesudahnya. */
+#heroName.name-wait {
+  opacity: 0 !important;
+  transition: none;
+}
+#heroName.name-in {
+  opacity: 1;
+  transition: opacity 0.7s ease 0.13s;
+}
+body.menu-open #heroName {
+  visibility: hidden;
+}
+
+/* ===== Decode teks section (scramble dari tengah) ===== */
+.sc-word {
+  display: inline-block;
+  white-space: nowrap;
+}
+.sc-ch {
+  display: inline-block;
+  text-align: center;
+}
+[data-rule] {
+  transform-origin: left center;
+  transition: transform 1.2s cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+[data-rule].rule-arm {
+  transform: scaleX(0.08);
+  transition: none;
+}
+[data-rule].rule-grown {
+  transform: scaleX(1);
+}
+
+/* ===== Spotlight kursor untuk kartu kaca (Services / Guestbook / Katalog) ===== */
+.spot-card {
+  position: relative;
+}
+.spot-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgba(70, 130, 255, 0.22), transparent 65%);
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.spot-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(210px circle at var(--mx, 50%) var(--my, 50%), rgba(140, 185, 255, 0.9), transparent 70%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.spot-card:hover::before,
+.spot-card:hover::after {
+  opacity: 1;
+}
+
+/* ===== Glow Guestbook (bidang hero yang sama, diam) ===== */
+.gb-glow-wrap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  max-width: none;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 230px);
+  mask-image: linear-gradient(180deg, transparent 0, #000 230px);
+}
+.gb-glow {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: min(2500px, 240vw);
+  height: min(2100px, 235vh);
+  transform: translate(-50%, -50%);
+  opacity: 0.55;
+  pointer-events: none;
+  background: radial-gradient(
+    closest-side at 50% 50%,
+    rgba(150, 180, 255, 0.88) 0%,
+    rgba(176, 201, 255, 0.92) 20%,
+    rgba(207, 221, 255, 0.95) 42%,
+    rgba(207, 221, 255, 0.9) 60%,
+    rgba(207, 221, 255, 0.6) 72%,
+    rgba(207, 221, 255, 0.35) 82%,
+    rgba(207, 221, 255, 0.16) 90%,
+    rgba(207, 221, 255, 0.05) 96%,
+    rgba(207, 221, 255, 0) 100%
+  );
+}
+.dark .gb-glow {
+  background: radial-gradient(
+    closest-side at 50% 50%,
+    rgba(37, 94, 222, 0.9) 0%,
+    rgba(24, 66, 172, 0.93) 20%,
+    rgba(14, 46, 124, 0.96) 42%,
+    rgba(14, 46, 124, 0.92) 60%,
+    rgba(13, 42, 114, 0.62) 72%,
+    rgba(12, 37, 100, 0.36) 82%,
+    rgba(11, 32, 86, 0.17) 90%,
+    rgba(10, 29, 78, 0.06) 96%,
+    rgba(10, 29, 78, 0) 100%
+  );
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.mobile-menu.open {
+  animation: menuIn 0.28s ease both;
+}

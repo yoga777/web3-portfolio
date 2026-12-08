@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { useAccount, useEnsName } from "wagmi";
 import { mainnet } from "wagmi/chains";
@@ -23,6 +24,16 @@ const links = [
 ];
 
 export function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  // Menu mobile terbuka: nama hero disembunyikan dan pill memakai
+  // keadaan kaca, persis perilaku referensi (body.menu-open).
+  useEffect(() => {
+    document.body.classList.toggle("menu-open", menuOpen);
+    const head = document.getElementById("siteHead");
+    if (head && menuOpen) head.classList.add("scrolled");
+    return () => document.body.classList.remove("menu-open");
+  }, [menuOpen]);
+
   // Tombol wallet hanya berguna bila kontrak guestbook sudah di-deploy;
   // selama belum, fitur Web3 disembunyikan (gerbang ini yang menentukan,
   // bukan sekadar konfigurasi WalletConnect).
@@ -72,6 +83,20 @@ export function Navbar() {
           ))}
         </nav>
         <div id="navActions" className="ml-auto flex flex-none items-center gap-[28px] text-zinc-700 dark:text-zinc-100">
+          <button
+            type="button"
+            aria-label={menuOpen ? "Tutup menu" : "Buka menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((o) => !o)}
+            className="flex h-10 flex-none items-center justify-center gap-[9px] rounded-full border border-zinc-900/15 bg-[rgba(120,150,255,0.06)] px-4 transition-colors hover:bg-[rgba(120,150,255,0.12)] dark:border-[rgba(160,180,255,0.18)] min-[901px]:hidden"
+          >
+            <span className="flex flex-col gap-[4px]" aria-hidden="true">
+              <span className={`block h-[2px] w-4 rounded bg-current transition-all duration-300 ${menuOpen ? "translate-y-[6px] rotate-45" : ""}`} />
+              <span className={`block h-[2px] w-4 rounded bg-current transition-opacity duration-300 ${menuOpen ? "opacity-0" : ""}`} />
+              <span className={`block h-[2px] w-4 rounded bg-current transition-all duration-300 ${menuOpen ? "-translate-y-[6px] -rotate-45" : ""}`} />
+            </span>
+            <span className="font-display text-[15px] font-semibold">Menu</span>
+          </button>
           <span aria-hidden className="nav-divider" />
           {mounted && isConnected && ensName && (
             <span className="hidden text-xs text-zinc-500 dark:text-zinc-400 md:block">{ensName}</span>
@@ -105,6 +130,26 @@ export function Navbar() {
             ))}
         </div>
       </div>
+      {menuOpen && (
+        <div
+          className="mobile-menu open glass-panel fixed top-[86px] z-[59] rounded-[20px] p-2"
+          style={{
+            left: "calc(max(0px, (100vw - 1440px) * .5) + clamp(16px, 4vw, 48px))",
+            right: "calc(max(0px, (100vw - 1440px) * .5) + clamp(16px, 4vw, 48px))",
+          }}
+        >
+          {links.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+              className="flex min-h-[38px] items-center rounded-[12px] px-[14px] py-[3px] font-display text-[16.5px] font-semibold transition-colors hover:bg-[rgba(120,150,255,0.1)]"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      )}
     </header>
   );
 }

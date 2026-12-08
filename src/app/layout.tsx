@@ -5,7 +5,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/providers/ThemeProvider";
 import { Web3Provider } from "@/components/providers/Web3Provider";
 import { Navbar } from "@/components/layout/Navbar";
-import { Footer } from "@/components/layout/Footer";
+import { PageLoader } from "@/components/layout/PageLoader";
 import { WhatsAppFloat } from "@/components/WhatsAppFloat";
 import { profile } from "@/data/portfolio";
 
@@ -178,9 +178,9 @@ export default function RootLayout({
         />
         <ThemeProvider>
           <Web3Provider>
+            <PageLoader />
             <Navbar />
             <main className="flex-1">{children}</main>
-            <Footer />
             <WhatsAppFloat />
           </Web3Provider>
         </ThemeProvider>

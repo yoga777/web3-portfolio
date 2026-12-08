@@ -97,7 +97,13 @@ export function HeroSection() {
       const e = easeInOut(p);
 
       name!.classList.toggle("name-short", window.innerWidth <= 600 && e > 0.9);
-      name!.style.opacity = "1";
+      if (
+        !document.getElementById("pageLoader") &&
+        !name!.classList.contains("name-wait") &&
+        !name!.classList.contains("name-in")
+      ) {
+        name!.style.opacity = "1";
+      }
 
       const gv = Math.pow(clamp01(p / 0.7), 0.8);
       glow!.style.transform = "translate(-50%, 50%) scale(" + (0.4 + 0.7 * gv).toFixed(4) + ")";
