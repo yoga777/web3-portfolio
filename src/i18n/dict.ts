@@ -41,9 +41,9 @@ const en = {
   // About
   "about.title": "About Me",
   "about.headline":
-    "Full Stack Developer building elegant web and mobile solutions.",
+    "From retail to technology — a career built step by step.",
   "about.story":
-    "I currently develop an ERP platform, dashboards, and internal apps at PT Nusantara Jaya Raya Mujur. Before entering tech in 2022, I spent six years in retail — rising to shift leader in my third year.",
+    "I started my career in retail, spending six years at PT Indomarco Prismatama and working my way up to shift leader in my third year. In 2022, I retrained in technology through a bootcamp and began working as a Full Stack Developer at PT Educa Sisfomedia Indonesia, developing the Gamelab learning platform. Since 2025, I have been an IT Developer at PT Nusantara Jaya Raya Mujur, where I work on an ERP platform, sales dashboards, and internal mobile applications.",
   "about.workTitle": "Work Experiences",
   "about.download": "Download Resume",
 
@@ -125,9 +125,9 @@ const id: Record<DictKey, string> = {
   // About
   "about.title": "Tentang Saya",
   "about.headline":
-    "Full Stack Developer yang membangun solusi web dan mobile yang elegan.",
+    "Dari ritel ke teknologi — karier yang dibangun selangkah demi selangkah.",
   "about.story":
-    "Saat ini saya mengembangkan platform ERP, dashboard, dan aplikasi internal di PT Nusantara Jaya Raya Mujur. Sebelum masuk ke dunia teknologi pada 2022, saya menghabiskan enam tahun di ritel — naik menjadi pimpinan shift di tahun ketiga.",
+    "Saya memulai karier di dunia ritel, menghabiskan enam tahun di PT Indomarco Prismatama dan naik menjadi pimpinan shift pada tahun ketiga. Pada 2022, saya beralih ke teknologi melalui bootcamp dan mulai bekerja sebagai Full Stack Developer di PT Educa Sisfomedia Indonesia, mengembangkan platform pembelajaran Gamelab. Sejak 2025, saya menjadi IT Developer di PT Nusantara Jaya Raya Mujur, mengerjakan platform ERP, dashboard penjualan, dan aplikasi mobile internal.",
   "about.workTitle": "Pengalaman Kerja",
   "about.download": "Unduh CV",
 
