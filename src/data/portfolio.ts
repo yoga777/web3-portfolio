@@ -279,7 +279,7 @@ export const projects: Project[] = [
   },
   {
     id: "web-erpro",
-    title: "web.erpro — Platform Web ERPro",
+    title: "web.erpro",
     slug: "web-erpro",
     category: "FullStack",
     summary:
@@ -308,7 +308,7 @@ export const projects: Project[] = [
   },
   {
     id: "mobile-crm",
-    title: "mobile.crm — CRM Mobile",
+    title: "mobile.crm",
     slug: "mobile-crm",
     category: "Mobile",
     summary:
