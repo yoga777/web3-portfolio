@@ -159,26 +159,14 @@ export const experiences: Experience[] = [
     technologies: ["PHP", "JavaScript", "Python", "HTML", "CSS"],
   },
   {
-    id: "indomarco-prismatama-leader",
+    id: "indomarco-prismatama",
     role: "Senior Store Leader",
     company: "Indomarco Prismatama",
     location: "Jombang, Indonesia",
-    startDate: "2019",
+    startDate: "Nov 2016",
     endDate: "Oct 2022",
     highlights: [
       "Naik menjadi pimpinan shift pada tahun ketiga, kemudian memimpin operasional toko dan tim sebagai Senior Store Leader hingga 2022.",
-    ],
-    technologies: [],
-  },
-  {
-    id: "indomarco-prismatama-crew",
-    role: "Store Crew",
-    company: "Indomarco Prismatama",
-    location: "Jombang, Indonesia",
-    startDate: "Nov 2016",
-    endDate: "2019",
-    highlights: [
-      "Memulai karier sebagai kru toko ritel sebelum naik menjadi pimpinan shift.",
     ],
     technologies: [],
   },
