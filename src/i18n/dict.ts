@@ -41,9 +41,9 @@ const en = {
   // About
   "about.title": "About Me",
   "about.headline":
-    "Coming from nearly 6 years in retail leadership, I took a leap into the world of technology.",
+    "After nearly six years leading teams in retail, I took a bold leap into the world of technology.",
   "about.story":
-    "And now, four years later, I've grown as a Full Stack Developer, exploring different technologies and building digital solutions across web and mobile platforms.",
+    "Four years on, I've grown into a Full Stack Developer who explores modern technologies and builds digital solutions across web and mobile platforms.",
   "about.workTitle": "Work Experiences",
   "about.download": "Download Resume",
 
@@ -125,9 +125,9 @@ const id: Record<DictKey, string> = {
   // About
   "about.title": "Tentang Saya",
   "about.headline":
-    "Berawal dari hampir 6 tahun berkarier sebagai pemimpin di dunia ritel, saya mengambil langkah besar untuk terjun ke dunia teknologi.",
+    "Setelah hampir enam tahun memimpin tim di dunia ritel, saya mengambil langkah berani untuk terjun ke dunia teknologi.",
   "about.story":
-    "Dan kini, empat tahun kemudian, saya telah bertumbuh sebagai Full Stack Developer, menjelajahi berbagai teknologi dan membangun solusi digital di platform web dan mobile.",
+    "Empat tahun berlalu, saya telah bertumbuh menjadi Full Stack Developer yang mengeksplorasi teknologi modern dan membangun solusi digital di platform web dan mobile.",
   "about.workTitle": "Pengalaman Kerja",
   "about.download": "Unduh CV",
 
