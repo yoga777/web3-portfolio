@@ -41,9 +41,9 @@ const en = {
   // About
   "about.title": "About Me",
   "about.headline":
-    "After nearly six years leading teams in retail, I took a bold leap into the world of technology.",
+    "I'm a Full Stack Developer who builds enterprise web platforms, data dashboards, and mobile apps.",
   "about.story":
-    "Four years on, I've grown into a Full Stack Developer who explores modern technologies and builds digital solutions across web and mobile platforms.",
+    "Since 2023 I've worked professionally in software development — currently as an IT Developer at PT Nusantara Jaya Raya Mujur, building a Django-based ERP platform, analytics dashboards, and internal mobile apps. Before retraining in technology in 2022, I spent nearly six years in retail, working my way up to shift leader in my third year there.",
   "about.workTitle": "Work Experiences",
   "about.download": "Download Resume",
 
@@ -125,9 +125,9 @@ const id: Record<DictKey, string> = {
   // About
   "about.title": "Tentang Saya",
   "about.headline":
-    "Setelah hampir enam tahun memimpin tim di dunia ritel, saya mengambil langkah berani untuk terjun ke dunia teknologi.",
+    "Saya Full Stack Developer yang membangun platform web enterprise, dashboard data, dan aplikasi mobile.",
   "about.story":
-    "Empat tahun berlalu, saya telah bertumbuh menjadi Full Stack Developer yang mengeksplorasi teknologi modern dan membangun solusi digital di platform web dan mobile.",
+    "Sejak 2023 saya bekerja profesional di bidang pengembangan perangkat lunak — saat ini sebagai IT Developer di PT Nusantara Jaya Raya Mujur, membangun platform ERP berbasis Django, dashboard analitik, dan aplikasi mobile internal. Sebelum beralih ke teknologi pada 2022, saya menghabiskan hampir enam tahun di dunia ritel dan naik menjadi pimpinan shift pada tahun ketiga saya di sana.",
   "about.workTitle": "Pengalaman Kerja",
   "about.download": "Unduh CV",
 
