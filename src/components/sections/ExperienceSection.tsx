@@ -74,20 +74,19 @@ export default function ExperienceSection() {
                   key={exp.id}
                   className={`relative pb-[34px] pl-[38px] pt-[14px] ${i === experiences.length - 1 ? "pb-0" : "flex-1"}`}
                 >
-                  {/* Rel vertikal + isian biru yang menggambar turun. */}
+                  {/* Rel vertikal SATU garis nyambung: mulai di TENGAH dot
+                      sendiri (26.5px) dan berakhir MELEWATI tengah dot
+                      berikutnya (-27px), tertutup badan dot (z-2) di kedua
+                      ujungnya — jadi tidak ada sambungan yang bisa terlihat
+                      putus. Tanpa isian animasi scaleY per segmen: pola lama
+                      (rel abu-abu + isian biru yang menggambar bertahap
+                      dengan jeda berbeda per segmen) membuat garis tampak
+                      patah-patah abu/biru di layar user. */}
                   {i < experiences.length - 1 && (
                     <span
                       aria-hidden
-                      className="absolute bottom-[-20px] left-[7.5px] top-[35px] w-[2px] overflow-hidden rounded bg-zinc-200 dark:bg-[rgba(160,180,255,0.14)]"
-                    >
-                      <motion.span
-                        initial={{ scaleY: 0 }}
-                        whileInView={{ scaleY: 1 }}
-                        viewport={{ once: true, margin: "-60px" }}
-                        transition={{ duration: 0.7, delay: 0.45 + i * 0.7, ease: [0.4, 0, 0.2, 1] }}
-                        className="block h-full w-full origin-top bg-gradient-to-b from-[#5b93ff] to-[#2e6bff]"
-                      />
-                    </span>
+                      className="absolute bottom-[-27px] left-[7.5px] top-[26.5px] w-[2px] rounded bg-[#5b93ff]"
+                    />
                   )}
                   {/* Dot timeline: hanya peran aktif (pertama) yang terisi biru. */}
                   <span
