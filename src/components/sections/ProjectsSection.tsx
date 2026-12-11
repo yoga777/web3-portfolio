@@ -50,11 +50,12 @@ function CoverImg({ project, className }: { project: Project; className: string 
   );
 }
 
-// Carousel katalog Recent Project persis referensi "YogaLab Portfolio"
-// (pola Masmedia): lima kartu kaca berjajar di layar lebar; kartu tengah
-// TINGGI (cover 16:9), tetangganya SEDANG (×0.42), dua terluar PENDEK
-// (×0.30) — varian menemani kartu saat barisan bergerak. Bergerak lewat
-// tombol Prev/Next (putih/biru + penghitung "n / 6"), geser/seret, klik
+// Carousel katalog Recent Project persis referensi baru: desktop
+// (>1024px) SATU BARIS = 3 kartu penuh (tengah TINGGI cover 16:9,
+// samping SEDANG ×0.42), tablet (601–1024px) SATU BARIS = 2 kartu
+// penuh keduanya TINGGI, mobile (≤600px) satu kartu penuh (varian
+// tinggi/sedang/pendek ×0.5625/×0.42/×0.30). Bergerak lewat tombol
+// Prev/Next (putih/biru + penghitung "n / 6"), geser/seret, klik
 // kartu samping, atau tombol panah keyboard; berputar tanpa ujung.
 function Catalogue({
   items,
@@ -68,7 +69,7 @@ function Catalogue({
   const [active, setActive] = useState(0);
   const [cw, setCw] = useState(264);
   const [step, setStep] = useState(284);
-  const [maxOff, setMaxOff] = useState(2);
+  const [mode, setMode] = useState<"trio" | "pair" | "phone">("trio");
   const [stageH, setStageH] = useState(644);
   const [dragDx, setDragDx] = useState(0);
   const [dragging, setDragging] = useState(false);
@@ -79,27 +80,26 @@ function Catalogue({
     const stage = stageRef.current;
     if (!stage) return;
     const W = stage.clientWidth;
-    let w: number, st: number, mo: number;
-    if (W >= 1280) {
-      w = (W - 80) / 5;
-      st = w + 20;
-      mo = 2;
-    } else if (W >= 1025) {
+    // Breakpoint mengikuti VIEWPORT (media query referensi), lebar
+    // kartu dihitung dari stage.
+    const vw = window.innerWidth;
+    let w: number, st: number, mo: "trio" | "pair" | "phone";
+    if (vw > 1024) {
       w = (W - 36) / 3;
       st = w + 18;
-      mo = 1;
-    } else if (W >= 601) {
-      w = W * 0.5;
-      st = W * 0.5;
-      mo = 1;
+      mo = "trio";
+    } else if (vw >= 601) {
+      w = (W - 18) / 2;
+      st = w + 18;
+      mo = "pair";
     } else {
       w = W;
-      st = W + 20;
-      mo = 0;
+      st = W + 18;
+      mo = "phone";
     }
     setCw(w);
     setStep(st);
-    setMaxOff(mo);
+    setMode(mo);
     // Tinggi stage = kartu tertinggi (dengan cover varian tinggi) + 15%.
     const cards = stage.querySelectorAll<HTMLElement>("[data-show-card]");
     let max = 0;
@@ -135,6 +135,7 @@ function Catalogue({
   };
 
   const coverHFor = (off: number) => {
+    if (mode === "pair") return cw * (off === 0 || off === 1 ? 0.5625 : 0.42);
     const a = Math.abs(off);
     return cw * (a === 0 ? 0.5625 : a === 1 ? 0.42 : 0.3);
   };
@@ -189,7 +190,10 @@ function Catalogue({
       >
         {items.map((p, i) => {
           const off = offsetOf(i);
-          const hidden = Math.abs(off) > maxOff;
+          const hidden =
+            mode === "pair"
+              ? !((off >= 0 && off <= 1) || (dragging && off >= -1 && off <= 2))
+              : Math.abs(off) > 1;
           return (
             <article
               key={p.id}
@@ -204,7 +208,7 @@ function Catalogue({
               style={{
                 width: cw,
                 height: coverHFor(off) + CONTENT_H,
-                transform: `translate(-50%,-50%) translateX(${off * step + dragDx}px)`,
+                transform: `translate(-50%,-50%) translateX(${off * step + (mode === "pair" ? -step / 2 : 0) + dragDx}px)`,
                 opacity: hidden ? 0 : 1,
                 zIndex: 10 - Math.abs(off),
                 pointerEvents: hidden ? "none" : "auto",
@@ -213,7 +217,7 @@ function Catalogue({
                   ? "none"
                   : `transform .65s ${ease}, height .65s ${ease}, opacity .4s ease`,
                 borderColor:
-                  off === 0 ? "rgba(255,255,255,0.2)" : undefined,
+                  off === 0 || (mode === "pair" && off === 1) ? "rgba(255,255,255,0.2)" : undefined,
               }}
             >
               <div
@@ -225,10 +229,10 @@ function Catalogue({
               </div>
               <div className="flex min-w-0 flex-1 flex-col px-[6px] pb-1 pt-4">
                 <h3 className="line-clamp-2 h-[52px] text-[clamp(19px,1.5vw,21px)] font-bold leading-[1.25] tracking-tight">
-                  {p.title}
+                  {lang === "en" ? (p.titleEn ?? p.title) : p.title}
                 </h3>
                 <p className="mt-2 line-clamp-3 h-[68px] text-[14.5px] leading-[1.55] text-zinc-600 dark:text-zinc-400">
-                  {lang === "en" ? p.descriptionEn : p.description}
+                  {lang === "en" ? p.summaryEn : p.summary}
                 </p>
                 <div className="mt-auto flex h-[72px] flex-wrap content-start gap-1.5 overflow-hidden pt-[14px]">
                   {p.techStack.map((t) => (
@@ -304,9 +308,9 @@ function PgCard({
         <CoverImg project={p} className="h-full w-full" />
       </div>
       <div className="flex flex-1 flex-col pt-5">
-        <h3 className="text-[clamp(21px,1.7vw,26px)] font-bold leading-snug">{p.title}</h3>
+        <h3 className="text-[clamp(21px,1.7vw,26px)] font-bold leading-snug">{lang === "en" ? (p.titleEn ?? p.title) : p.title}</h3>
         <p className="mt-3 flex-1 text-[14.5px] leading-relaxed text-zinc-600 dark:text-zinc-400">
-          {lang === "en" ? p.descriptionEn : p.description}
+          {lang === "en" ? p.summaryEn : p.summary}
         </p>
         <div className="mt-auto flex flex-wrap gap-1.5 pt-[18px]">
           {p.techStack.map((t) => (
@@ -488,6 +492,63 @@ export default function ProjectsSection({
   const { lang, t } = useLang();
   const [selected, setSelected] = useState<Project | null>(null);
   const [preview, setPreview] = useState<{ src: string; title: string } | null>(null);
+  const pdContentRef = useRef<HTMLDivElement>(null);
+  const [pdActive, setPdActive] = useState("pdSecOverview");
+  const pdSpyLock = useRef<{ id: string; target: number } | null>(null);
+  const pdSpyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Scrollspy dialog case study persis referensi: garis baca mulai 30%
+  // tinggi kolom detail dan berjalan ke 92% mengikuti progres scroll;
+  // klik entri ToC mengunci highlight selama scroll halus berlangsung.
+  const pdClearSpyLock = useCallback(() => {
+    pdSpyLock.current = null;
+    if (pdSpyTimer.current) { clearTimeout(pdSpyTimer.current); pdSpyTimer.current = null; }
+  }, []);
+  const pdSectionTop = (sec: HTMLElement, content: HTMLElement) =>
+    sec.getBoundingClientRect().top - content.getBoundingClientRect().top + content.scrollTop;
+  const pdSpy = useCallback(() => {
+    const content = pdContentRef.current;
+    if (!content) return;
+    const h = content.clientHeight;
+    const max = content.scrollHeight - h;
+    const progress = max > 0 ? Math.min(1, Math.max(0, content.scrollTop / max)) : 0;
+    const line = content.scrollTop + h * (0.3 + progress * 0.62);
+    let current = "pdSecOverview";
+    ["pdSecOverview", "pdSecProblems", "pdSecApproach", "pdSecResults", "pdSecLessons"].forEach((id) => {
+      const sec = document.getElementById(id);
+      if (sec && pdSectionTop(sec, content) <= line) current = id;
+    });
+    setPdActive(current);
+  }, []);
+  const pdTocClick = (e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    const content = pdContentRef.current;
+    const sec = document.getElementById(id);
+    if (!content || !sec) return;
+    const h = content.clientHeight;
+    const max = Math.max(0, content.scrollHeight - h);
+    let target = max > 0 ? (pdSectionTop(sec, content) + 8 - h * 0.3) / (1 + (h * 0.62) / max) : 0;
+    target = Math.min(max, Math.max(0, target));
+    setPdActive(id);
+    pdClearSpyLock();
+    pdSpyLock.current = { id, target };
+    pdSpyTimer.current = setTimeout(pdClearSpyLock, 900);
+    content.scrollTo({ top: target, behavior: "smooth" });
+  };
+
+  useEffect(() => {
+    if (!selected) return;
+    pdClearSpyLock();
+    setPdActive("pdSecOverview");
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const content = pdContentRef.current;
+    if (content) {
+      content.scrollTop = 0;
+      content.focus({ preventScroll: true });
+    }
+    return () => { document.body.style.overflow = prevOverflow; };
+  }, [selected, pdClearSpyLock]);
 
   useEffect(() => {
     if (!selected) return;
@@ -528,11 +589,9 @@ export default function ProjectsSection({
   // kolomnya masing-masing dan glow biru di belakangnya membesar
   // (skala .35 → 1.25, opacity .5 → 1). Jendela progres: dari stack
   // mencapai 92% tinggi viewport sampai pusat stack melewati tengah
-  // viewport. Di ≤1024px driver tidak pernah menulis gaya. Gerakan
-  // tereduksi: efek dilewati sepenuhnya.
+  // viewport. Di ≤1024px driver tidak pernah menulis gaya.
   useEffect(() => {
     if (group !== "personal") return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const stack = stackRef.current;
     const glow = glowRef.current;
     if (!stack || !glow) return;
@@ -696,72 +755,141 @@ export default function ProjectsSection({
 
       {selected && (
         <div
-          className="fixed inset-0 z-[90] flex items-center justify-center p-5"
+          className="pd-modal"
           role="dialog"
           aria-modal="true"
-          aria-label={selected.title}
+          aria-labelledby="pdTitle"
         >
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-[rgba(2,5,12,0.72)] backdrop-blur-[6px]"
-            onClick={() => setSelected(null)}
-          />
-          <div className="relative max-h-[calc(100svh-40px)] w-[min(560px,100%)] overflow-auto rounded-[24px] border border-zinc-200 bg-white p-[18px] shadow-2xl dark:border-[rgba(160,180,255,0.14)] dark:bg-[#0a0f1e]">
-            <button
-              type="button"
-              aria-label="Tutup detail"
-              onClick={() => setSelected(null)}
-              className="absolute right-[12px] top-[12px] z-[1] flex h-10 w-10 items-center justify-center rounded-full border border-[rgba(255,255,255,0.28)] bg-[rgba(6,10,20,0.72)] text-[15px] text-white transition-colors hover:bg-[rgba(6,10,20,0.94)]"
-            >
-              ✕
-            </button>
-            <figure className="relative aspect-[16/9] overflow-hidden rounded-[14px] bg-[#0a1122]">
-              <CoverImg project={selected} className="h-full w-full" />
-            </figure>
-            <h3 className="mt-5 text-[clamp(24px,3vw,32px)] font-bold leading-[1.15] tracking-[-0.01em]">
-              {selected.title}
-            </h3>
-            <p className="mt-[10px] text-[15.5px] leading-[1.65] text-zinc-600 dark:text-zinc-400">
-              {lang === "en" ? selected.descriptionEn : selected.description}
-            </p>
-            <div className="flex flex-wrap gap-1.5 pt-4">
-              {selected.techStack.map((t) => (
-                <span
-                  key={t}
-                  className="rounded-full border border-zinc-900/15 px-2.5 py-1 text-xs font-medium text-zinc-600 dark:border-[rgba(160,180,255,0.18)] dark:text-zinc-400"
-                >
-                  {t}
-                </span>
-              ))}
-            </div>
-            <div className="mt-[22px] flex flex-wrap items-center gap-3">
-              {selected.liveUrl && (
-                <a
-                  href={selected.liveUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-[48px] items-center rounded-full bg-[#2e6bff] px-6 text-[15px] font-semibold text-white transition-colors hover:bg-[#1f4fd6]"
-                >
-                  {t("dialog.liveDemo")} ↗
-                </a>
-              )}
-              {selected.githubUrl && (
-                <a
-                  href={selected.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex min-h-[48px] items-center rounded-full border border-zinc-900/15 px-6 text-[15px] font-semibold transition-colors hover:bg-[rgba(120,150,255,0.12)] dark:border-[rgba(160,180,255,0.2)]"
-                >
-                  {t("dialog.github")} ↗
-                </a>
-              )}
-              <button
-                type="button"
-                onClick={() => setSelected(null)}
-                className="inline-flex min-h-[48px] items-center rounded-full border border-zinc-900/15 px-6 text-[15px] font-semibold transition-colors hover:bg-[rgba(120,150,255,0.12)] dark:border-[rgba(160,180,255,0.2)]"
+          {/* Backdrop TIDAK menutup popup (referensi baru): tutup hanya
+              lewat tombol × di header ToC atau Escape. */}
+          <div aria-hidden className="pd-backdrop" />
+          <div className="pd-panel">
+            <div className="pd-layout">
+              <aside className="pd-toc">
+                <div className="pd-toc-head">
+                  <p className="pd-toc-title">{t("dialog.toc")}</p>
+                  <button
+                    type="button"
+                    className="pd-back"
+                    aria-label={t("dialog.close")}
+                    title={t("dialog.close")}
+                    onClick={() => setSelected(null)}
+                  >
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M6 6l12 12M18 6L6 18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+                    </svg>
+                  </button>
+                </div>
+                <nav>
+                  {(
+                    [
+                      ["pdSecOverview", "dialog.overview"],
+                      ["pdSecProblems", "dialog.problems"],
+                      ["pdSecApproach", "dialog.approach"],
+                      ["pdSecResults", "dialog.results"],
+                      ["pdSecLessons", "dialog.lessons"],
+                    ] as const
+                  ).map(([id, key]) => (
+                    <a
+                      key={id}
+                      href={`#${id}`}
+                      data-pd-toc={id}
+                      className={pdActive === id ? "active" : undefined}
+                      onClick={(e) => pdTocClick(e, id)}
+                    >
+                      {t(key)}
+                    </a>
+                  ))}
+                </nav>
+                {(selected.liveUrl || selected.githubUrl) && (
+                  <div className="pd-toc-divider" id="pdTocDivider" />
+                )}
+                <div className="pd-toc-ctas">
+                  {selected.liveUrl && (
+                    <a
+                      id="pdTocLive"
+                      className="pd-toc-cta"
+                      href={selected.liveUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${t("dialog.visitPrefix")}${t("dialog.liveDemo")}`}
+                    >
+                      <span className="pd-cta-label">
+                        <span className="pd-cta-visit">{t("dialog.visitPrefix")}</span>
+                        {t("dialog.liveDemo")}
+                      </span>{" "}
+                      <span aria-hidden>↗</span>
+                    </a>
+                  )}
+                  {selected.githubUrl && (
+                    <a
+                      id="pdTocGithub"
+                      className="pd-toc-cta"
+                      href={selected.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      aria-label={`${t("dialog.visitPrefix")}${t("dialog.repository")}`}
+                    >
+                      <span className="pd-cta-label">
+                        <span className="pd-cta-visit">{t("dialog.visitPrefix")}</span>
+                        {t("dialog.repository")}
+                      </span>{" "}
+                      <span aria-hidden>↗</span>
+                    </a>
+                  )}
+                </div>
+              </aside>
+              <div
+                className="pd-content"
+                id="pdContent"
+                tabIndex={-1}
+                ref={pdContentRef}
+                onScroll={() => {
+                  const content = pdContentRef.current;
+                  if (!content) return;
+                  if (pdSpyLock.current) {
+                    if (Math.abs(content.scrollTop - pdSpyLock.current.target) <= 2) pdClearSpyLock();
+                    else return;
+                  }
+                  pdSpy();
+                }}
+                onWheel={pdClearSpyLock}
+                onTouchStart={pdClearSpyLock}
+                onPointerDown={pdClearSpyLock}
+                onKeyDown={pdClearSpyLock}
               >
-                {t("dialog.close")}
-              </button>
+                <section className="pd-sec" id="pdSecOverview">
+                  <figure>
+                    <CoverImg project={selected} className="h-full w-full" />
+                  </figure>
+                  <h3 id="pdTitle">{lang === "en" ? (selected.titleEn ?? selected.title) : selected.title}</h3>
+                  <p className="pd-desc">{lang === "en" ? selected.descriptionEn : selected.description}</p>
+                  <div className="pd-tags-row">
+                    <span className="pd-tags-label">{t("dialog.techStackUsed")}</span>
+                    <div className="rp-tags">
+                      {selected.techStack.map((tech) => (
+                        <span key={tech}>{tech}</span>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+                <section className="pd-sec" id="pdSecProblems">
+                  <h4>{t("dialog.problems")}</h4>
+                  <p>{lang === "en" ? selected.caseStudy?.problemsEn : selected.caseStudy?.problems}</p>
+                </section>
+                <section className="pd-sec" id="pdSecApproach">
+                  <h4>{t("dialog.approach")}</h4>
+                  <p>{lang === "en" ? selected.caseStudy?.approachEn : selected.caseStudy?.approach}</p>
+                </section>
+                <section className="pd-sec" id="pdSecResults">
+                  <h4>{t("dialog.results")}</h4>
+                  <p>{lang === "en" ? selected.caseStudy?.resultsEn : selected.caseStudy?.results}</p>
+                </section>
+                <section className="pd-sec" id="pdSecLessons">
+                  <h4>{t("dialog.lessons")}</h4>
+                  <p>{lang === "en" ? selected.caseStudy?.lessonsEn : selected.caseStudy?.lessons}</p>
+                </section>
+              </div>
             </div>
           </div>
         </div>

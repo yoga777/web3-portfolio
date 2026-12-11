@@ -41,7 +41,7 @@ export function HeroSection() {
 
     const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
     const easeInOut = (p: number) => (p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2);
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = false; /* Pinned off on purpose (referensi baru): perilaku identik di semua mesin, flag OS tidak dibaca. */
 
     let dist = 1;
     let bigS = 1;
@@ -225,16 +225,6 @@ export function HeroSection() {
           </div>
           <div className="mt-12 flex flex-wrap items-center justify-center gap-4 text-sm text-zinc-600 dark:text-zinc-400">
             <span>📍 {profile.location}</span>
-            {profile.socials.linkedin && (
-              <a href={profile.socials.linkedin} target="_blank" rel="noreferrer" className="hover:text-zinc-950 dark:hover:text-white">
-                LinkedIn ↗
-              </a>
-            )}
-            {profile.socials.twitter && (
-              <a href={profile.socials.twitter} target="_blank" rel="noreferrer" className="hover:text-zinc-950 dark:hover:text-white">
-                X / Twitter ↗
-              </a>
-            )}
           </div>
         </div>
 

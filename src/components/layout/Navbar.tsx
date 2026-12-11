@@ -93,8 +93,7 @@ export function Navbar() {
     const dist = Number(document.documentElement.dataset.introDist || 0);
     if (!dist || window.scrollY <= dist + 4) return;
     e.preventDefault();
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: dist, behavior: reduce ? "auto" : "smooth" });
+    window.scrollTo({ top: dist, behavior: "smooth" });
   };
 
   return (

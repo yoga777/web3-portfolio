@@ -129,7 +129,7 @@ const jsonLd = {
       email: `mailto:${profile.email}`,
       sameAs: [
         profile.socials.github,
-        "https://yoga777.github.io/lowongan-it-surabaya-sidoarjo/",
+        "https://jobplatform.yogalab.my.id/",
       ],
       knowsAbout: [
         "PHP",

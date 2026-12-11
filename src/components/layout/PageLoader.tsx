@@ -23,7 +23,7 @@ export function PageLoader() {
     const barFill = document.getElementById("loaderBarFill");
     const heroName = document.getElementById("heroName");
     if (!loader || !nameEl) return;
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = false; /* Pinned off on purpose (referensi baru): perilaku identik di semua mesin, flag OS tidak dibaca. */
 
     // Pecah nama menjadi span per huruf dengan lebar terkunci.
     const text = (nameEl.textContent || "").replace(/\s+/g, " ").trim().toUpperCase();

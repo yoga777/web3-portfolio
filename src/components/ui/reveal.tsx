@@ -1,12 +1,11 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import type { ReactNode } from "react";
 
 // Reveal-on-scroll bersama untuk semua section: konten naik perlahan dengan
-// ease-out eksponensial saat masuk viewport (sekali saja). Menghormati
-// prefers-reduced-motion — bila pengguna memintanya, konten langsung tampil
-// tanpa gerakan, tidak pernah bergantung pada animasi untuk terlihat.
+// ease-out eksponensial saat masuk viewport (sekali saja). Referensi baru
+// memin flag reduced-motion ke false: perilaku identik di semua mesin.
 export function Reveal({
   children,
   delay = 0,
@@ -18,10 +17,6 @@ export function Reveal({
   y?: number;
   className?: string;
 }) {
-  const reduced = useReducedMotion();
-  if (reduced) {
-    return <div className={className}>{children}</div>;
-  }
   return (
     <motion.div
       className={className}

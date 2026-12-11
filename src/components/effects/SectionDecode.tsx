@@ -21,7 +21,7 @@ type ElState = {
 
 export function SectionDecode() {
   useEffect(() => {
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const reduceMotion = false; /* Pinned off on purpose (referensi baru): perilaku identik di semua mesin, flag OS tidak dibaca. */
     const states = new WeakMap<HTMLElement, ElState>();
     const timers: ReturnType<typeof setInterval>[] = [];
 

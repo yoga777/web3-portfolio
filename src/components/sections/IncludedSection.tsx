@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { profile } from "@/data/portfolio";
 
 // Section "Yang Bisa Saya Kerjakan" versi Orbiting Cards — gaya visual dan
@@ -151,14 +151,9 @@ export default function IncludedSection() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const headRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const [reduced, setReduced] = useState(false);
   const n = features.length;
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setReduced(true);
-      return;
-    }
     const wrap = wrapRef.current;
     if (!wrap) return;
     const sticky = wrap.firstElementChild as HTMLElement | null;
@@ -317,23 +312,6 @@ export default function IncludedSection() {
       cancelAnimationFrame(raf);
     };
   }, [n]);
-
-  if (reduced) {
-    return (
-      <section id="layanan" className="border-t border-stone-200 bg-[#f1f1f1] dark:border-slate-800 dark:bg-slate-900">
-        <div className="mx-auto max-w-6xl px-4 py-10 sm:py-14">
-          <Heading />
-          <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {features.map((f) => (
-              <div key={f.title}>
-                <CardFace {...f} />
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    );
-  }
 
   return (
     <section id="layanan" className="border-t border-stone-200 bg-[#f1f1f1] dark:border-slate-800 dark:bg-slate-900">
