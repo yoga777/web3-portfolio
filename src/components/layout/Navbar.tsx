@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ConnectButton } from "@rainbow-me/rainbowkit";
 import { useAccount, useEnsName } from "wagmi";
 import { mainnet } from "wagmi/chains";
@@ -57,6 +58,11 @@ function LangToggle() {
 
 export function Navbar() {
   const { t } = useLang();
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+  // Di luar beranda (mis. /privacy) tautan jangkar harus pulang dulu:
+  // "#projects" saja tidak menunjuk apa pun di halaman lain.
+  const resolveHref = (href: string) => (onHome ? href : `/${href}`);
   const [menuOpen, setMenuOpen] = useState(false);
   // Menu mobile terbuka: nama hero disembunyikan dan pill memakai
   // keadaan kaca, persis perilaku referensi (body.menu-open).
@@ -98,16 +104,16 @@ export function Navbar() {
 
   return (
     <header id="siteHead" className="fixed left-1/2 top-0 z-50 w-[min(1440px,100%)] -translate-x-1/2">
-      <a id="heroName" href="#projects" onClick={onNameClick} aria-label={profile.name}>
+      <a id="heroName" href={onHome ? "#projects" : "/"} onClick={onHome ? onNameClick : undefined} aria-label={profile.name}>
         {nameHead}
         {nameTail && <span className="name-tail">{nameTail}</span>}
       </a>
       <div id="navBar" className="nav-pill relative">
-        <nav id="navLinks" aria-label="Utama" className="relative hidden min-w-0 flex-1 items-center justify-between min-[1025px]:flex">
+        <nav id="navLinks" aria-label="Utama" className={`relative hidden min-w-0 flex-1 items-center min-[1025px]:flex ${onHome ? "justify-between" : "justify-end gap-1 pl-[320px]"}`}>
           {links.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={resolveHref(link.href)}
               className="flex h-10 items-center whitespace-nowrap rounded-full px-[14px] text-[15px] font-medium text-zinc-700 transition-colors hover:bg-[rgba(120,150,255,0.12)] hover:text-zinc-950 dark:text-zinc-100 dark:hover:text-white"
             >
               {t(link.key)}
@@ -176,7 +182,7 @@ export function Navbar() {
           {links.map((link) => (
             <a
               key={link.href}
-              href={link.href}
+              href={resolveHref(link.href)}
               onClick={() => setMenuOpen(false)}
               className="flex min-h-[38px] items-center rounded-[12px] px-[14px] py-[3px] font-display text-[16.5px] font-semibold transition-colors hover:bg-[rgba(120,150,255,0.1)]"
             >
